@@ -1,1025 +1,1587 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PL Pitch Deck — Premier League Oyuncu Kütüphanesi &amp; Tahmin Oyunu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-page: #0f172a;
-      --bg-panel: #1e293b;
-      --text-light: #f8fafc;
-      --text-muted: #94a3b8;
-      --parchment-bg: #F5EFE0;
-      --parchment-card: #FAF6EC;
-      --parchment-box: #EFE7D3;
-      --classic-bordo: #8B2626;
-      --olive-frame: #4A5D4E;
-      --gold-ribbon: #C8A96A;
-      --gold-ribbon-light: #E2CCA0;
-      --gold-ribbon-dark: #9B7B3E;
-      --ink-dark: #2C221E;
-      --ink-muted: #5C4D44;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PL Pitch Deck — Premier Lig Keşif &amp; Hafıza Kütüphanesi</title>
+<style>
+  :root {
+    --wood-dark: #2c1e16;
+    --wood-mid: #3e2b20;
+    --felt-bg: #1e3b2c;
+    --parchment: #F5EFE0;
+    --parchment-light: #FAF6EC;
+    --ink: #2c2218;
+    --classic-bordo: #8B2626;
+    --olive-frame: #4A5D4E;
+    --gold-ribbon: #C8A96A;
+    --gold-ribbon-light: #E2CCA0;
+    --gold-ribbon-dark: #9B7B3E;
+    --blue-player: #1d63b8;
+    --red-player: #c2362b;
+    --gold: #d4a038;
+    --pl-purple: #37003c;
+    --pl-navy: #14192d;
+    --pl-cyan: #00ff85;
+    --club-primary: #ef0107;
+    --club-secondary: #063672;
+  }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
 
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #1e293b 0%, #0b1120 100%);
-      color: var(--text-light);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16px;
-    }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at center, #38251a 0%, #1a100a 100%);
+    color: var(--parchment);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
 
-    header.app-header {
-      width: 100%;
-      max-width: 980px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 18px;
-      background: rgba(30, 41, 59, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      backdrop-filter: blur(8px);
-      margin-bottom: 18px;
-    }
+  /* ÜST SKOR VE KULÜP KONTROL ÇUBUĞU */
+  header {
+    background: linear-gradient(180deg, #241811 0%, #180f0a 100%);
+    border-bottom: 2px solid #523929;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    z-index: 20;
+  }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand-badge {
-      background: linear-gradient(135deg, var(--classic-bordo), #5e1717);
-      border: 1.5px solid var(--gold-ribbon);
-      color: #fff;
-      font-family: 'Cinzel', serif;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      letter-spacing: 0.5px;
-    }
-    .brand-title h1 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .brand-title p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-crest {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.6));
+  }
+  .brand h1 { font-size: 1.05rem; letter-spacing: 0.4px; color: #f3d085; }
+  .brand span { font-size: 0.68rem; color: #b8a58e; display: block; }
 
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+  .scoreboard { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
 
-    select, button.btn {
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border-radius: 9px;
-      padding: 8px 13px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: #0f172a;
-      color: var(--text-light);
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    select:hover, button.btn:hover {
-      border-color: var(--gold-ribbon);
-    }
-    button.btn-primary {
-      background: var(--classic-bordo);
-      border-color: var(--gold-ribbon);
-      color: #fff;
-    }
-    button.btn-primary:hover {
-      background: #a32d2d;
-    }
-    button.btn-active {
-      background: var(--olive-frame);
-      border-color: #8ba892;
-      color: #fff;
-    }
+  .player-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    min-width: 215px;
+  }
 
-    .score-pill {
-      background: rgba(200, 169, 106, 0.16);
-      border: 1px solid var(--gold-ribbon);
-      color: #f6e7c6;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
+  .player-card.active-blue {
+    background: rgba(29, 99, 184, 0.25);
+    border-color: #5ca2f5;
+    box-shadow: 0 0 15px rgba(29, 99, 184, 0.45);
+  }
 
-    /* Main Arena */
-    main.arena {
-      width: 100%;
-      max-width: 980px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
+  .player-card.active-red {
+    background: rgba(194, 54, 43, 0.25);
+    border-color: #f2746b;
+    box-shadow: 0 0 15px rgba(194, 54, 43, 0.45);
+  }
 
-    /* 3D Flip Container */
-    .card-scene {
-      width: 100%;
-      max-width: 440px;
-      perspective: 1400px;
-    }
+  .pawn-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid #fff; flex-shrink: 0; margin-top: 3px;
+  }
+  .pawn-blue { background: var(--blue-player); }
+  .pawn-red { background: var(--red-player); }
 
-    .card-flipper {
-      position: relative;
-      width: 100%;
-      min-height: 650px;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
+  .player-header-row {
+    display: flex; align-items: center; gap: 5px; font-size: 0.7rem; flex-wrap: wrap;
+  }
+  .rank-tag {
+    background: rgba(212, 160, 56, 0.22);
+    border: 1px solid #d4a038;
+    color: #f6d78b;
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-size: 0.62rem;
+    font-weight: 700;
+  }
 
-    .card-flipper.is-flipped {
-      transform: rotateY(180deg);
-    }
+  .score-row { display: flex; align-items: baseline; gap: 8px; }
+  .score-val { font-size: 1.15rem; font-weight: 800; color: #fff; line-height: 1.15; }
+  .player-meta { font-size: 0.68rem; color: #e2d1b7; font-weight: 600; }
+  .player-meta span { color: #f3d085; }
 
-    /* Classic Sticker Card Face */
-    .sticker-card {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      min-height: 650px;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      background-color: var(--parchment-bg);
-      background-image:
-        radial-gradient(rgba(139, 38, 38, 0.04) 1px, transparent 0),
-        radial-gradient(rgba(74, 93, 78, 0.04) 1px, transparent 0),
-        linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(226,213,183,0.35) 100%);
-      background-size: 22px 22px, 31px 31px, 100% 100%;
-      background-position: 0 0, 11px 11px, 0 0;
-      border-radius: 18px;
-      padding: 12px;
-      color: var(--ink-dark);
-      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255,255,255,0.7);
-      display: flex;
-      flex-direction: column;
-    }
+  .turn-banner {
+    background: #f7f1e3;
+    color: var(--ink);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+    text-align: center;
+    min-width: 180px;
+    align-self: center;
+  }
 
-    .sticker-card.back {
-      transform: rotateY(180deg);
-      position: relative;
-    }
+  .controls { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
 
-    /* Double Outer Border (Bordo + Olive Green) */
-    .card-outer-border {
-      flex: 1;
-      border: 2.5px solid var(--classic-bordo);
-      border-radius: 12px;
-      padding: 4px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
+  select.club-select {
+    background: #2c1e16;
+    color: #f3d085;
+    border: 1.5px solid #d4a038;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
 
-    .card-inner-border {
-      flex: 1;
-      border: 1.5px solid var(--olive-frame);
-      border-radius: 9px;
-      padding: 12px 14px 16px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      background: rgba(250, 246, 236, 0.55);
-    }
+  .remaining-badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid #634635;
+    color: #f3d085;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
 
-    /* Vintage Corner Ornaments */
-    .corner-ornament {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: var(--gold-ribbon-dark);
-      border-style: solid;
-      pointer-events: none;
-      opacity: 0.75;
-    }
-    .corner-tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; }
-    .corner-tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; }
-    .corner-bl { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; }
-    .corner-br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
+  button {
+    cursor: pointer; border: none; border-radius: 8px;
+    padding: 7px 11px; font-weight: 700; font-size: 0.78rem;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* Card Top Header (Shared Alignment Across Front & Back) */
-    .card-header {
-      display: grid;
-      grid-template-columns: 58px 1fr 58px;
-      align-items: center;
-      gap: 8px;
-      min-height: 64px;
-      margin-bottom: 10px;
-      z-index: 2;
-    }
+  .btn-gold { background: linear-gradient(180deg, #e5b34b, #c58f24); color: #1f160a; }
+  .btn-dark { background: #3b291e; color: #f3e6d3; border: 1px solid #634635; }
+  .btn-pass { background: #7a3e26; color: #ffe6db; border: 1px solid #b56545; }
 
-    .club-crest-box {
-      width: 56px;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.18));
-    }
-    .club-crest-box img, .club-crest-box svg {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
+  /* FİZİKİ OYUN MASASI */
+  .table-surface {
+    flex: 1;
+    margin: 12px;
+    border-radius: 18px;
+    background: radial-gradient(circle at 50% 45%, rgba(44, 78, 59, 0.92) 0%, rgba(22, 41, 31, 0.98) 100%);
+    border: 10px solid #4a3222;
+    box-shadow: inset 0 0 60px rgba(0,0,0,0.65), 0 12px 30px rgba(0,0,0,0.7);
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 14px;
+    padding: 14px;
+    position: relative;
+    align-items: start;
+  }
 
-    .jersey-badge-box {
-      width: 58px;
-      height: 62px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
-    }
+  @media (max-width: 1120px) {
+    .table-surface { grid-template-columns: 1fr; }
+  }
 
-    .header-center-front {
-      text-align: center;
-      border-top: 1.5px solid rgba(139, 38, 38, 0.35);
-      border-bottom: 1.5px solid rgba(139, 38, 38, 0.35);
-      padding: 5px 4px;
-    }
-    .header-center-front .club-season {
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      font-size: 0.86rem;
-      color: var(--ink-dark);
-      letter-spacing: 0.04em;
-    }
+  /* SOL KART ALANI */
+  .cards-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: rgba(0,0,0,0.24);
+    border: 1px dashed rgba(255,255,255,0.18);
+    border-radius: 14px;
+    padding: 12px;
+  }
 
-    /* Gold Ribbon Nameplate (Back Header Center) */
-    .gold-ribbon-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-    }
-    .gold-ribbon {
-      width: 100%;
-      background: linear-gradient(180deg, var(--gold-ribbon-light) 0%, var(--gold-ribbon) 52%, #b5914d 100%);
-      border: 1.5px solid var(--classic-bordo);
-      border-radius: 4px;
-      padding: 6px 8px;
-      text-align: center;
-      box-shadow: 0 3px 6px rgba(44, 34, 30, 0.22), inset 0 1px 0 rgba(255,255,255,0.65);
-      position: relative;
-    }
-    .gold-ribbon::before, .gold-ribbon::after {
-      content: "";
-      position: absolute;
-      top: 4px;
-      width: 9px;
-      height: calc(100% - 4px);
-      background: var(--gold-ribbon-dark);
-      border: 1px solid var(--classic-bordo);
-      z-index: -1;
-    }
-    .gold-ribbon::before { left: -7px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%); }
-    .gold-ribbon::after { right: -7px; clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%); }
+  .zone-title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #d8c8b4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
 
-    .player-name-ribbon {
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      color: var(--classic-bordo);
-      text-transform: uppercase;
-      line-height: 1.15;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+  .deck-bar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0,0,0,0.22);
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(212, 160, 56, 0.25);
+    flex-wrap: wrap;
+  }
 
-    /* Front Photo / Silhouette Frame */
-    .portrait-frame {
-      position: relative;
-      width: 100%;
-      height: 270px;
-      border-radius: 10px;
-      border: 2px solid var(--olive-frame);
-      background: radial-gradient(circle at 50% 42%, #FAF6EC 0%, #EAE1CC 100%);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-      box-shadow: inset 0 0 18px rgba(74, 93, 78, 0.14);
-    }
+  .level-filters { display: flex; gap: 4px; flex-wrap: wrap; }
+  .lvl-chip {
+    padding: 4px 7px;
+    font-size: 0.68rem;
+    border-radius: 6px;
+    background: #2f2017;
+    color: #d6c5ad;
+    border: 1px solid #634635;
+  }
+  .lvl-chip.active {
+    background: #d4a038;
+    color: #1f160a;
+    border-color: #f3d085;
+  }
 
-    .silhouette-placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      padding: 12px;
-      transition: opacity 0.25s ease;
-    }
-    .silhouette-placeholder svg {
-      width: 185px;
-      height: 205px;
-    }
+  /* 3B KART SAHNESİ */
+  .question-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+  }
 
-    .player-photo-real {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: none;
-    }
-    .portrait-frame.photo-revealed .player-photo-real {
-      display: block;
-    }
-    .portrait-frame.photo-revealed .silhouette-placeholder {
-      display: none;
-    }
+  .active-question-slot {
+    width: 318px;
+    height: 468px;
+    border-radius: 15px;
+    border: 3px dashed rgba(255,255,255,0.25);
+    background: rgba(0,0,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .active-question-slot.lvl-kolay { border: 3px solid var(--gold-ribbon); box-shadow: 0 0 18px rgba(200, 169, 106, 0.38); }
+  .active-question-slot.lvl-orta  { border: 3px solid #e69526; box-shadow: 0 0 18px rgba(230, 149, 38, 0.42); }
+  .active-question-slot.lvl-zor   { border: 3px solid var(--classic-bordo); box-shadow: 0 0 20px rgba(139, 38, 38, 0.55); }
 
-    /* Mystery Banner Overlapping Bottom of Portrait */
-    .mystery-ribbon {
-      margin: -24px auto 10px;
-      z-index: 4;
-      width: 82%;
-      background: linear-gradient(180deg, #FDF9F0 0%, #EFE5CE 100%);
-      border: 2px solid var(--classic-bordo);
-      border-radius: 6px;
-      padding: 6px 12px;
-      text-align: center;
-      box-shadow: 0 4px 10px rgba(44, 34, 30, 0.2);
-    }
-    .mystery-ribbon .q-marks {
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--classic-bordo);
-      letter-spacing: 0.12em;
-    }
-    .mystery-ribbon .q-sub {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--ink-dark);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
+  .difficulty-ribbon {
+    position: absolute;
+    top: -11px; left: 50%; transform: translateX(-50%);
+    z-index: 8; padding: 3px 12px; border-radius: 12px;
+    font-size: 0.65rem; font-weight: 900; letter-spacing: 0.5px;
+    color: #fff; white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.5); border: 1.5px solid var(--gold-ribbon-light);
+  }
+  .ribbon-kolay { background: var(--olive-frame); }
+  .ribbon-orta  { background: #9B7B3E; }
+  .ribbon-zor   { background: var(--classic-bordo); }
 
-    /* Front Clues Box */
-    .clues-panel {
-      flex: 1;
-      background: rgba(255, 252, 244, 0.88);
-      border: 1.5px solid rgba(74, 93, 78, 0.55);
-      border-radius: 9px;
-      padding: 11px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 7px;
-    }
-    .clue-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 7px;
-      font-size: 0.83rem;
-      line-height: 1.35;
-      color: var(--ink-dark);
-    }
-    .clue-bullet {
-      color: var(--classic-bordo);
-      font-weight: 800;
-    }
-    .clue-label {
-      font-weight: 800;
-      color: var(--ink-dark);
-      text-transform: uppercase;
-      font-size: 0.77rem;
-      letter-spacing: 0.02em;
-    }
+  .card-3d-wrapper {
+    width: 100%; height: 100%;
+    perspective: 1200px;
+    cursor: pointer;
+  }
 
-    /* Back Face Details */
-    .position-sub {
-      text-align: center;
-      margin-top: -6px;
-      margin-bottom: 10px;
-    }
-    .position-pill {
-      display: inline-block;
-      background: var(--olive-frame);
-      color: #FAF6EC;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 3px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-ribbon);
-    }
+  .card-3d-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+  .card-3d-inner.flipped { transform: rotateY(180deg); }
 
-    .info-section {
-      background: rgba(255, 252, 244, 0.88);
-      border: 1.5px solid rgba(74, 93, 78, 0.55);
-      border-radius: 8px;
-      overflow: hidden;
-      margin-bottom: 9px;
-    }
-    .info-section:last-of-type {
-      margin-bottom: 0;
-      flex: 1;
-    }
-    .info-section-header {
-      background: linear-gradient(90deg, #E8DEC3 0%, #DFD1B0 100%);
-      border-bottom: 1px solid rgba(74, 93, 78, 0.45);
-      padding: 5px 10px;
-      font-family: 'Cinzel', serif;
-      font-size: 0.77rem;
-      font-weight: 800;
-      color: var(--ink-dark);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .info-list {
-      list-style: none;
-      padding: 7px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .info-list li {
-      font-size: 0.78rem;
-      line-height: 1.38;
-      color: var(--ink-dark);
-      padding-left: 12px;
-      position: relative;
-    }
-    .info-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--classic-bordo);
-      font-weight: 800;
-    }
+  /* =========================================================
+     KLASİK ÇIKARTMA KARTI STİLİ (@klasik_cikartma_karti)
+     ========================================================= */
+  .pl-card {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 13px;
+    background-color: var(--parchment);
+    background-image:
+      radial-gradient(rgba(139, 38, 38, 0.045) 1px, transparent 0),
+      radial-gradient(rgba(74, 93, 78, 0.045) 1px, transparent 0),
+      linear-gradient(180deg, rgba(255,255,255,0.48) 0%, rgba(226,213,183,0.38) 100%);
+    background-size: 20px 20px, 29px 29px, 100% 100%;
+    background-position: 0 0, 10px 10px, 0 0;
+    color: var(--ink);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.62), inset 0 0 0 1px rgba(255,255,255,0.7);
+    overflow: hidden;
+  }
+  .pl-card.back { transform: rotateY(180deg); }
 
-    /* Clickable External Links Footer on Back */
-    .card-back-links {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 9px;
-      padding-top: 7px;
-      border-top: 1px dashed rgba(139, 38, 38, 0.35);
-    }
-    .card-back-links a {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--classic-bordo);
-      text-decoration: none;
-      background: rgba(200, 169, 106, 0.25);
-      border: 1px solid var(--gold-ribbon-dark);
-      padding: 4px 10px;
-      border-radius: 6px;
-      transition: all 0.15s ease;
-    }
-    .card-back-links a:hover {
-      background: var(--classic-bordo);
-      color: #FAF6EC;
-    }
+  /* Dış Bordo + İç Zeytin Yeşili Çift Çerçeve */
+  .sticker-outer-frame {
+    flex: 1;
+    border: 2.2px solid var(--classic-bordo);
+    border-radius: 9px;
+    padding: 3px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
 
-    /* Interactive Action Bar Below Card */
-    .action-bar {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 12px;
-    }
+  .ornate-border {
+    flex: 1;
+    border: 1.5px solid var(--olive-frame);
+    border-radius: 7px;
+    padding: 7px 8px 9px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+    background: rgba(250, 246, 236, 0.56);
+  }
 
-    .guess-row {
-      display: flex;
-      gap: 8px;
-    }
-    .guess-input {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1.5px solid rgba(200, 169, 106, 0.45);
-      background: #0f172a;
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-    .guess-input:focus {
-      outline: none;
-      border-color: var(--gold-ribbon);
-    }
+  /* Retro Köşe Süslemeleri */
+  .corner-orn {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-color: var(--gold-ribbon-dark);
+    border-style: solid;
+    pointer-events: none;
+    opacity: 0.8;
+    z-index: 3;
+  }
+  .corner-tl { top: 3px; left: 3px; border-width: 1.8px 0 0 1.8px; }
+  .corner-tr { top: 3px; right: 3px; border-width: 1.8px 1.8px 0 0; }
+  .corner-bl { bottom: 3px; left: 3px; border-width: 0 0 1.8px 1.8px; }
+  .corner-br { bottom: 3px; right: 3px; border-width: 0 1.8px 1.8px 0; }
 
-    .action-buttons {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
+  /* ÜST BAŞLIK SATIRI: EN SOLDA KULÜP LOGOSU | ORTADA BAŞLIK/İSİMLİK | EN SAĞDA FORMA */
+  .sticker-top-row {
+    display: grid;
+    grid-template-columns: 40px 1fr 42px;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    z-index: 2;
+  }
 
-    .feedback-banner {
-      text-align: center;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 8px;
-      border-radius: 8px;
-      display: none;
-    }
-    .feedback-banner.success {
-      display: block;
-      background: rgba(22, 163, 74, 0.22);
-      border: 1px solid #22c55e;
-      color: #bbf7d0;
-    }
-    .feedback-banner.error {
-      display: block;
-      background: rgba(220, 38, 38, 0.22);
-      border: 1px solid #ef4444;
-      color: #fecaca;
-    }
+  .card-club-crest {
+    width: 38px;
+    height: 40px;
+    object-fit: contain;
+    justify-self: center;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+  }
 
-    /* Library Grid View */
-    .library-grid {
-      width: 100%;
-      display: none;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
-    }
-    .library-grid.active {
-      display: grid;
-    }
-    .mini-sticker {
-      background: var(--parchment-bg);
-      color: var(--ink-dark);
-      border: 2px solid var(--classic-bordo);
-      border-radius: 12px;
-      padding: 10px;
-      cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .mini-sticker:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.35);
-    }
-    .mini-info h4 {
-      font-family: 'Cinzel', serif;
-      font-size: 0.86rem;
-      color: var(--classic-bordo);
-      font-weight: 800;
-    }
-    .mini-info span {
-      font-size: 0.74rem;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-  </style>
+  .sticker-header-jersey {
+    width: 42px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.22));
+  }
+
+  .front-club-banner {
+    text-align: center;
+    border-top: 1.5px solid rgba(139, 38, 38, 0.38);
+    border-bottom: 1.5px solid rgba(139, 38, 38, 0.38);
+    padding: 3px 2px;
+  }
+  .front-club-banner h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .front-club-banner .ornate-sub {
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: var(--classic-bordo);
+    margin-top: 1px;
+  }
+
+  /* ARKA YÜZ ALTIN KURDELE İSİMLİK (LOGO VE FORMA ARASINDA AYNI HİZADA) */
+  .gold-ribbon-plate {
+    width: 100%;
+    background: linear-gradient(180deg, var(--gold-ribbon-light) 0%, var(--gold-ribbon) 52%, #b5914d 100%);
+    border: 1.5px solid var(--classic-bordo);
+    border-radius: 4px;
+    padding: 4px 5px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(44, 34, 30, 0.22), inset 0 1px 0 rgba(255,255,255,0.65);
+    position: relative;
+  }
+  .gold-ribbon-plate::before,
+  .gold-ribbon-plate::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    width: 6px;
+    height: calc(100% - 3px);
+    background: var(--gold-ribbon-dark);
+    border: 1px solid var(--classic-bordo);
+    z-index: -1;
+  }
+  .gold-ribbon-plate::before { left: -5px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%); }
+  .gold-ribbon-plate::after { right: -5px; clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%); }
+
+  .gold-ribbon-name {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 900;
+    color: var(--classic-bordo);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ÖN YÜZ PORTRE / SİLÜET ALANI */
+  .front-portrait-stage {
+    position: relative;
+    width: 100%;
+    height: 176px;
+    border-radius: 8px;
+    border: 1.8px solid var(--olive-frame);
+    background: radial-gradient(circle at 50% 42%, #FAF6EC 0%, #E6DCC4 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 14px rgba(74, 93, 78, 0.14);
+  }
+
+  .front-portrait-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: opacity 0.3s ease;
+  }
+
+  .silhouette-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 42%, #FAF6EC 0%, #E6DCC4 100%);
+    z-index: 2;
+  }
+  .silhouette-overlay svg {
+    width: 122px;
+    height: 136px;
+  }
+  .front-portrait-stage.revealed .silhouette-overlay {
+    display: none;
+  }
+
+  .initials-avatar {
+    font-family: Georgia, serif;
+    font-size: 1.85rem;
+    font-weight: 900;
+    color: var(--olive-frame);
+    letter-spacing: 1px;
+  }
+
+  /* KİM BU OYUNCU KURDELESİ */
+  .mystery-plate {
+    margin: -16px auto 2px;
+    z-index: 4;
+    width: 78%;
+    background: linear-gradient(180deg, #FDF9F0 0%, #EFE5CE 100%);
+    border: 1.8px solid var(--classic-bordo);
+    border-radius: 5px;
+    padding: 3px 8px;
+    text-align: center;
+    box-shadow: 0 3px 7px rgba(44, 34, 30, 0.18);
+  }
+  .mystery-plate .q-marks {
+    font-family: Georgia, serif;
+    font-weight: 900;
+    font-size: 0.78rem;
+    color: var(--classic-bordo);
+    letter-spacing: 0.1em;
+  }
+  .mystery-plate .q-label {
+    font-size: 0.56rem;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ÖN YÜZ BİLGİ VE İPUCU KUTULARI */
+  .career-box {
+    background: rgba(255, 252, 244, 0.9);
+    border: 1.2px solid rgba(74, 93, 78, 0.55);
+    border-radius: 6px;
+    padding: 5px 7px;
+    font-size: 0.65rem;
+    line-height: 1.32;
+  }
+  .career-box strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 0.57rem;
+    text-transform: uppercase;
+    color: var(--classic-bordo);
+    margin-bottom: 2px;
+    letter-spacing: 0.4px;
+  }
+  .career-flow {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .scroll-ribbon {
+    background: linear-gradient(180deg, #F3E6CB 0%, #E4D3B2 100%);
+    border: 1.2px solid var(--gold-ribbon-dark);
+    border-radius: 6px;
+    padding: 5px 7px;
+    text-align: center;
+    font-size: 0.64rem;
+    line-height: 1.28;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* ARKA YÜZ MEVKİ & STATÜ ROZETLERİ + BİLGİ LİSTESİ */
+  .back-role-badges {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: -2px;
+  }
+  .role-badge {
+    background: var(--olive-frame);
+    border: 1px solid var(--gold-ribbon);
+    color: #FAF6EC;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.6rem;
+    font-weight: 800;
+  }
+  .role-badge.secondary {
+    background: var(--classic-bordo);
+    border-color: var(--gold-ribbon);
+    color: #FAF6EC;
+  }
+
+  .back-section-box {
+    background: rgba(255, 252, 244, 0.9);
+    border: 1.2px solid rgba(74, 93, 78, 0.55);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .back-section-title {
+    background: linear-gradient(90deg, #E8DEC3 0%, #DFD1B0 100%);
+    border-bottom: 1px solid rgba(74, 93, 78, 0.45);
+    padding: 3px 7px;
+    font-family: Georgia, serif;
+    font-size: 0.6rem;
+    font-weight: 900;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .back-facts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.64rem;
+    line-height: 1.32;
+    overflow-y: auto;
+    padding: 5px 7px;
+  }
+  .back-facts-list li {
+    padding-left: 9px;
+    position: relative;
+    color: var(--ink);
+  }
+  .back-facts-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--classic-bordo);
+    font-weight: 900;
+  }
+
+  .hint-text {
+    font-size: 0.75rem;
+    color: #efe5d6;
+    text-align: center;
+    line-height: 1.4;
+    background: rgba(0,0,0,0.32);
+    padding: 7px 10px;
+    border-radius: 8px;
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .action-buttons {
+    display: flex; gap: 6px; width: 100%; justify-content: center; flex-wrap: wrap;
+  }
+
+  /* AÇILAN KARTLAR (HAFIZA KÜTÜPHANESİ ŞERİDİ) */
+  .opened-cards-section {
+    border-top: 1px solid rgba(255,255,255,0.14);
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .opened-count-pill {
+    font-size: 0.68rem; font-weight: 700; color: #f3d085;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(212, 160, 56, 0.35);
+    padding: 1px 7px; border-radius: 10px;
+  }
+  .opened-cards-strip {
+    display: flex; gap: 8px; overflow-x: auto; padding: 3px 2px 6px;
+  }
+  .opened-mini-card {
+    flex: 0 0 86px;
+    background: var(--parchment);
+    color: var(--ink);
+    border-radius: 8px;
+    border: 2px solid var(--classic-bordo);
+    padding: 5px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+  }
+  .opened-mini-card:hover { transform: translateY(-2px); border-color: var(--gold-ribbon); }
+  .opened-mini-card.correct { border-color: var(--olive-frame); }
+  .opened-mini-card.wrong { border-color: var(--classic-bordo); }
+  .opened-mini-num { font-size: 0.66rem; font-weight: 900; color: var(--olive-frame); }
+  .opened-mini-name {
+    font-family: Georgia, serif;
+    font-size: 0.64rem; font-weight: 800;
+    color: var(--classic-bordo);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin-top: 2px;
+  }
+  .opened-mini-pos { font-size: 0.58rem; color: #5c4b38; font-weight: 600; }
+
+  /* SAĞ ALAN: YEŞİL FUTBOL SAHASI */
+  .board-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #efe6d5;
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+    border: 4px solid #cbb89d;
+  }
+
+  .board-header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .board-header-title { display: flex; align-items: center; gap: 8px; }
+  .board-header h2 { font-size: 0.9rem; color: #3d2e1e; }
+
+  .pitch-container {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    border: 3px solid #2b4735;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        #2d7a47 0%,
+        #2d7a47 10%,
+        #266b3d 10%,
+        #266b3d 20%
+      );
+    box-shadow: inset 0 0 35px rgba(0,0,0,0.35);
+    overflow: hidden;
+  }
+
+  .pitch-center-watermark {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    opacity: 0.22;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+  }
+
+  .pitch-lines {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  }
+
+  .pos-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 82px;
+    padding: 6px 4px;
+    border-radius: 10px;
+    background: rgba(24, 38, 29, 0.86);
+    border: 2px solid rgba(255, 255, 255, 0.78);
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    z-index: 5;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  }
+  .pos-node:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: #d4a038;
+    color: #1c120c;
+    border-color: #fff;
+    box-shadow: 0 0 15px rgba(243, 208, 133, 0.9);
+  }
+  .pos-node.filled-blue { background: rgba(29, 99, 184, 0.92); border-color: #9ec8ff; }
+  .pos-node.filled-red { background: rgba(194, 54, 43, 0.92); border-color: #ffb3ad; }
+  .pos-code { font-size: 0.76rem; font-weight: 900; letter-spacing: 0.4px; }
+  .pos-label {
+    font-size: 0.62rem; opacity: 0.92;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* BÜYÜTEÇ / KÜTÜPHANE MODALI */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(15, 10, 7, 0.88);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .zoom-container {
+    display: flex; flex-direction: column; gap: 12px; align-items: center; max-width: 780px; width: 100%;
+  }
+  .zoom-cards-row {
+    display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; align-items: center;
+  }
+  .zoom-card-slot {
+    width: 326px;
+    height: 484px;
+    position: relative;
+  }
+  .zoom-nav-bar {
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center;
+    background: rgba(36, 24, 17, 0.95);
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #6b4b36;
+  }
+  .btn-wiki {
+    background: linear-gradient(180deg, #e9dcc4, #cbb795);
+    color: #241911;
+    border: 1.5px solid #8a6d45;
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.76rem;
+  }
+  .btn-club-link {
+    background: linear-gradient(180deg, var(--gold-ribbon-light), var(--gold-ribbon));
+    color: var(--classic-bordo);
+    border: 1.5px solid var(--classic-bordo);
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.76rem;
+  }
+
+  .event-toast {
+    position: fixed; top: 76px; left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: #241811; color: #f7e8c8;
+    border: 2px solid #e5b34b;
+    padding: 9px 18px; border-radius: 12px;
+    font-size: 0.84rem; font-weight: 700;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.65);
+    z-index: 95; opacity: 0; pointer-events: none;
+    transition: all 0.3s ease; text-align: center;
+  }
+  .event-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
 </head>
 <body>
 
-  <header class="app-header">
-    <div class="brand">
-      <div class="brand-badge">PL 26/27</div>
-      <div class="brand-title">
-        <h1>Premier League Çıkartma Albümü</h1>
-        <p>Klasik Koleksiyon Kartları &amp; Oyuncu Tahmin Oyunu</p>
+<div id="event-toast" class="event-toast"></div>
+
+<header>
+  <div class="brand">
+    <img id="header-crest-img" class="header-crest" src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="Kulüp Arması">
+    <div>
+      <h1>PL PITCH DECK — KEŞİF &amp; HAFIZA KÜTÜPHANESİ</h1>
+      <span>2026–27 Sezonu • Kimlik &amp; Kariyer Tahmini + Saha Dizilişi</span>
+    </div>
+  </div>
+
+  <div class="scoreboard">
+    <div id="card-blue" class="player-card active-blue">
+      <span class="pawn-dot pawn-blue"></span>
+      <div style="flex:1;">
+        <div class="player-header-row">
+          <strong>MAVİ</strong>
+          <span id="rank-blue" class="rank-tag">Altyapı Gözlemcisi</span>
+        </div>
+        <div class="score-row">
+          <div id="score-blue" class="score-val">0</div>
+          <div class="player-meta">Doğru Mevki: <span id="found-blue">0</span></div>
+        </div>
       </div>
     </div>
 
-    <div class="controls">
-      <select id="teamSelect" aria-label="Takım Seç"></select>
-      <button id="modeGameBtn" class="btn btn-active">Tahmin Modu</button>
-      <button id="modeLibBtn" class="btn">Kadro Kütüphanesi</button>
-      <div class="score-pill" id="scoreBadge">Skor: 0 / 0</div>
+    <div id="turn-banner" class="turn-banner">Sıra: MAVİ OYUNCU</div>
+
+    <div id="card-red" class="player-card">
+      <span class="pawn-dot pawn-red"></span>
+      <div style="flex:1;">
+        <div class="player-header-row">
+          <strong>KIRMIZI</strong>
+          <span id="rank-red" class="rank-tag">Altyapı Gözlemcisi</span>
+        </div>
+        <div class="score-row">
+          <div id="score-red" class="score-val">0</div>
+          <div class="player-meta">Doğru Mevki: <span id="found-red">0</span></div>
+        </div>
+      </div>
     </div>
-  </header>
+  </div>
 
-  <main class="arena">
-    <!-- Single Card Game Arena -->
-    <div id="gameContainer" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:14px;">
-      <div class="card-scene">
-        <div class="card-flipper" id="cardFlipper">
+  <div class="controls">
+    <select id="club-selector" class="club-select" onchange="changeClub(this.value)" title="Kulüp seçin">
+      <option value="arsenal">Arsenal (Yükleniyor...)</option>
+    </select>
+    <span id="remaining-cards" class="remaining-badge">Kalan: 0</span>
+    <button class="btn-dark" onclick="openFullLibraryModal()">Kütüphane (Tüm Kadro)</button>
+    <button class="btn-dark" onclick="resetGame()">Yeni Oyun</button>
+  </div>
+</header>
 
-          <!-- FRONT FACE -->
-          <section class="sticker-card front" aria-label="Kart Ön Yüzü">
-            <div class="card-outer-border">
-              <div class="card-inner-border">
-                <span class="corner-ornament corner-tl"></span>
-                <span class="corner-ornament corner-tr"></span>
-                <span class="corner-ornament corner-bl"></span>
-                <span class="corner-ornament corner-br"></span>
+<main class="table-surface">
+  <!-- SOL ALAN: KART ÇEKME, 3B KART VE AÇILAN KARTLAR -->
+  <section class="cards-zone">
+    <div class="deck-bar">
+      <div class="level-filters">
+        <button class="lvl-chip active" data-lvl="all" onclick="setLevelFilter('all', this)">Tümü</button>
+        <button class="lvl-chip" data-lvl="kolay" onclick="setLevelFilter('kolay', this)">As (100p)</button>
+        <button class="lvl-chip" data-lvl="orta" onclick="setLevelFilter('orta', this)">Rotasyon (150p)</button>
+        <button class="lvl-chip" data-lvl="zor" onclick="setLevelFilter('zor', this)">Genç (200p)</button>
+      </div>
+      <button id="btn-draw" class="btn-gold" onclick="drawPlayerCard()">Oyuncu Çek</button>
+    </div>
 
-                <div class="card-header">
-                  <div class="club-crest-box" id="frontClubLogo"></div>
-                  <div class="header-center-front">
-                    <div class="club-season" id="frontClubSeason">ARSENAL F.C. • 2026/27</div>
-                  </div>
-                  <div class="jersey-badge-box" id="frontJerseySvg"></div>
-                </div>
+    <div class="zone-title">
+      <span>Aktif Oyuncu Kartı</span>
+      <span id="current-points-badge" style="color:#f3d085; font-weight:800;">Değer: —</span>
+    </div>
 
-                <div class="portrait-frame" id="portraitFrame">
-                  <div class="silhouette-placeholder" id="silhouetteBox">
-                    <svg viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M100 26C77 26 62 43 62 67C62 74 63 80 65 86C61 88 59 94 61 102C63 109 67 113 70 113C73 123 79 131 85 135V152C64 161 32 172 22 198H178C168 172 136 161 115 152V135C121 131 127 123 130 113C133 113 137 109 139 102C141 94 139 88 135 86C137 80 138 74 138 67C138 43 123 26 100 26Z"
-                            fill="#EFE6D2" stroke="#7A6D5B" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </div>
-                  <img id="playerPhotoImg" class="player-photo-real" src="" alt="Oyuncu Fotoğrafı" />
-                </div>
+    <div class="question-stage">
+      <div id="question-slot" class="active-question-slot">
+        <span style="font-size:0.8rem; color:#cbbba4; text-align:center; padding:18px;">
+          Sıranızda kart açmak için <b>Oyuncu Çek</b> butonuna tıklayın.
+        </span>
+      </div>
 
-                <div class="mystery-ribbon">
-                  <div class="q-marks">[ ? ? ? ? ? ? ? ]</div>
-                  <div class="q-sub">KİM BU OYUNCU?</div>
-                </div>
+      <div id="game-hint" class="hint-text">
+        Kadro verisi yükleniyor...
+      </div>
 
-                <div class="clues-panel" id="frontCluesPanel"></div>
+      <div class="action-buttons">
+        <button id="btn-reveal-photo" class="btn-gold" onclick="revealPhotoHint()" disabled>Fotoğraf İpucu (-30p)</button>
+        <button id="btn-pass" class="btn-pass" onclick="passTurn()" disabled>Pas Geç (-30p)</button>
+        <button id="btn-flip" class="btn-dark" onclick="toggleCardFlip()" disabled>Kartı Çevir</button>
+      </div>
+    </div>
+
+    <!-- AÇILAN KARTLAR / HAFIZA KÜTÜPHANESİ ŞERİDİ -->
+    <div class="opened-cards-section">
+      <div class="zone-title">
+        <span>Açılan Kartlar (Hafıza Kütüphanesi)</span>
+        <span id="opened-cards-count" class="opened-count-pill">0</span>
+      </div>
+      <div id="opened-cards-strip" class="opened-cards-strip">
+        <span style="font-size:0.7rem; color:#cbbba4;">Henüz oyuncu açılmadı. Ön ve arka yüzü büyütmek için açılan kartlara tıklayın.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAĞ ALAN: 4-3-3 YEŞİL SAHA DİZİLİŞ TAHTASI -->
+  <section class="board-zone">
+    <div class="board-header">
+      <div class="board-header-title">
+        <img id="board-crest-img" style="width:24px; height:24px; object-fit:contain;" src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="Arma">
+        <h2 id="board-club-title">ARSENAL — 4-3-3 SAHA DİZİLİŞİ &amp; MEVKİ TAHMİNİ</h2>
+      </div>
+      <span style="font-size:0.74rem; color:#6b5842; font-weight:600;">Kariyer yolundan oyuncuyu tanıyın ve sahadaki doğru mevkiine tıklayın</span>
+    </div>
+
+    <div class="pitch-container" id="pitch-container">
+      <img id="pitch-watermark-img" class="pitch-center-watermark" src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="">
+      <svg class="pitch-lines" viewBox="0 0 800 600" preserveAspectRatio="none">
+        <rect x="20" y="15" width="760" height="570" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3"/>
+        <line x1="20" y1="300" x2="780" y2="300" stroke="rgba(255,255,255,0.55)" stroke-width="2.5"/>
+        <circle cx="400" cy="300" r="70" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.5"/>
+        <rect x="220" y="455" width="360" height="130" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+        <rect x="310" y="530" width="180" height="55" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+        <rect x="220" y="15" width="360" height="130" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+      </svg>
+
+      <div id="pitch-nodes-layer"></div>
+    </div>
+  </section>
+</main>
+
+<!-- KART BÜYÜTME VE TAM KADRO KÜTÜPHANE MODALI -->
+<div id="zoom-modal" class="modal-backdrop" onclick="closeZoomModal()">
+  <div class="zoom-container" onclick="event.stopPropagation()">
+    <div class="zoom-cards-row">
+      <div id="zoom-front-slot" class="zoom-card-slot"></div>
+      <div id="zoom-back-slot" class="zoom-card-slot" style="display:none;"></div>
+    </div>
+    <div class="zoom-nav-bar">
+      <button class="btn-dark" onclick="stepLibrary(-1)">◀ Önceki</button>
+      <select id="library-jump-select" class="club-select" onchange="jumpLibraryTo(this.value)"></select>
+      <button class="btn-dark" onclick="stepLibrary(1)">Sonraki ▶</button>
+      <a id="zoom-wiki-link" class="btn-wiki" href="#" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+      <a id="zoom-club-link" class="btn-club-link" href="#" target="_blank" rel="noopener noreferrer">Kulüp Profili</a>
+      <button class="btn-gold" onclick="closeZoomModal()">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const LEVEL_RULES = {
+  kolay: { label: 'AS KADRO', base: 100, ribbonClass: 'ribbon-kolay', slotClass: 'lvl-kolay' },
+  orta:  { label: 'ROTASYON', base: 150, ribbonClass: 'ribbon-orta',  slotClass: 'lvl-orta'  },
+  zor:   { label: 'GENÇ / AKADEMİ', base: 200, ribbonClass: 'ribbon-zor', slotClass: 'lvl-zor' }
+};
+
+const PITCH_SLOTS_433 = [
+  { code: 'GK',  name: 'Kaleci',       x: 50, y: 90 },
+  { code: 'LB',  name: 'Sol Bek',      x: 17, y: 71 },
+  { code: 'LCB', name: 'Sol Stoper',   x: 37, y: 74 },
+  { code: 'RCB', name: 'Sağ Stoper',   x: 63, y: 74 },
+  { code: 'RB',  name: 'Sağ Bek',      x: 83, y: 71 },
+  { code: 'CDM', name: 'Ön Libero',    x: 50, y: 57 },
+  { code: 'LCM', name: 'Sol İç',       x: 34, y: 46 },
+  { code: 'RCM', name: 'Sağ İç',       x: 66, y: 46 },
+  { code: 'LW',  name: 'Sol Kanat',    x: 16, y: 27 },
+  { code: 'ST',  name: 'Santrfor',     x: 50, y: 19 },
+  { code: 'RW',  name: 'Sağ Kanat',    x: 84, y: 27 }
+];
+
+const photoCache = {};
+
+let state = {
+  clubs: [],
+  currentClub: {
+    id: 'arsenal',
+    name: 'Arsenal',
+    primaryColor: '#EF0107',
+    secondaryColor: '#063672',
+    crest: 'https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg',
+    clubBaseUrl: 'https://www.arsenal.com/men/players',
+    file: 'data/arsenal.json'
+  },
+  players: [],
+  usedIds: [],
+  openedPlayers: [],
+  levelFilter: 'all',
+  currentPlayer: 'blue',
+  scores: { blue: 0, red: 0 },
+  found: { blue: 0, red: 0 },
+  activePlayer: null,
+  currentPoints: 0,
+  photoRevealed: false,
+  isFlipped: false,
+  canFlip: false,
+  awaitingGuess: false,
+  slotAssignments: {},
+  libraryIndex: 0,
+  autoTimer: null
+};
+
+function showToast(msg) {
+  const el = document.getElementById('event-toast');
+  el.innerHTML = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3400);
+}
+
+function getScoutRank(score) {
+  if (score >= 900) return 'Baş Gözlemci (Scout)';
+  if (score >= 500) return 'Taktik Analist';
+  if (score >= 200) return 'Kadro Takipçisi';
+  return 'Altyapı Gözlemcisi';
+}
+
+function getInitials(name) {
+  return (name || '?').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+}
+
+/* ÖN VE ARKA ÜST BAŞLIKTA BİREBİR AYNI FORMA GÖRSELİ (NUMARALI) */
+function buildHeaderJerseySvg(number, primaryColor, clubName) {
+  const primary = primaryColor || '#EF0107';
+  const sleeve = '#FFFFFF';
+  const trim = '#8B2626';
+  const label = (clubName || 'CLUB').toUpperCase().slice(0, 8);
+
+  return `
+    <svg width="40" height="44" viewBox="0 0 84 88" xmlns="http://www.w3.org/2000/svg" title="Forma Numarası #${number}">
+      <path d="M22 14 L5 26 L13 41 L23 35 Z" fill="${sleeve}" stroke="${trim}" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M62 14 L79 26 L71 41 L61 35 Z" fill="${sleeve}" stroke="${trim}" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M22 14 Q42 21 62 14 L63 78 Q42 82 21 78 Z" fill="${primary}" stroke="${trim}" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M31 15 Q42 24 53 15" fill="none" stroke="${trim}" stroke-width="2.2"/>
+      <text x="42" y="31" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" letter-spacing="0.4">${label}</text>
+      <text x="42" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="${String(number).length > 1 ? '25' : '28'}" font-weight="900">${number}</text>
+    </svg>
+  `;
+}
+
+/* UZUN OYUNCU İSİMLERİNE GÖRE İSİMLİK FONT BOYUTUNU DİNAMİK ÖLÇEKLER */
+function getRibbonNameFontSize(name) {
+  const len = (name || '').length;
+  if (len <= 12) return '0.84rem';
+  if (len <= 16) return '0.73rem';
+  if (len <= 20) return '0.64rem';
+  return '0.56rem';
+}
+
+async function fetchWikiPortrait(player, imgElement, fallbackEl) {
+  if (!imgElement) return;
+  if (player.photoUrl) {
+    imgElement.src = player.photoUrl;
+    imgElement.style.display = 'block';
+    if (fallbackEl) fallbackEl.style.display = 'none';
+    return;
+  }
+  const slug = player.wikiSlug;
+  if (!slug) {
+    imgElement.style.display = 'none';
+    if (fallbackEl) fallbackEl.style.display = 'block';
+    return;
+  }
+  if (photoCache[slug]) {
+    imgElement.src = photoCache[slug];
+    imgElement.style.display = 'block';
+    if (fallbackEl) fallbackEl.style.display = 'none';
+    return;
+  }
+  try {
+    const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(slug)}`);
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    if (data.thumbnail && data.thumbnail.source) {
+      photoCache[slug] = data.thumbnail.source;
+      imgElement.src = data.thumbnail.source;
+      imgElement.style.display = 'block';
+      if (fallbackEl) fallbackEl.style.display = 'none';
+      return;
+    }
+  } catch (e) {}
+  imgElement.style.display = 'none';
+  if (fallbackEl) fallbackEl.style.display = 'block';
+}
+
+function buildCardHtml(player, options = {}) {
+  const { revealIdentity = false, hidePhoto = true, idPrefix = 'active' } = options;
+  const age = 2026 - (player.birthYear || 2000);
+  const careerText = (player.careerPath || []).join(' ➔ ');
+  const factsHtml = (player.funFacts || []).map(f => `<li>${f}</li>`).join('');
+  const initials = getInitials(player.name);
+  const crestUrl = state.currentClub.crest || '';
+  const crestImg = crestUrl ? `<img class="card-club-crest" src="${crestUrl}" alt="${player.team}">` : '<div></div>';
+  const jerseySvg = buildHeaderJerseySvg(player.number, state.currentClub.primaryColor, player.team);
+  const ribbonFontSize = getRibbonNameFontSize(player.name);
+
+  return `
+    <div id="${idPrefix}-card-3d" class="card-3d-inner">
+      <!-- ÖN YÜZ: KLASİK ÇIKARTMA KARTI GÖRÜNÜMÜ -->
+      <div class="pl-card front">
+        <div class="sticker-outer-frame">
+          <div class="ornate-border">
+            <span class="corner-orn corner-tl"></span>
+            <span class="corner-orn corner-tr"></span>
+            <span class="corner-orn corner-bl"></span>
+            <span class="corner-orn corner-br"></span>
+
+            <!-- EN SOLDA LOGO | ORTADA KULÜP/SEZON | EN SAĞDA NUMARALI FORMA -->
+            <div class="sticker-top-row">
+              ${crestImg}
+              <div class="front-club-banner">
+                <h3>${revealIdentity ? player.name : `${player.team} • 2026/27`}</h3>
+                <div class="ornate-sub">${player.nationality} • Doğum: ${player.birthYear} (${age} Yaş)</div>
+              </div>
+              <div class="sticker-header-jersey">
+                ${jerseySvg}
               </div>
             </div>
-          </section>
 
-          <!-- BACK FACE -->
-          <section class="sticker-card back" aria-label="Kart Arka Yüzü">
-            <div class="card-outer-border">
-              <div class="card-inner-border">
-                <span class="corner-ornament corner-tl"></span>
-                <span class="corner-ornament corner-tr"></span>
-                <span class="corner-ornament corner-bl"></span>
-                <span class="corner-ornament corner-br"></span>
-
-                <div class="card-header">
-                  <div class="club-crest-box" id="backClubLogo"></div>
-                  <div class="gold-ribbon-wrap">
-                    <div class="gold-ribbon">
-                      <div class="player-name-ribbon" id="backPlayerName">OYUNCU ADI</div>
-                    </div>
-                  </div>
-                  <div class="jersey-badge-box" id="backJerseySvg"></div>
+            <!-- PORTRE / SİLÜET ALANI -->
+            <div id="${idPrefix}-portrait" class="front-portrait-stage ${hidePhoto ? '' : 'revealed'}">
+              <img id="${idPrefix}-img" alt="${player.name}" style="display:none;">
+              <div id="${idPrefix}-fallback" class="initials-avatar">${initials}</div>
+              ${hidePhoto ? `
+                <div class="silhouette-overlay">
+                  <svg viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M100 26C77 26 62 43 62 67C62 74 63 80 65 86C61 88 59 94 61 102C63 109 67 113 70 113C73 123 79 131 85 135V152C64 161 32 172 22 198H178C168 172 136 161 115 152V135C121 131 127 123 130 113C133 113 137 109 139 102C141 94 139 88 135 86C137 80 138 74 138 67C138 43 123 26 100 26Z"
+                          fill="#EFE6D2" stroke="#7A6D5B" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
                 </div>
-
-                <div class="position-sub">
-                  <span class="position-pill" id="backPlayerPosition">MEVKİ</span>
-                </div>
-
-                <div class="info-section">
-                  <div class="info-section-header">KARİYER YOLCULUĞU</div>
-                  <ul class="info-list" id="backCareerList"></ul>
-                </div>
-
-                <div class="info-section">
-                  <div class="info-section-header">BAŞARILAR &amp; ÖNE ÇIKANLAR</div>
-                  <ul class="info-list" id="backHonorsList"></ul>
-                </div>
-
-                <div class="info-section">
-                  <div class="info-section-header">İLGİNÇ BİLGİLER</div>
-                  <ul class="info-list" id="backTriviaList"></ul>
-                </div>
-
-                <div class="card-back-links" id="backLinksRow"></div>
-              </div>
+              ` : ''}
             </div>
-          </section>
 
-        </div>
-      </div>
+            <div class="mystery-plate">
+              <div class="q-marks">${revealIdentity ? player.name.toUpperCase() : '[ ? ? ? ? ? ? ? ]'}</div>
+              <div class="q-label">${revealIdentity ? `${player.position} (${player.positionCode})` : 'KİM BU OYUNCU?'}</div>
+            </div>
 
-      <!-- Controls Below Card -->
-      <div class="action-bar">
-        <div class="feedback-banner" id="feedbackBanner"></div>
+            <div class="career-box">
+              <strong>Kariyer Yolu (Kronolojik)</strong>
+              <div class="career-flow">${careerText}</div>
+            </div>
 
-        <div class="guess-row">
-          <input type="text" id="guessInput" class="guess-input" placeholder="Oyuncunun adını tahmin et (ör. Bukayo Saka)..." autocomplete="off" />
-          <button id="submitGuessBtn" class="btn btn-primary">Tahmin Et</button>
-        </div>
-
-        <div class="action-buttons">
-          <button id="revealPhotoBtn" class="btn">Fotoğraf İpucu</button>
-          <button id="flipCardBtn" class="btn">Kartı Çevir</button>
-          <button id="nextPlayerBtn" class="btn">Sonraki Oyuncu →</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Full Squad Library View -->
-    <section class="library-grid" id="libraryGrid" aria-label="Takım Kadrosu"></section>
-  </main>
-
-  <script>
-    const state = {
-      teams: [],
-      currentTeam: null,
-      players: [],
-      currentIndex: 0,
-      photoRevealed: false,
-      isFlipped: false,
-      score: 0,
-      attempts: 0,
-      solvedIds: new Set()
-    };
-
-    const el = {
-      teamSelect: document.getElementById('teamSelect'),
-      modeGameBtn: document.getElementById('modeGameBtn'),
-      modeLibBtn: document.getElementById('modeLibBtn'),
-      scoreBadge: document.getElementById('scoreBadge'),
-      gameContainer: document.getElementById('gameContainer'),
-      libraryGrid: document.getElementById('libraryGrid'),
-      cardFlipper: document.getElementById('cardFlipper'),
-      frontClubLogo: document.getElementById('frontClubLogo'),
-      backClubLogo: document.getElementById('backClubLogo'),
-      frontClubSeason: document.getElementById('frontClubSeason'),
-      frontJerseySvg: document.getElementById('frontJerseySvg'),
-      backJerseySvg: document.getElementById('backJerseySvg'),
-      portraitFrame: document.getElementById('portraitFrame'),
-      playerPhotoImg: document.getElementById('playerPhotoImg'),
-      frontCluesPanel: document.getElementById('frontCluesPanel'),
-      backPlayerName: document.getElementById('backPlayerName'),
-      backPlayerPosition: document.getElementById('backPlayerPosition'),
-      backCareerList: document.getElementById('backCareerList'),
-      backHonorsList: document.getElementById('backHonorsList'),
-      backTriviaList: document.getElementById('backTriviaList'),
-      backLinksRow: document.getElementById('backLinksRow'),
-      guessInput: document.getElementById('guessInput'),
-      submitGuessBtn: document.getElementById('submitGuessBtn'),
-      revealPhotoBtn: document.getElementById('revealPhotoBtn'),
-      flipCardBtn: document.getElementById('flipCardBtn'),
-      nextPlayerBtn: document.getElementById('nextPlayerBtn'),
-      feedbackBanner: document.getElementById('feedbackBanner')
-    };
-
-    // Generates identical vector jersey SVG for front & back headers
-    function createJerseySVG(number, kitColors, shortName) {
-      const primary = kitColors?.primary || '#EF0107';
-      const sleeves = kitColors?.sleeves || '#FFFFFF';
-      const textCol = kitColors?.numberColor || '#FFFFFF';
-      const trimCol = kitColors?.trim || '#8B2626';
-      const label = (shortName || '').toUpperCase().slice(0, 9);
-
-      return `
-        <svg viewBox="0 0 84 88" width="56" height="60" xmlns="http://www.w3.org/2000/svg" aria-label="Forma Numarası ${number}">
-          <!-- Left & Right Sleeves -->
-          <path d="M22 14 L5 26 L13 41 L23 35 Z" fill="${sleeves}" stroke="${trimCol}" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M62 14 L79 26 L71 41 L61 35 Z" fill="${sleeves}" stroke="${trimCol}" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Torso -->
-          <path d="M22 14 Q42 21 62 14 L63 78 Q42 82 21 78 Z" fill="${primary}" stroke="${trimCol}" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Collar -->
-          <path d="M31 15 Q42 24 53 15" fill="none" stroke="${trimCol}" stroke-width="2.2"/>
-          <!-- Club Mini Label -->
-          <text x="42" y="31" text-anchor="middle" fill="${textCol}" font-family="Plus Jakarta Sans, sans-serif" font-size="6.8" font-weight="800" letter-spacing="0.4">${label}</text>
-          <!-- Squad Number -->
-          <text x="42" y="61" text-anchor="middle" fill="${textCol}" font-family="Cinzel, serif" font-size="27" font-weight="800">${number}</text>
-        </svg>
-      `;
-    }
-
-    function createCrestHTML(team) {
-      if (team.logoUrl) {
-        return `<img src="${team.logoUrl}" alt="${team.name} Logosu" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div style="display:none; width:50px; height:56px; border-radius:8px 8px 24px 24px; background:${team.kitColors?.primary || '#8B2626'}; border:2px solid #C8A96A; color:#fff; font-family:Cinzel,serif; font-weight:800; font-size:0.85rem; align-items:center; justify-content:center;">${team.shortCode}</div>`;
-      }
-      return `<div style="width:50px; height:56px; border-radius:8px 8px 24px 24px; background:${team.kitColors?.primary || '#8B2626'}; border:2px solid #C8A96A; color:#fff; font-family:Cinzel,serif; font-weight:800; font-size:0.85rem; display:flex; align-items:center; justify-content:center;">${team.shortCode}</div>`;
-    }
-
-    // Dynamically scales player name font size inside ribbon for long names
-    function fitRibbonText(text) {
-      const len = text.length;
-      if (len <= 12) return '1.08rem';
-      if (len <= 16) return '0.94rem';
-      if (len <= 21) return '0.80rem';
-      return '0.68rem';
-    }
-
-    function renderCard() {
-      const team = state.currentTeam;
-      const p = state.players[state.currentIndex];
-      if (!team || !p) return;
-
-      // Reset states
-      state.photoRevealed = false;
-      state.isFlipped = false;
-      el.portraitFrame.classList.remove('photo-revealed');
-      el.cardFlipper.classList.remove('is-flipped');
-      el.revealPhotoBtn.textContent = 'Fotoğraf İpucu';
-      el.feedbackBanner.className = 'feedback-banner';
-      el.feedbackBanner.textContent = '';
-      el.guessInput.value = '';
-
-      // Shared Crest & Identical Jersey SVG on Front & Back
-      const crestMarkup = createCrestHTML(team);
-      const jerseyMarkup = createJerseySVG(p.number, team.kitColors, team.shortCode);
-
-      el.frontClubLogo.innerHTML = crestMarkup;
-      el.backClubLogo.innerHTML = crestMarkup;
-      el.frontJerseySvg.innerHTML = jerseyMarkup;
-      el.backJerseySvg.innerHTML = jerseyMarkup;
-
-      // Front Header & Photo
-      el.frontClubSeason.textContent = `${team.officialName.toUpperCase()} • 2026/27`;
-      el.playerPhotoImg.src = p.photoUrl || '';
-      el.playerPhotoImg.alt = `${p.name} portresi`;
-
-      // Front Clues (No position or squad status spoilers)
-      const clues = [
-        { label: 'MİLLİYET', value: `${p.nationality} ${p.flag || ''}` },
-        { label: 'DOĞUM YILI', value: p.birthYear },
-        { label: 'TAKIMDAKİ SÜRESİ', value: p.tenure },
-        { label: 'BAŞARI İPUCU', value: p.frontHonorClue },
-        { label: 'MİLLİ TAKIM / ÖNE ÇIKAN', value: p.frontExtraClue }
-      ];
-
-      el.frontCluesPanel.innerHTML = clues.map(c => `
-        <div class="clue-row">
-          <span class="clue-bullet">•</span>
-          <div><span class="clue-label">${c.label}:</span> ${c.value}</div>
-        </div>
-      `).join('');
-
-      // Back Header Ribbon Name (Dynamic Scaling)
-      el.backPlayerName.textContent = p.name;
-      el.backPlayerName.style.fontSize = fitRibbonText(p.name);
-      el.backPlayerPosition.textContent = `${p.position}${p.squadRole ? ' • ' + p.squadRole : ''}`;
-
-      // Back Lists
-      el.backCareerList.innerHTML = (p.career || []).map(item => `<li>${item}</li>`).join('');
-      el.backHonorsList.innerHTML = (p.honors || []).map(item => `<li>${item}</li>`).join('');
-      el.backTriviaList.innerHTML = (p.trivia || []).map(item => `<li>${item}</li>`).join('');
-
-      // Clickable Official Links (Only rendered if valid URLs exist)
-      const links = [];
-      if (p.wikipediaUrl) {
-        links.push(`<a href="${p.wikipediaUrl}" target="_blank" rel="noopener noreferrer">Wikipedia Profili ↗</a>`);
-      }
-      if (p.clubProfileUrl) {
-        links.push(`<a href="${p.clubProfileUrl}" target="_blank" rel="noopener noreferrer">${team.name} Resmi Profili ↗</a>`);
-      }
-      el.backLinksRow.innerHTML = links.join('');
-      el.backLinksRow.style.display = links.length ? 'flex' : 'none';
-    }
-
-    function renderLibrary() {
-      const team = state.currentTeam;
-      if (!team) return;
-      el.libraryGrid.innerHTML = state.players.map((p, idx) => `
-        <div class="mini-sticker" data-idx="${idx}">
-          <div class="mini-info">
-            <h4>#${p.number} ${p.name}</h4>
-            <span>${p.position} • ${p.nationality}</span>
+            <div class="scroll-ribbon">
+              ${player.hint}
+            </div>
           </div>
-          <div>${createJerseySVG(p.number, team.kitColors, team.shortCode)}</div>
         </div>
+      </div>
+
+      <!-- ARKA YÜZ: EN SOLDA LOGO | ORTADA İSİMLİK | EN SAĞDA FORMA (FOTOĞRAF YOK) -->
+      <div class="pl-card back">
+        <div class="sticker-outer-frame">
+          <div class="ornate-border">
+            <span class="corner-orn corner-tl"></span>
+            <span class="corner-orn corner-tr"></span>
+            <span class="corner-orn corner-bl"></span>
+            <span class="corner-orn corner-br"></span>
+
+            <!-- EN SOLDA KULÜP LOGOSU | ORTADA ÖLÇEKLENEN İSİMLİK | EN SAĞDA FORMA -->
+            <div class="sticker-top-row">
+              ${crestImg}
+              <div class="gold-ribbon-plate">
+                <div class="gold-ribbon-name" style="font-size:${ribbonFontSize};">${player.name}</div>
+              </div>
+              <div class="sticker-header-jersey">
+                ${jerseySvg}
+              </div>
+            </div>
+
+            <div class="back-role-badges">
+              <span class="role-badge">Mevki: ${player.position} (${player.positionCode})</span>
+              <span class="role-badge secondary">${player.squadRole}</span>
+            </div>
+
+            <div class="scroll-ribbon" style="font-size:0.62rem;">
+              <strong>Öne Çıkan Veri:</strong> ${player.statsSummary}
+            </div>
+
+            <div class="back-section-box" style="flex:1; min-height:0;">
+              <div class="back-section-title">Kariyer Özeti &amp; İlginç Bilgiler</div>
+              <ul class="back-facts-list">
+                <li><strong>Kariyer:</strong> ${careerText}</li>
+                ${factsHtml}
+              </ul>
+            </div>
+
+            <div style="text-align:center; font-size:0.6rem; font-weight:700; color:var(--classic-bordo); border-top:1px dashed rgba(139,38,38,0.35); padding-top:3px;">
+              ${player.team} • ${player.nationality} (${player.birthYear}) • 2026–27 Resmi Kadro
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderPitchNodes() {
+  const layer = document.getElementById('pitch-nodes-layer');
+  layer.innerHTML = PITCH_SLOTS_433.map(slot => {
+    const assigned = state.slotAssignments[slot.code];
+    const cls = assigned ? `filled-${assigned.owner}` : '';
+    const subText = assigned ? assigned.playerName : slot.name;
+    return `
+      <div class="pos-node ${cls}"
+           style="left:${slot.x}%; top:${slot.y}%;"
+           onclick="handlePitchSlotClick('${slot.code}')"
+           title="${slot.name} (${slot.code})">
+        <div class="pos-code">${slot.code}</div>
+        <div class="pos-label">${subText}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function setLevelFilter(lvl, btnEl) {
+  state.levelFilter = lvl;
+  document.querySelectorAll('.lvl-chip').forEach(b => b.classList.remove('active'));
+  btnEl.classList.add('active');
+}
+
+function drawPlayerCard() {
+  if (state.awaitingGuess) return;
+
+  let pool = state.players.filter(p => !state.usedIds.includes(p.id));
+  if (state.levelFilter !== 'all') {
+    const filtered = pool.filter(p => p.level === state.levelFilter);
+    if (filtered.length > 0) pool = filtered;
+  }
+
+  if (pool.length === 0) {
+    showToast('Seçili havuzdaki tüm oyuncular tamamlandı!');
+    return;
+  }
+
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  const rule = LEVEL_RULES[chosen.level] || LEVEL_RULES.kolay;
+
+  state.usedIds.push(chosen.id);
+  state.activePlayer = chosen;
+  state.currentPoints = rule.base;
+  state.photoRevealed = false;
+  state.isFlipped = false;
+  state.canFlip = false;
+  state.awaitingGuess = true;
+
+  const qSlot = document.getElementById('question-slot');
+  qSlot.className = `active-question-slot ${rule.slotClass}`;
+  qSlot.innerHTML = `
+    <div class="difficulty-ribbon ${rule.ribbonClass}">${rule.label} • ${rule.base} PUAN</div>
+    <div class="card-3d-wrapper" onclick="openPlayerZoom(state.activePlayer, state.canFlip)">
+      ${buildCardHtml(chosen, { revealIdentity: false, hidePhoto: true, idPrefix: 'active' })}
+    </div>
+  `;
+
+  fetchWikiPortrait(chosen, document.getElementById('active-img'), document.getElementById('active-fallback'));
+
+  const pName = state.currentPlayer === 'blue' ? 'Mavi' : 'Kırmızı';
+  document.getElementById('game-hint').innerHTML =
+    `Forma numarası ve kariyer yolundan oyuncuyu tanıyın; sağdaki sahada <b>doğru mevkiine</b> tıklayın (${pName} • <b>${rule.base}p</b>).`;
+
+  updateUI();
+}
+
+function revealPhotoHint() {
+  if (!state.awaitingGuess || !state.activePlayer || state.photoRevealed) return;
+  state.photoRevealed = true;
+  state.currentPoints = Math.max(20, state.currentPoints - 30);
+
+  const frame = document.getElementById('active-portrait');
+  if (frame) {
+    frame.classList.add('revealed');
+  }
+  showToast(`Fotoğraf ipucu açıldı! Güncel ödül: <b>${state.currentPoints} Puan</b>`);
+  updateUI();
+}
+
+function handlePitchSlotClick(slotCode) {
+  if (!state.awaitingGuess || !state.activePlayer) return;
+
+  const p = state.activePlayer;
+  const isCorrect = (slotCode === p.positionCode);
+  state.awaitingGuess = false;
+  state.canFlip = true;
+
+  const qSlot = document.getElementById('question-slot');
+  const rule = LEVEL_RULES[p.level] || LEVEL_RULES.kolay;
+  qSlot.innerHTML = `
+    <div class="difficulty-ribbon ${rule.ribbonClass}">${p.name} • ${p.positionCode}</div>
+    <div class="card-3d-wrapper" onclick="openPlayerZoom(state.activePlayer, true)">
+      ${buildCardHtml(p, { revealIdentity: true, hidePhoto: false, idPrefix: 'active' })}
+    </div>
+  `;
+  fetchWikiPortrait(p, document.getElementById('active-img'), document.getElementById('active-fallback'));
+
+  setTimeout(() => {
+    state.isFlipped = true;
+    const inner = document.getElementById('active-card-3d');
+    if (inner) inner.classList.add('flipped');
+  }, 120);
+
+  if (isCorrect) {
+    state.scores[state.currentPlayer] += state.currentPoints;
+    state.found[state.currentPlayer] += 1;
+    state.slotAssignments[slotCode] = { owner: state.currentPlayer, playerName: p.name };
+    recordOpenedPlayer(p, 'correct');
+    document.getElementById('game-hint').innerHTML =
+      `<b style="color:#00ff85;">DOĞRU MEVKİ: ${p.name} (${p.position}) • +${state.currentPoints} Puan!</b><br>Kart üzerine tıklayarak tam boy inceleyebilir ve resmi profillere ulaşabilirsiniz.`;
+  } else {
+    state.scores[state.currentPlayer] = Math.max(0, state.scores[state.currentPlayer] - 40);
+    recordOpenedPlayer(p, 'wrong');
+    document.getElementById('game-hint').innerHTML =
+      `<b style="color:#ff8a80;">YANLIŞ MEVKİ! (-40p)</b> ${p.name} oyuncusunun doğru mevkii: <b>${p.position} (${p.positionCode})</b>.`;
+  }
+
+  renderPitchNodes();
+  updateUI();
+  scheduleNextTurn();
+}
+
+function passTurn() {
+  if (!state.awaitingGuess || !state.activePlayer) return;
+  const p = state.activePlayer;
+  state.awaitingGuess = false;
+  state.canFlip = true;
+  state.scores[state.currentPlayer] = Math.max(0, state.scores[state.currentPlayer] - 30);
+  recordOpenedPlayer(p, 'wrong');
+
+  const qSlot = document.getElementById('question-slot');
+  const rule = LEVEL_RULES[p.level] || LEVEL_RULES.kolay;
+  qSlot.innerHTML = `
+    <div class="difficulty-ribbon ${rule.ribbonClass}">${p.name} • ${p.positionCode}</div>
+    <div class="card-3d-wrapper" onclick="openPlayerZoom(state.activePlayer, true)">
+      ${buildCardHtml(p, { revealIdentity: true, hidePhoto: false, idPrefix: 'active' })}
+    </div>
+  `;
+  fetchWikiPortrait(p, document.getElementById('active-img'), document.getElementById('active-fallback'));
+
+  setTimeout(() => {
+    state.isFlipped = true;
+    const inner = document.getElementById('active-card-3d');
+    if (inner) inner.classList.add('flipped');
+  }, 100);
+
+  document.getElementById('game-hint').innerHTML =
+    `<b style="color:#ffb74d;">PAS GEÇİLDİ (-30p)</b> • Oyuncu: <b>${p.name}</b> (${p.position}).`;
+
+  updateUI();
+  scheduleNextTurn();
+}
+
+function toggleCardFlip() {
+  if (!state.canFlip) return;
+  const inner = document.getElementById('active-card-3d');
+  if (!inner) return;
+  state.isFlipped = !state.isFlipped;
+  inner.classList.toggle('flipped', state.isFlipped);
+}
+
+function scheduleNextTurn() {
+  if (state.autoTimer) clearTimeout(state.autoTimer);
+  state.autoTimer = setTimeout(() => {
+    state.currentPlayer = state.currentPlayer === 'blue' ? 'red' : 'blue';
+    state.activePlayer = null;
+    state.canFlip = false;
+    state.isFlipped = false;
+    updateUI();
+  }, 3400);
+}
+
+function recordOpenedPlayer(player, status) {
+  if (state.openedPlayers.some(x => x.id === player.id)) return;
+  state.openedPlayers.push({ ...player, status });
+  renderOpenedStrip();
+}
+
+function renderOpenedStrip() {
+  const strip = document.getElementById('opened-cards-strip');
+  document.getElementById('opened-cards-count').textContent = state.openedPlayers.length;
+
+  if (state.openedPlayers.length === 0) {
+    strip.innerHTML = '<span style="font-size:0.7rem; color:#cbbba4;">Henüz oyuncu açılmadı. Ön ve arka yüzü büyütmek için açılan kartlara tıklayın.</span>';
+    return;
+  }
+
+  strip.innerHTML = state.openedPlayers.map(p => `
+    <div class="opened-mini-card ${p.status}" onclick="openPlayerZoomById('${p.id}')" title="${p.name} — İncelemek için tıklayın">
+      <div class="opened-mini-num">#${p.number} • ${p.positionCode}</div>
+      <div class="opened-mini-name">${p.name}</div>
+      <div class="opened-mini-pos">${p.squadRole}</div>
+    </div>
+  `).join('');
+}
+
+function openPlayerZoomById(id) {
+  const idx = state.players.findIndex(x => x.id === id);
+  if (idx !== -1) {
+    state.libraryIndex = idx;
+    openPlayerZoom(state.players[idx], true);
+  }
+}
+
+function openPlayerZoom(player, showFull) {
+  if (!player) return;
+  const idx = state.players.findIndex(x => x.id === player.id);
+  if (idx !== -1) state.libraryIndex = idx;
+
+  const frontSlot = document.getElementById('zoom-front-slot');
+  const backSlot = document.getElementById('zoom-back-slot');
+
+  frontSlot.innerHTML = buildCardHtml(player, {
+    revealIdentity: showFull,
+    hidePhoto: !showFull && !state.photoRevealed,
+    idPrefix: 'zoomf'
+  });
+  fetchWikiPortrait(player, document.getElementById('zoomf-img'), document.getElementById('zoomf-fallback'));
+
+  if (showFull) {
+    backSlot.style.display = 'block';
+    backSlot.innerHTML = buildCardHtml(player, {
+      revealIdentity: true,
+      hidePhoto: false,
+      idPrefix: 'zoomb'
+    });
+    const innerBack = document.getElementById('zoomb-card-3d');
+    if (innerBack) innerBack.classList.add('flipped');
+  } else {
+    backSlot.style.display = 'none';
+  }
+
+  const jumpSel = document.getElementById('library-jump-select');
+  if (jumpSel && jumpSel.options.length > 0) jumpSel.value = String(state.libraryIndex);
+
+  const wikiBtn = document.getElementById('zoom-wiki-link');
+  wikiBtn.href = player.wikipedia || (player.wikiSlug ? `https://en.wikipedia.org/wiki/${player.wikiSlug}` : 'https://en.wikipedia.org/wiki/Arsenal_F.C.');
+
+  const clubBtn = document.getElementById('zoom-club-link');
+  clubBtn.href = player.clubUrl || state.currentClub.clubBaseUrl || 'https://www.arsenal.com/men/players';
+  clubBtn.textContent = `${state.currentClub.name} Resmi Profil`;
+
+  document.getElementById('zoom-modal').classList.add('open');
+}
+
+function stepLibrary(delta) {
+  if (state.players.length === 0) return;
+  state.libraryIndex = (state.libraryIndex + delta + state.players.length) % state.players.length;
+  openPlayerZoom(state.players[state.libraryIndex], true);
+}
+
+function jumpLibraryTo(idxStr) {
+  const idx = Number(idxStr);
+  if (!isNaN(idx) && state.players[idx]) {
+    state.libraryIndex = idx;
+    openPlayerZoom(state.players[idx], true);
+  }
+}
+
+function openFullLibraryModal() {
+  if (state.players.length === 0) return;
+  state.libraryIndex = 0;
+  openPlayerZoom(state.players[0], true);
+}
+
+function closeZoomModal() {
+  document.getElementById('zoom-modal').classList.remove('open');
+}
+
+function updateUI() {
+  document.getElementById('score-blue').textContent = state.scores.blue;
+  document.getElementById('score-red').textContent = state.scores.red;
+  document.getElementById('found-blue').textContent = state.found.blue;
+  document.getElementById('found-red').textContent = state.found.red;
+  document.getElementById('rank-blue').textContent = getScoutRank(state.scores.blue);
+  document.getElementById('rank-red').textContent = getScoutRank(state.scores.red);
+
+  document.getElementById('card-blue').classList.toggle('active-blue', state.currentPlayer === 'blue');
+  document.getElementById('card-red').classList.toggle('active-red', state.currentPlayer === 'red');
+
+  const banner = document.getElementById('turn-banner');
+  banner.textContent = `Sıra: ${state.currentPlayer === 'blue' ? 'MAVİ OYUNCU' : 'KIRMIZI OYUNCU'}`;
+  banner.style.borderLeft = `6px solid ${state.currentPlayer === 'blue' ? '#1d63b8' : '#c2362b'}`;
+
+  const rem = Math.max(0, state.players.length - state.usedIds.length);
+  document.getElementById('remaining-cards').textContent = `Kalan: ${rem}`;
+  document.getElementById('current-points-badge').textContent = state.activePlayer
+    ? `Ödül: ${state.currentPoints} Puan`
+    : 'Değer: —';
+
+  document.getElementById('btn-draw').disabled = state.awaitingGuess || rem === 0;
+  document.getElementById('btn-reveal-photo').disabled = !state.awaitingGuess || state.photoRevealed;
+  document.getElementById('btn-pass').disabled = !state.awaitingGuess;
+  document.getElementById('btn-flip').disabled = !state.canFlip;
+}
+
+function applyClubBranding(club) {
+  state.currentClub = club;
+  document.documentElement.style.setProperty('--club-primary', club.primaryColor || '#EF0107');
+  document.documentElement.style.setProperty('--club-secondary', club.secondaryColor || '#063672');
+  document.getElementById('board-club-title').textContent = `${club.name.toUpperCase()} — 4-3-3 SAHA DİZİLİŞİ & MEVKİ TAHMİNİ`;
+
+  const crestSrc = club.crest || '';
+  ['header-crest-img', 'board-crest-img', 'pitch-watermark-img'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.src = crestSrc;
+      el.style.display = crestSrc ? 'block' : 'none';
+    }
+  });
+}
+
+async function loadClubData(clubId) {
+  const club = state.clubs.find(c => c.id === clubId) || state.currentClub;
+  applyClubBranding(club);
+
+  try {
+    const res = await fetch(`${club.file}?v=${Date.now()}`);
+    if (res.ok) {
+      state.players = await res.json();
+      const jumpSel = document.getElementById('library-jump-select');
+      jumpSel.innerHTML = state.players.map((p, i) => `<option value="${i}">#${p.number} ${p.name} (${p.positionCode})</option>`).join('');
+    }
+  } catch (e) {
+    document.getElementById('game-hint').innerHTML =
+      '<b>Uyarı:</b> GitHub Pages veya yerel sunucu üzerinden açtığınızda <code>data/arsenal.json</code> otomatik yüklenir.';
+  }
+
+  resetGame();
+}
+
+async function initApp() {
+  renderPitchNodes();
+  try {
+    const res = await fetch(`takimlar.json?v=${Date.now()}`);
+    if (res.ok) {
+      state.clubs = await res.json();
+      const sel = document.getElementById('club-selector');
+      sel.innerHTML = state.clubs.map(c => `
+        <option value="${c.id}" ${c.active ? '' : 'disabled'}>
+          ${c.name} ${c.active ? '' : '(Yakında)'}
+        </option>
       `).join('');
-
-      el.libraryGrid.querySelectorAll('.mini-sticker').forEach(card => {
-        card.addEventListener('click', () => {
-          state.currentIndex = Number(card.dataset.idx);
-          switchMode('game');
-          renderCard();
-          // In library inspection, flip directly to show full profile
-          state.isFlipped = true;
-          el.cardFlipper.classList.add('is-flipped');
-        });
-      });
     }
+  } catch (e) {}
+  await loadClubData('arsenal');
+}
 
-    function normalizeStr(str) {
-      return str
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
-        .replace(/ı/g, 'i')
-        .replace(/ğ/g, 'g')
-        .replace(/ü/g, 'u')
-        .replace(/ş/g, 's')
-        .replace(/ö/g, 'o')
-        .replace(/ç/g, 'c')
-        .trim();
-    }
+function changeClub(clubId) {
+  loadClubData(clubId);
+}
 
-    function handleGuess() {
-      const p = state.players[state.currentIndex];
-      const raw = el.guessInput.value;
-      if (!p || !raw.trim()) return;
+function resetGame() {
+  if (state.autoTimer) clearTimeout(state.autoTimer);
+  state.usedIds = [];
+  state.openedPlayers = [];
+  state.scores = { blue: 0, red: 0 };
+  state.found = { blue: 0, red: 0 };
+  state.activePlayer = null;
+  state.awaitingGuess = false;
+  state.canFlip = false;
+  state.slotAssignments = {};
+  renderPitchNodes();
+  renderOpenedStrip();
+  document.getElementById('question-slot').innerHTML =
+    '<span style="font-size:0.8rem; color:#cbbba4; text-align:center; padding:18px;">Sıranızda kart açmak için <b>Oyuncu Çek</b> butonuna tıklayın.</span>';
+  document.getElementById('game-hint').innerHTML =
+    `${state.players.length} oyuncu yüklendi (2026–27 kadrosu). Başlamak için <b>Oyuncu Çek</b> butonuna tıklayın.`;
+  updateUI();
+}
 
-      const guess = normalizeStr(raw);
-      const target = normalizeStr(p.name);
-      const parts = target.split(' ');
-      const lastName = parts[parts.length - 1];
-
-      state.attempts += 1;
-      if (guess === target || (lastName.length >= 4 && guess === lastName)) {
-        if (!state.solvedIds.has(p.id)) {
-          state.score += 1;
-          state.solvedIds.add(p.id);
-        }
-        el.feedbackBanner.className = 'feedback-banner success';
-        el.feedbackBanner.textContent = `Doğru Tahmin! ${p.name} (#${p.number})`;
-        state.photoRevealed = true;
-        el.portraitFrame.classList.add('photo-revealed');
-        state.isFlipped = true;
-        el.cardFlipper.classList.add('is-flipped');
-      } else {
-        el.feedbackBanner.className = 'feedback-banner error';
-        el.feedbackBanner.textContent = 'Yanlış tahmin! İpuçlarını tekrar inceleyebilir veya fotoğraf ipucunu açabilirsin.';
-      }
-      el.scoreBadge.textContent = `Skor: ${state.score} / ${state.attempts}`;
-    }
-
-    function switchMode(mode) {
-      if (mode === 'game') {
-        el.modeGameBtn.classList.add('btn-active');
-        el.modeLibBtn.classList.remove('btn-active');
-        el.gameContainer.style.display = 'flex';
-        el.libraryGrid.classList.remove('active');
-      } else {
-        el.modeLibBtn.classList.add('btn-active');
-        el.modeGameBtn.classList.remove('btn-active');
-        el.gameContainer.style.display = 'none';
-        el.libraryGrid.classList.add('active');
-      }
-    }
-
-    async function loadTeam(teamId) {
-      const team = state.teams.find(t => t.id === teamId) || state.teams[0];
-      if (!team) return;
-      state.currentTeam = team;
-      const res = await fetch(team.dataFile);
-      const data = await res.json();
-      state.players = data.players || [];
-      state.currentIndex = 0;
-      renderCard();
-      renderLibrary();
-    }
-
-    async function init() {
-      const res = await fetch('takimlar.json');
-      const data = await res.json();
-      state.teams = data.teams || [];
-
-      el.teamSelect.innerHTML = state.teams.map(t =>
-        `<option value="${t.id}">${t.name}</option>`
-      ).join('');
-
-      el.teamSelect.addEventListener('change', e => loadTeam(e.target.value));
-      el.modeGameBtn.addEventListener('click', () => switchMode('game'));
-      el.modeLibBtn.addEventListener('click', () => switchMode('library'));
-
-      el.revealPhotoBtn.addEventListener('click', () => {
-        state.photoRevealed = !state.photoRevealed;
-        el.portraitFrame.classList.toggle('photo-revealed', state.photoRevealed);
-        el.revealPhotoBtn.textContent = state.photoRevealed ? 'Silüete Dön' : 'Fotoğraf İpucu';
-      });
-
-      el.flipCardBtn.addEventListener('click', () => {
-        state.isFlipped = !state.isFlipped;
-        el.cardFlipper.classList.toggle('is-flipped', state.isFlipped);
-      });
-
-      el.nextPlayerBtn.addEventListener('click', () => {
-        if (!state.players.length) return;
-        state.currentIndex = (state.currentIndex + 1) % state.players.length;
-        renderCard();
-      });
-
-      el.submitGuessBtn.addEventListener('click', handleGuess);
-      el.guessInput.addEventListener('keydown', e => {
-        if (e.key === 'Enter') handleGuess();
-      });
-
-      if (state.teams.length) {
-        await loadTeam(state.teams[0].id);
-      }
-    }
-
-    init();
-  </script>
+initApp();
+</script>
 </body>
 </html>
