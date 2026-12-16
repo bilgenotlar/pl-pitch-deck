@@ -744,33 +744,35 @@
     "photoUrl": ""
   },
   {
-    "id": "ars_jesus",
+    "id": "ars_madueke",
     "teamId": "arsenal",
     "team": "Arsenal",
-    "name": "Gabriel Jesus",
-    "number": 9,
-    "nationality": "Brezilya",
-    "birthYear": 1997,
-    "position": "Santrfor / Kanat",
-    "positionCode": "ST",
+    "name": "Noni Madueke",
+    "number": 20,
+    "nationality": "İngiltere",
+    "birthYear": 2002,
+    "position": "Sağ Kanat / Sol Kanat",
+    "positionCode": "RW",
     "positionGroup": "Forvet",
     "squadRole": "Rotasyon",
     "level": "orta",
     "careerPath": [
-      "Palmeiras",
-      "Manchester City",
+      "Crystal Palace Altyapı",
+      "Tottenham Altyapı",
+      "PSV Eindhoven",
+      "Chelsea",
       "Arsenal"
     ],
-    "statsSummary": "4 Premier Lig şampiyonluğu; gol attığı 60+ Premier Lig maçında yenilgisizlik serisi",
-    "hint": "2014 Dünya Kupası'nda sokakları boyarken 4 yıl sonra Brezilya'nın 9 numarası olarak sahaya çıkan enerji kaynağı.",
+    "statsSummary": "İngiltere U21 Avrupa Şampiyonu; patlayıcı sol ayaklı kanat forvet",
+    "hint": "Genç yaşta İngiltere'den ayrılıp PSV Eindhoven'da parladıktan sonra Chelsea ve Arsenal formaları giyen Kuzey Londra doğumlu kanat oyuncusu.",
     "funFacts": [
-      "Premier Lig kariyerinde gol attığı ilk 60 maçın hiçbirinde takımı mağlup olmadı (55 galibiyet, 5 beraberlik).",
-      "Telefonla konuşma şeklindeki gol sevinci, kendisine her maçtan sonra telefon açan annesi Vera'ya ithaf edilmiştir.",
-      "2016'da Palmeiras'ı 22 yıl aradan sonra Brezilya Serie A şampiyonluğuna taşıdı."
+      "16 yaşında Manchester United'ın teklifini geri çevirip daha hızlı A takım şansı bulmak için Hollanda ekibi PSV Eindhoven'a transfer oldu.",
+      "2023 UEFA Avrupa U21 Şampiyonası'nı kazanan İngiltere kadrosunun kilit hücum oyuncularından biriydi.",
+      "Sağ kanattan sol ayağıyla içeri kat ettiği bire bir driplingleriyle tanınır."
     ],
-    "wikiSlug": "Gabriel_Jesus",
-    "wikipedia": "https://en.wikipedia.org/wiki/Gabriel_Jesus",
-    "clubUrl": "https://www.arsenal.com/men/players/gabriel-jesus",
+    "wikiSlug": "Noni_Madueke",
+    "wikipedia": "https://en.wikipedia.org/wiki/Noni_Madueke",
+    "clubUrl": "https://www.arsenal.com/men/players/noni-madueke",
     "photoUrl": ""
   },
   {
@@ -798,7 +800,7 @@
     "hint": "PAOK'ta parlayıp Almanya 2. Ligi'nde gol kralı olduktan ve Club Brugge'de yıldızlaştıktan sonra Premier Lig'e dönen Yunan kanat oyuncusu.",
     "funFacts": [
       "2023-24 sezonunda Fortuna Düsseldorf formasıyla 22 gol atarak 2. Bundesliga gol kralı oldu.",
-      "Club Brugge formasıyla Şampiyonlar Ligi'nde sergilediği skor katkısı sonrası Leandro Trossard'ın ayrılığının ardından Arsenal kanat rotasyonuna katıldı.",
+      "Club Brugge formasıyla Şampiyonlar Ligi'nde sergilediği skor katkısı sonrası Arsenal kanat rotasyonuna katıldı.",
       "Her iki kanatta da içe kat ederek attığı sert şutlarla tanınır."
     ],
     "wikiSlug": "Christos_Tzolis",
