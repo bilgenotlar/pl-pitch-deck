@@ -1027,6 +1027,8 @@ let state = {
   canFlip: false,
   awaitingGuess: false,
   slotAssignments: {},
+  libraryMode: 'full', // 'opened' (oyun içi açılanlar) | 'full' (tüm kadro kütüphanesi)
+  libraryList: [],
   libraryIndex: 0,
   autoTimer: null
 };
@@ -1174,40 +1176,94 @@ function getRibbonNameFontSize(name) {
   return '0.56rem';
 }
 
+function normalizeAsciiName(str) {
+  return (str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ı/g, 'i')
+    .replace(/İ/g, 'I')
+    .trim();
+}
+
+async function resolvePlayerImageUrl(player) {
+  const cacheKey = player.id || player.name;
+  if (photoCache[cacheKey]) return photoCache[cacheKey];
+
+  const candidates = [];
+  if (player.photoUrl) candidates.push(player.photoUrl);
+
+  // 1. Wikipedia REST API (hem originalimage hem thumbnail)
+  const slugCandidates = [];
+  if (player.wikiSlug) slugCandidates.push(player.wikiSlug);
+  if (player.wikipedia && player.wikipedia.includes('/wiki/')) {
+    slugCandidates.push(decodeURIComponent(player.wikipedia.split('/wiki/')[1]));
+  }
+  slugCandidates.push(player.name.replace(/\s+/g, '_'));
+  const asciiName = normalizeAsciiName(player.name);
+  if (asciiName !== player.name) slugCandidates.push(asciiName.replace(/\s+/g, '_'));
+
+  for (const slug of [...new Set(slugCandidates)]) {
+    try {
+      const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(slug)}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.thumbnail && data.thumbnail.source) candidates.push(data.thumbnail.source);
+        if (data.originalimage && data.originalimage.source) candidates.push(data.originalimage.source);
+      }
+    } catch (e) {}
+  }
+
+  // 2. TheSportsDB Ücretsiz API Yedeği (Cutout PNG + Portre Thumb)
+  const searchNames = [...new Set([player.name, asciiName])];
+  for (const qName of searchNames) {
+    try {
+      const tsRes = await fetch(`https://www.thesportsdb.com/api/v1/json/3/searchplayers.php?p=${encodeURIComponent(qName)}`);
+      if (tsRes.ok) {
+        const tsData = await tsRes.json();
+        const list = tsData.player || [];
+        const match = list.find(item => (item.strSport || '').toLowerCase() === 'soccer') || list[0];
+        if (match) {
+          if (match.strCutout) candidates.push(match.strCutout);
+          if (match.strThumb) candidates.push(match.strThumb);
+          if (match.strRender) candidates.push(match.strRender);
+        }
+      }
+    } catch (e) {}
+  }
+
+  // Aday URL'leri sırayla gerçek yükleme testiyle doğrula (kırık img ikonunu önler)
+  for (const url of [...new Set(candidates)]) {
+    const ok = await new Promise(resolve => {
+      const testImg = new Image();
+      testImg.onload = () => resolve(true);
+      testImg.onerror = () => resolve(false);
+      testImg.src = url;
+    });
+    if (ok) {
+      photoCache[cacheKey] = url;
+      return url;
+    }
+  }
+
+  return null;
+}
+
 async function fetchWikiPortrait(player, imgElement, fallbackEl) {
   if (!imgElement) return;
-  if (player.photoUrl) {
-    imgElement.src = player.photoUrl;
-    imgElement.style.display = 'block';
-    if (fallbackEl) fallbackEl.style.display = 'none';
-    return;
-  }
-  const slug = player.wikiSlug;
-  if (!slug) {
-    imgElement.style.display = 'none';
-    if (fallbackEl) fallbackEl.style.display = 'block';
-    return;
-  }
-  if (photoCache[slug]) {
-    imgElement.src = photoCache[slug];
-    imgElement.style.display = 'block';
-    if (fallbackEl) fallbackEl.style.display = 'none';
-    return;
-  }
-  try {
-    const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(slug)}`);
-    if (!res.ok) throw new Error();
-    const data = await res.json();
-    if (data.thumbnail && data.thumbnail.source) {
-      photoCache[slug] = data.thumbnail.source;
-      imgElement.src = data.thumbnail.source;
-      imgElement.style.display = 'block';
-      if (fallbackEl) fallbackEl.style.display = 'none';
-      return;
-    }
-  } catch (e) {}
   imgElement.style.display = 'none';
   if (fallbackEl) fallbackEl.style.display = 'block';
+
+  imgElement.onerror = () => {
+    imgElement.style.display = 'none';
+    if (fallbackEl) fallbackEl.style.display = 'block';
+  };
+
+  const validUrl = await resolvePlayerImageUrl(player);
+  if (validUrl) {
+    imgElement.src = validUrl;
+    imgElement.style.display = 'block';
+    if (fallbackEl) fallbackEl.style.display = 'none';
+  }
 }
 
 function buildCardHtml(player, options = {}) {
@@ -1527,17 +1583,41 @@ function renderOpenedStrip() {
 }
 
 function openPlayerZoomById(id) {
-  const idx = state.players.findIndex(x => x.id === id);
+  // Oyun sırasında alttaki "Açılan Kartlar" şeridinden tıklandığında SADECE açılmış kartlar arasında gezinilir
+  state.libraryMode = 'opened';
+  state.libraryList = state.openedPlayers.slice();
+  const idx = state.libraryList.findIndex(x => x.id === id);
   if (idx !== -1) {
     state.libraryIndex = idx;
-    openPlayerZoom(state.players[idx], true);
+    openPlayerZoom(state.libraryList[idx], true, 'opened');
   }
 }
 
-function openPlayerZoom(player, showFull) {
+function openPlayerZoom(player, showFull, mode = null) {
   if (!player) return;
-  const idx = state.players.findIndex(x => x.id === player.id);
-  if (idx !== -1) state.libraryIndex = idx;
+
+  // Eğer aktif tahmin aşamasındayken (showFull=false) karta tıklanırsa kopya çekmeyi önle: sadece mevcut gizli kartı büyüt
+  if (!showFull) {
+    state.libraryMode = 'single';
+    state.libraryList = [player];
+    state.libraryIndex = 0;
+  } else if (mode === 'opened') {
+    state.libraryMode = 'opened';
+    state.libraryList = state.openedPlayers.slice();
+    const idx = state.libraryList.findIndex(x => x.id === player.id);
+    state.libraryIndex = idx !== -1 ? idx : 0;
+  } else if (mode === 'full') {
+    state.libraryMode = 'full';
+    state.libraryList = state.players.slice();
+    const idx = state.libraryList.findIndex(x => x.id === player.id);
+    state.libraryIndex = idx !== -1 ? idx : 0;
+  } else {
+    // Kart tahmin edildikten hemen sonra sahnedeki karta tıklanırsa sadece açılmış kartlar havuzunu kullan
+    state.libraryMode = 'opened';
+    state.libraryList = state.openedPlayers.length > 0 ? state.openedPlayers.slice() : [player];
+    const idx = state.libraryList.findIndex(x => x.id === player.id);
+    state.libraryIndex = idx !== -1 ? idx : 0;
+  }
 
   const frontSlot = document.getElementById('zoom-front-slot');
   const backSlot = document.getElementById('zoom-back-slot');
@@ -1562,37 +1642,65 @@ function openPlayerZoom(player, showFull) {
     backSlot.style.display = 'none';
   }
 
+  const navBar = document.querySelector('.zoom-nav-bar');
+  const prevBtn = navBar.querySelector('button[onclick="stepLibrary(-1)"]');
+  const nextBtn = navBar.querySelector('button[onclick="stepLibrary(1)"]');
   const jumpSel = document.getElementById('library-jump-select');
-  if (jumpSel && jumpSel.options.length > 0) jumpSel.value = String(state.libraryIndex);
-
   const wikiBtn = document.getElementById('zoom-wiki-link');
-  wikiBtn.href = player.wikipedia || player.wikipediaUrl || (player.wikiSlug ? `https://en.wikipedia.org/wiki/${player.wikiSlug}` : 'https://tr.wikipedia.org/wiki/Arsenal_FC');
-
   const clubBtn = document.getElementById('zoom-club-link');
-  clubBtn.href = player.clubUrl || player.clubProfileUrl || state.currentClub.clubBaseUrl || 'https://www.arsenal.com/men/players';
-  clubBtn.textContent = `${state.currentClub.name} Resmi Profil`;
+
+  if (!showFull) {
+    // Aktif tahmin sırasında kopya çekilmemesi için navigasyonu ve dış linkleri gizle
+    prevBtn.style.display = 'none';
+    nextBtn.style.display = 'none';
+    jumpSel.style.display = 'none';
+    wikiBtn.style.display = 'none';
+    clubBtn.style.display = 'none';
+  } else {
+    const canNavigate = state.libraryList.length > 1;
+    prevBtn.style.display = canNavigate ? 'inline-block' : 'none';
+    nextBtn.style.display = canNavigate ? 'inline-block' : 'none';
+    jumpSel.style.display = 'inline-block';
+    wikiBtn.style.display = 'inline-block';
+    clubBtn.style.display = 'inline-block';
+
+    jumpSel.innerHTML = state.libraryList
+      .map((p, i) => `<option value="${i}">#${p.number} ${p.name} (${p.position})</option>`)
+      .join('');
+    jumpSel.value = String(state.libraryIndex);
+
+    wikiBtn.href = player.wikipedia || player.wikipediaUrl || (player.wikiSlug ? `https://en.wikipedia.org/wiki/${player.wikiSlug}` : 'https://tr.wikipedia.org/wiki/Arsenal_FC');
+    clubBtn.href = player.clubUrl || player.clubProfileUrl || state.currentClub.clubBaseUrl || 'https://www.arsenal.com/men/players';
+    clubBtn.textContent = `${state.currentClub.name} Resmi Profil`;
+  }
 
   document.getElementById('zoom-modal').classList.add('open');
 }
 
 function stepLibrary(delta) {
-  if (state.players.length === 0) return;
-  state.libraryIndex = (state.libraryIndex + delta + state.players.length) % state.players.length;
-  openPlayerZoom(state.players[state.libraryIndex], true);
+  if (!state.libraryList || state.libraryList.length <= 1) return;
+  state.libraryIndex = (state.libraryIndex + delta + state.libraryList.length) % state.libraryList.length;
+  openPlayerZoom(state.libraryList[state.libraryIndex], true, state.libraryMode);
 }
 
 function jumpLibraryTo(idxStr) {
   const idx = Number(idxStr);
-  if (!isNaN(idx) && state.players[idx]) {
+  if (!isNaN(idx) && state.libraryList && state.libraryList[idx]) {
     state.libraryIndex = idx;
-    openPlayerZoom(state.players[idx], true);
+    openPlayerZoom(state.libraryList[idx], true, state.libraryMode);
   }
 }
 
 function openFullLibraryModal() {
   if (state.players.length === 0) return;
+  if (state.awaitingGuess) {
+    showToast('Aktif oyuncu tahminini tamamladıktan sonra tam kadro kütüphanesini açabilirsiniz.');
+    return;
+  }
+  state.libraryMode = 'full';
+  state.libraryList = state.players.slice();
   state.libraryIndex = 0;
-  openPlayerZoom(state.players[0], true);
+  openPlayerZoom(state.players[0], true, 'full');
 }
 
 function closeZoomModal() {
