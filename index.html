@@ -387,10 +387,24 @@
     text-transform: uppercase;
   }
   .front-club-banner .ornate-sub {
-    font-size: 0.58rem;
+    font-size: 0.57rem;
     font-weight: 700;
     color: var(--classic-bordo);
     margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .flag-svg {
+    display: inline-block;
+    vertical-align: middle;
+    border-radius: 2px;
+    border: 0.6px solid rgba(44, 34, 24, 0.35);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+    flex-shrink: 0;
   }
 
   /* ARKA YÜZ ALTIN KURDELE İSİMLİK (LOGO VE FORMA ARASINDA AYNI HİZADA) */
@@ -434,7 +448,7 @@
   .front-portrait-stage {
     position: relative;
     width: 100%;
-    height: 176px;
+    height: 164px;
     border-radius: 8px;
     border: 1.8px solid var(--olive-frame);
     background: radial-gradient(circle at 50% 42%, #FAF6EC 0%, #E6DCC4 100%);
@@ -448,8 +462,8 @@
   .front-portrait-stage img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: top center;
+    object-fit: contain;
+    object-position: bottom center;
     transition: opacity 0.3s ease;
   }
 
@@ -464,8 +478,8 @@
     z-index: 2;
   }
   .silhouette-overlay svg {
-    width: 122px;
-    height: 136px;
+    width: 116px;
+    height: 130px;
   }
   .front-portrait-stage.revealed .silhouette-overlay {
     display: none;
@@ -481,9 +495,9 @@
 
   /* KİM BU OYUNCU KURDELESİ */
   .mystery-plate {
-    margin: -16px auto 2px;
+    margin: -15px auto 1px;
     z-index: 4;
-    width: 78%;
+    width: 80%;
     background: linear-gradient(180deg, #FDF9F0 0%, #EFE5CE 100%);
     border: 1.8px solid var(--classic-bordo);
     border-radius: 5px;
@@ -494,15 +508,15 @@
   .mystery-plate .q-marks {
     font-family: Georgia, serif;
     font-weight: 900;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--classic-bordo);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
   }
   .mystery-plate .q-label {
-    font-size: 0.56rem;
+    font-size: 0.55rem;
     font-weight: 800;
     color: var(--ink);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
 
@@ -511,17 +525,17 @@
     background: rgba(255, 252, 244, 0.9);
     border: 1.2px solid rgba(74, 93, 78, 0.55);
     border-radius: 6px;
-    padding: 5px 7px;
-    font-size: 0.65rem;
-    line-height: 1.32;
+    padding: 4px 7px;
+    font-size: 0.63rem;
+    line-height: 1.3;
   }
   .career-box strong {
     display: block;
     font-family: Georgia, serif;
-    font-size: 0.57rem;
+    font-size: 0.56rem;
     text-transform: uppercase;
     color: var(--classic-bordo);
-    margin-bottom: 2px;
+    margin-bottom: 1px;
     letter-spacing: 0.4px;
   }
   .career-flow {
@@ -535,8 +549,8 @@
     border-radius: 6px;
     padding: 5px 7px;
     text-align: center;
-    font-size: 0.64rem;
-    line-height: 1.28;
+    font-size: 0.62rem;
+    line-height: 1.26;
     color: var(--ink);
     font-weight: 700;
   }
@@ -555,7 +569,7 @@
     color: #FAF6EC;
     padding: 2px 8px;
     border-radius: 10px;
-    font-size: 0.6rem;
+    font-size: 0.58rem;
     font-weight: 800;
   }
   .role-badge.secondary {
@@ -577,7 +591,7 @@
     border-bottom: 1px solid rgba(74, 93, 78, 0.45);
     padding: 3px 7px;
     font-family: Georgia, serif;
-    font-size: 0.6rem;
+    font-size: 0.58rem;
     font-weight: 900;
     color: var(--ink);
     text-transform: uppercase;
@@ -589,8 +603,8 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    font-size: 0.64rem;
-    line-height: 1.32;
+    font-size: 0.62rem;
+    line-height: 1.3;
     overflow-y: auto;
     padding: 5px 7px;
   }
@@ -997,6 +1011,8 @@ let state = {
     clubBaseUrl: 'https://www.arsenal.com/men/players',
     file: 'data/arsenal.json'
   },
+  teamName: 'Arsenal',
+  season: '2026-27',
   players: [],
   usedIds: [],
   openedPlayers: [],
@@ -1033,12 +1049,109 @@ function getInitials(name) {
   return (name || '?').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
 }
 
+/* WINDOWS'TA BAYRAKLARIN HARF KODU GİBİ GÖRÜNMEMESİ İÇİN VEKTÖREL BAYRAK İKONU */
+function getNationalityFlagSvg(nationality) {
+  const nat = (nationality || '').toLowerCase();
+  if (nat.includes('ispanya') || nat.includes('spain')) {
+    return `<svg class="flag-svg" width="14" height="10" viewBox="0 0 18 12"><rect width="18" height="3" fill="#AA151B"/><rect y="3" width="18" height="6" fill="#F1BF00"/><rect y="9" width="18" height="3" fill="#AA151B"/></svg>`;
+  }
+  if (nat.includes('fransa') || nat.includes('france')) {
+    return `<svg class="flag-svg" width="14" height="10" viewBox="0 0 18 12"><rect width="6" height="12" fill="#002395"/><rect x="6" width="6" height="12" fill="#FFFFFF"/><rect x="12" width="6" height="12" fill="#ED2939"/></svg>`;
+  }
+  if (nat.includes('ingiltere') || nat.includes('england')) {
+    return `<svg class="flag-svg" width="14" height="10" viewBox="0 0 18 12"><rect width="18" height="12" fill="#FFFFFF"/><rect x="7.5" width="3" height="12" fill="#CE1124"/><rect y="4.5" width="18" height="3" fill="#CE1124"/></svg>`;
+  }
+  if (nat.includes('brezilya') || nat.includes('brazil')) {
+    return `<svg class="flag-svg" width="14" height="10" viewBox="0 0 18 12"><rect width="18" height="12" fill="#009B3A"/><polygon points="9,1.5 16.5,6 9,10.5 1.5,6" fill="#FEDF00"/><circle cx="9" cy="6" r="2.6" fill="#002776"/></svg>`;
+  }
+  if (nat.includes('norveç') || nat.includes('norway')) {
+    return `<svg class="flag-svg" width="14" height="10" viewBox="0 0 18 12"><rect width="18" height="12" fill="#BA0C2F"/><rect x="5" width="3.5" height="12" fill="#FFFFFF"/><rect y="4.2" width="18" height="3.5" fill="#FFFFFF"/><rect x="5.9" width="1.7" height="12" fill="#00205B"/><rect y="5.1" width="18" height="1.7" fill="#00205B"/></svg>`;
+  }
+  if (nat.includes('hollanda') || nat.includes('netherlands')) {
+    return `<svg class="flag-svg" width="14" height="10" viewBox="0 0 18 12"><rect width="18" height="4" fill="#AE1C28"/><rect y="4" width="18" height="4" fill="#FFFFFF"/><rect y="8" width="18" height="4" fill="#21468B"/></svg>`;
+  }
+  if (nat.includes('belçika') || nat.includes('belgium')) {
+    return `<svg class="flag-svg" width="14" height="10" viewBox="0 0 18 12"><rect width="6" height="12" fill="#000000"/><rect x="6" width="6" height="12" fill="#FDDA24"/><rect x="12" width="6" height="12" fill="#EF3340"/></svg>`;
+  }
+  if (nat.includes('almanya') || nat.includes('germany')) {
+    return `<svg class="flag-svg" width="14" height="10" viewBox="0 0 18 12"><rect width="18" height="4" fill="#000000"/><rect y="4" width="18" height="4" fill="#DD0000"/><rect y="8" width="18" height="4" fill="#FFCE00"/></svg>`;
+  }
+  if (nat.includes('italya') || nat.includes('italy')) {
+    return `<svg class="flag-svg" width="14" height="10" viewBox="0 0 18 12"><rect width="6" height="12" fill="#009246"/><rect x="6" width="6" height="12" fill="#FFFFFF"/><rect x="12" width="6" height="12" fill="#CE2B37"/></svg>`;
+  }
+  return '';
+}
+
+/* JSON YAPISINDAN OYUNCU VERİLERİNİ NORMALİZE EDER (arsenal.json ŞEMASINA TAM UYUMLU) */
+function inferPositionCode(posText) {
+  const p = (posText || '').toLowerCase();
+  if (p.includes('kaleci')) return 'GK';
+  if (p.includes('sağ bek')) return 'RB';
+  if (p.includes('sol bek')) return 'LB';
+  if (p.includes('stoper')) return 'LCB';
+  if (p.includes('ön libero')) return 'CDM';
+  if (p.includes('ofansif')) return 'RCM';
+  if (p.includes('orta saha')) return 'LCM';
+  if (p.includes('sağ kanat')) return 'RW';
+  if (p.includes('sol kanat')) return 'LW';
+  if (p.includes('forvet') || p.includes('santrfor')) return 'ST';
+  return 'LCM';
+}
+
+function inferLevel(squadRole) {
+  const r = (squadRole || '').toLowerCase();
+  if (r.includes('genç') || r.includes('akademi')) return 'zor';
+  if (r.includes('rotasyon')) return 'orta';
+  return 'kolay';
+}
+
+function normalizePlayerRecord(raw, teamLabel) {
+  const posCode = raw.positionCode || inferPositionCode(raw.position);
+  const careerList = raw.careerPath || raw.career || [];
+  const factsList = raw.funFacts || raw.trivia || [];
+  const honorsList = raw.honors || [];
+  const levelVal = raw.level || inferLevel(raw.squadRole);
+  const hintParts = [raw.frontHonorClue, raw.frontExtraClue].filter(Boolean);
+  const hintText = raw.hint || hintParts.join(' • ') || raw.tenure || '';
+
+  return {
+    ...raw,
+    team: raw.team || teamLabel || state.currentClub.name || 'Arsenal',
+    positionCode: posCode,
+    level: levelVal,
+    careerPath: careerList,
+    funFacts: factsList,
+    honors: honorsList,
+    hint: hintText,
+    statsSummary: raw.statsSummary || honorsList[0] || raw.tenure || '',
+    wikipedia: raw.wikipedia || raw.wikipediaUrl || (raw.wikiSlug ? `https://en.wikipedia.org/wiki/${raw.wikiSlug}` : ''),
+    clubUrl: raw.clubUrl || raw.clubProfileUrl || state.currentClub.clubBaseUrl || ''
+  };
+}
+
+/* SAHA SLOTU İLE OYUNCU MEVKİ UYUMUNU KONTROL EDER (LCB/RCB, LCM/RCM, Çok Yönlü Oyuncular) */
+function isPositionMatch(slotCode, player) {
+  if (slotCode === player.positionCode) return true;
+  const pos = (player.position || '').toLowerCase();
+  if ((slotCode === 'LCB' || slotCode === 'RCB') && pos.includes('stoper')) return true;
+  if ((slotCode === 'LCM' || slotCode === 'RCM') && (pos.includes('orta saha') || pos.includes('ofansif'))) return true;
+  if (slotCode === 'CDM' && pos.includes('ön libero')) return true;
+  if (slotCode === 'RB' && pos.includes('sağ bek')) return true;
+  if (slotCode === 'LB' && pos.includes('sol bek')) return true;
+  if (slotCode === 'RW' && pos.includes('sağ kanat')) return true;
+  if (slotCode === 'LW' && pos.includes('sol kanat')) return true;
+  if (slotCode === 'ST' && (pos.includes('forvet') || pos.includes('santrfor'))) return true;
+  return false;
+}
+
 /* ÖN VE ARKA ÜST BAŞLIKTA BİREBİR AYNI FORMA GÖRSELİ (NUMARALI) */
-function buildHeaderJerseySvg(number, primaryColor, clubName) {
-  const primary = primaryColor || '#EF0107';
-  const sleeve = '#FFFFFF';
-  const trim = '#8B2626';
-  const label = (clubName || 'CLUB').toUpperCase().slice(0, 8);
+function buildHeaderJerseySvg(number, clubObj, clubName) {
+  const c = typeof clubObj === 'object' && clubObj !== null ? clubObj : { primaryColor: clubObj };
+  const primary = c.primaryColor || '#EF0107';
+  const sleeve = c.sleeveColor || '#FFFFFF';
+  const trim = c.trimColor || '#8B2626';
+  const numColor = c.numberColor || '#FFFFFF';
+  const label = (clubName || 'CLUB').replace(/\s*F\.?C\.?/i, '').toUpperCase().slice(0, 8);
 
   return `
     <svg width="40" height="44" viewBox="0 0 84 88" xmlns="http://www.w3.org/2000/svg" title="Forma Numarası #${number}">
@@ -1046,8 +1159,8 @@ function buildHeaderJerseySvg(number, primaryColor, clubName) {
       <path d="M62 14 L79 26 L71 41 L61 35 Z" fill="${sleeve}" stroke="${trim}" stroke-width="2.2" stroke-linejoin="round"/>
       <path d="M22 14 Q42 21 62 14 L63 78 Q42 82 21 78 Z" fill="${primary}" stroke="${trim}" stroke-width="2.2" stroke-linejoin="round"/>
       <path d="M31 15 Q42 24 53 15" fill="none" stroke="${trim}" stroke-width="2.2"/>
-      <text x="42" y="31" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" letter-spacing="0.4">${label}</text>
-      <text x="42" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="${String(number).length > 1 ? '25' : '28'}" font-weight="900">${number}</text>
+      <text x="42" y="31" text-anchor="middle" fill="${numColor}" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" letter-spacing="0.4">${label}</text>
+      <text x="42" y="61" text-anchor="middle" fill="${numColor}" font-family="Georgia, serif" font-size="${String(number).length > 1 ? '25' : '28'}" font-weight="900">${number}</text>
     </svg>
   `;
 }
@@ -1101,12 +1214,15 @@ function buildCardHtml(player, options = {}) {
   const { revealIdentity = false, hidePhoto = true, idPrefix = 'active' } = options;
   const age = 2026 - (player.birthYear || 2000);
   const careerText = (player.careerPath || []).join(' ➔ ');
+  const honorsHtml = (player.honors || []).map(h => `<li><strong>Başarı:</strong> ${h}</li>`).join('');
   const factsHtml = (player.funFacts || []).map(f => `<li>${f}</li>`).join('');
   const initials = getInitials(player.name);
   const crestUrl = state.currentClub.crest || '';
   const crestImg = crestUrl ? `<img class="card-club-crest" src="${crestUrl}" alt="${player.team}">` : '<div></div>';
-  const jerseySvg = buildHeaderJerseySvg(player.number, state.currentClub.primaryColor, player.team);
+  const jerseySvg = buildHeaderJerseySvg(player.number, state.currentClub, player.team);
   const ribbonFontSize = getRibbonNameFontSize(player.name);
+  const flagSvg = getNationalityFlagSvg(player.nationality);
+  const cleanTeam = (player.team || 'Arsenal').replace(/\s*F\.?C\.?/i, '');
 
   return `
     <div id="${idPrefix}-card-3d" class="card-3d-inner">
@@ -1123,8 +1239,11 @@ function buildCardHtml(player, options = {}) {
             <div class="sticker-top-row">
               ${crestImg}
               <div class="front-club-banner">
-                <h3>${revealIdentity ? player.name : `${player.team} • 2026/27`}</h3>
-                <div class="ornate-sub">${player.nationality} • Doğum: ${player.birthYear} (${age} Yaş)</div>
+                <h3>${revealIdentity ? player.name : `${cleanTeam} • ${state.season || '2026–27'}`}</h3>
+                <div class="ornate-sub">
+                  ${flagSvg}
+                  <span>${player.nationality} • ${player.birthYear} (${age} Yaş)</span>
+                </div>
               </div>
               <div class="sticker-header-jersey">
                 ${jerseySvg}
@@ -1147,7 +1266,7 @@ function buildCardHtml(player, options = {}) {
 
             <div class="mystery-plate">
               <div class="q-marks">${revealIdentity ? player.name.toUpperCase() : '[ ? ? ? ? ? ? ? ]'}</div>
-              <div class="q-label">${revealIdentity ? `${player.position} (${player.positionCode})` : 'KİM BU OYUNCU?'}</div>
+              <div class="q-label">${revealIdentity ? `${player.position}` : 'KİM BU OYUNCU?'}</div>
             </div>
 
             <div class="career-box">
@@ -1183,24 +1302,25 @@ function buildCardHtml(player, options = {}) {
             </div>
 
             <div class="back-role-badges">
-              <span class="role-badge">Mevki: ${player.position} (${player.positionCode})</span>
+              <span class="role-badge">${player.position}</span>
               <span class="role-badge secondary">${player.squadRole}</span>
             </div>
 
-            <div class="scroll-ribbon" style="font-size:0.62rem;">
-              <strong>Öne Çıkan Veri:</strong> ${player.statsSummary}
+            <div class="scroll-ribbon" style="font-size:0.6rem;">
+              <strong>Kadro Kıdemi:</strong> ${player.tenure || player.statsSummary}
             </div>
 
             <div class="back-section-box" style="flex:1; min-height:0;">
-              <div class="back-section-title">Kariyer Özeti &amp; İlginç Bilgiler</div>
+              <div class="back-section-title">Başarılar, Kariyer &amp; İlginç Bilgiler</div>
               <ul class="back-facts-list">
-                <li><strong>Kariyer:</strong> ${careerText}</li>
+                ${honorsHtml}
                 ${factsHtml}
               </ul>
             </div>
 
-            <div style="text-align:center; font-size:0.6rem; font-weight:700; color:var(--classic-bordo); border-top:1px dashed rgba(139,38,38,0.35); padding-top:3px;">
-              ${player.team} • ${player.nationality} (${player.birthYear}) • 2026–27 Resmi Kadro
+            <div style="text-align:center; font-size:0.58rem; font-weight:700; color:var(--classic-bordo); border-top:1px dashed rgba(139,38,38,0.35); padding-top:3px; display:flex; align-items:center; justify-content:center; gap:4px;">
+              ${flagSvg}
+              <span>${cleanTeam} • ${player.nationality} (${player.birthYear}) • ${state.season || '2026–27'}</span>
             </div>
           </div>
         </div>
@@ -1293,7 +1413,7 @@ function handlePitchSlotClick(slotCode) {
   if (!state.awaitingGuess || !state.activePlayer) return;
 
   const p = state.activePlayer;
-  const isCorrect = (slotCode === p.positionCode);
+  const isCorrect = isPositionMatch(slotCode, p);
   state.awaitingGuess = false;
   state.canFlip = true;
 
@@ -1324,7 +1444,7 @@ function handlePitchSlotClick(slotCode) {
     state.scores[state.currentPlayer] = Math.max(0, state.scores[state.currentPlayer] - 40);
     recordOpenedPlayer(p, 'wrong');
     document.getElementById('game-hint').innerHTML =
-      `<b style="color:#ff8a80;">YANLIŞ MEVKİ! (-40p)</b> ${p.name} oyuncusunun doğru mevkii: <b>${p.position} (${p.positionCode})</b>.`;
+      `<b style="color:#ff8a80;">YANLIŞ MEVKİ! (-40p)</b> ${p.name} oyuncusunun doğru mevkii: <b>${p.position}</b>.`;
   }
 
   renderPitchNodes();
@@ -1446,10 +1566,10 @@ function openPlayerZoom(player, showFull) {
   if (jumpSel && jumpSel.options.length > 0) jumpSel.value = String(state.libraryIndex);
 
   const wikiBtn = document.getElementById('zoom-wiki-link');
-  wikiBtn.href = player.wikipedia || (player.wikiSlug ? `https://en.wikipedia.org/wiki/${player.wikiSlug}` : 'https://en.wikipedia.org/wiki/Arsenal_F.C.');
+  wikiBtn.href = player.wikipedia || player.wikipediaUrl || (player.wikiSlug ? `https://en.wikipedia.org/wiki/${player.wikiSlug}` : 'https://tr.wikipedia.org/wiki/Arsenal_FC');
 
   const clubBtn = document.getElementById('zoom-club-link');
-  clubBtn.href = player.clubUrl || state.currentClub.clubBaseUrl || 'https://www.arsenal.com/men/players';
+  clubBtn.href = player.clubUrl || player.clubProfileUrl || state.currentClub.clubBaseUrl || 'https://www.arsenal.com/men/players';
   clubBtn.textContent = `${state.currentClub.name} Resmi Profil`;
 
   document.getElementById('zoom-modal').classList.add('open');
@@ -1529,9 +1649,15 @@ async function loadClubData(clubId) {
   try {
     const res = await fetch(`${club.file}?v=${Date.now()}`);
     if (res.ok) {
-      state.players = await res.json();
+      const payload = await res.json();
+      const rawList = Array.isArray(payload) ? payload : (payload.players || []);
+      const teamLabel = payload.teamName || club.name;
+      state.teamName = teamLabel;
+      state.season = payload.season || '2026-27';
+      state.players = rawList.map(item => normalizePlayerRecord(item, teamLabel));
+
       const jumpSel = document.getElementById('library-jump-select');
-      jumpSel.innerHTML = state.players.map((p, i) => `<option value="${i}">#${p.number} ${p.name} (${p.positionCode})</option>`).join('');
+      jumpSel.innerHTML = state.players.map((p, i) => `<option value="${i}">#${p.number} ${p.name} (${p.position})</option>`).join('');
     }
   } catch (e) {
     document.getElementById('game-hint').innerHTML =
@@ -1541,12 +1667,34 @@ async function loadClubData(clubId) {
   resetGame();
 }
 
+function normalizeClubRecord(raw) {
+  const kit = raw.kitColors || {};
+  return {
+    id: raw.id || 'arsenal',
+    name: raw.name || 'Arsenal',
+    officialName: raw.officialName || raw.name || 'Arsenal F.C.',
+    shortCode: raw.shortCode || 'ARS',
+    crest: raw.logoUrl || raw.crest || 'https://resources.premierleague.com/premierleague/badges/t3.svg',
+    file: raw.dataFile || raw.file || `data/${raw.id || 'arsenal'}.json`,
+    primaryColor: kit.primary || raw.primaryColor || '#EF0107',
+    sleeveColor: kit.sleeves || '#FFFFFF',
+    numberColor: kit.numberColor || '#FFFFFF',
+    trimColor: kit.trim || '#8B2626',
+    secondaryColor: raw.secondaryColor || '#063672',
+    clubBaseUrl: raw.clubBaseUrl || 'https://www.arsenal.com/men/players',
+    active: raw.active !== undefined ? raw.active : Boolean(raw.dataFile || raw.file)
+  };
+}
+
 async function initApp() {
   renderPitchNodes();
   try {
     const res = await fetch(`takimlar.json?v=${Date.now()}`);
     if (res.ok) {
-      state.clubs = await res.json();
+      const payload = await res.json();
+      const rawTeams = Array.isArray(payload) ? payload : (payload.teams || []);
+      if (payload.season) state.season = payload.season;
+      state.clubs = rawTeams.map(normalizeClubRecord);
       const sel = document.getElementById('club-selector');
       sel.innerHTML = state.clubs.map(c => `
         <option value="${c.id}" ${c.active ? '' : 'disabled'}>
@@ -1555,7 +1703,8 @@ async function initApp() {
       `).join('');
     }
   } catch (e) {}
-  await loadClubData('arsenal');
+  const firstActive = state.clubs.find(c => c.active);
+  await loadClubData(firstActive ? firstActive.id : 'arsenal');
 }
 
 function changeClub(clubId) {
@@ -1577,7 +1726,7 @@ function resetGame() {
   document.getElementById('question-slot').innerHTML =
     '<span style="font-size:0.8rem; color:#cbbba4; text-align:center; padding:18px;">Sıranızda kart açmak için <b>Oyuncu Çek</b> butonuna tıklayın.</span>';
   document.getElementById('game-hint').innerHTML =
-    `${state.players.length} oyuncu yüklendi (2026–27 kadrosu). Başlamak için <b>Oyuncu Çek</b> butonuna tıklayın.`;
+    `${state.players.length} oyuncu yüklendi (${state.season} kadrosu). Başlamak için <b>Oyuncu Çek</b> butonuna tıklayın.`;
   updateUI();
 }
 
