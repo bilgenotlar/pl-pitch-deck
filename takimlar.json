@@ -1,0 +1,112 @@
+[
+  {
+    "id": "arsenal",
+    "name": "Arsenal",
+    "shortName": "ARS",
+    "stadium": "Emirates Stadyumu",
+    "city": "Londra",
+    "primaryColor": "#EF0107",
+    "secondaryColor": "#FFFFFF",
+    "file": "data/arsenal.json",
+    "active": true
+  },
+  {
+    "id": "liverpool",
+    "name": "Liverpool",
+    "shortName": "LIV",
+    "stadium": "Anfield",
+    "city": "Liverpool",
+    "primaryColor": "#C8102E",
+    "secondaryColor": "#F6EB61",
+    "file": "data/liverpool.json",
+    "active": false
+  },
+  {
+    "id": "mancity",
+    "name": "Manchester City",
+    "shortName": "MCI",
+    "stadium": "Etihad Stadyumu",
+    "city": "Manchester",
+    "primaryColor": "#6CABDD",
+    "secondaryColor": "#1C2C5B",
+    "file": "data/mancity.json",
+    "active": false
+  },
+  {
+    "id": "astonvilla",
+    "name": "Aston Villa",
+    "shortName": "AVL",
+    "stadium": "Villa Park",
+    "city": "Birmingham",
+    "primaryColor": "#670E36",
+    "secondaryColor": "#95BFE5",
+    "file": "data/astonvilla.json",
+    "active": false
+  },
+  {
+    "id": "chelsea",
+    "name": "Chelsea",
+    "shortName": "CHE",
+    "stadium": "Stamford Bridge",
+    "city": "Londra",
+    "primaryColor": "#034694",
+    "secondaryColor": "#FFFFFF",
+    "file": "data/chelsea.json",
+    "active": false
+  },
+  {
+    "id": "tottenham",
+    "name": "Tottenham Hotspur",
+    "shortName": "TOT",
+    "stadium": "Tottenham Hotspur Stadyumu",
+    "city": "Londra",
+    "primaryColor": "#132257",
+    "secondaryColor": "#FFFFFF",
+    "file": "data/tottenham.json",
+    "active": false
+  },
+  {
+    "id": "newcastle",
+    "name": "Newcastle United",
+    "shortName": "NEW",
+    "stadium": "St James' Park",
+    "city": "Newcastle",
+    "primaryColor": "#241F20",
+    "secondaryColor": "#FFFFFF",
+    "file": "data/newcastle.json",
+    "active": false
+  },
+  {
+    "id": "manutd",
+    "name": "Manchester United",
+    "shortName": "MUN",
+    "stadium": "Old Trafford",
+    "city": "Manchester",
+    "primaryColor": "#DA291C",
+    "secondaryColor": "#FBE122",
+    "file": "data/manutd.json",
+    "active": false
+  },
+  {
+    "id": "brighton",
+    "name": "Brighton & Hove Albion",
+    "shortName": "BHA",
+    "stadium": "Amex Stadyumu",
+    "city": "Brighton",
+    "primaryColor": "#0057B8",
+    "secondaryColor": "#FFFFFF",
+    "file": "data/brighton.json",
+    "active": false
+  },
+  {
+    "id": "westham",
+    "name": "West Ham United",
+    "shortName": "WHU",
+    "stadium": "Londra Stadyumu",
+    "city": "Londra",
+    "primaryColor": "#7A263A",
+    "secondaryColor": "#1BB1E7",
+    "file": "data/westham.json",
+    "active": false
+  }
+]
