@@ -892,6 +892,29 @@
 </head>
 <body>
 
+<!-- YENİ OYUN MODU SEÇİM MODALI -->
+<div id="new-game-modal" class="modal-backdrop" onclick="closeNewGameModal()">
+  <div class="confirm-dialog-box" style="max-width:480px;" onclick="event.stopPropagation()">
+    <h3>Yeni Oyun Modu Seçin</h3>
+    <p style="margin-bottom:14px;">
+      Oyunu nasıl başlatmak istersiniz? <b>Tüm Takımlar</b> modunda sistemdeki tüm aktif Premier Lig kulüplerinden rastgele oyuncular gelir.
+    </p>
+    <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px; text-align:left;">
+      <button class="btn-gold" style="width:100%; justify-content:center; padding:11px 14px; font-size:0.86rem;" onclick="startAllTeamsGame()">
+        🏆 Tüm Takımlar (Rastgele Premier Lig Karma)
+      </button>
+      <div style="background:rgba(255,255,255,0.06); border:1px solid #634635; border-radius:10px; padding:10px 12px;">
+        <div style="font-size:0.78rem; font-weight:700; color:#f3d085; margin-bottom:7px;">🛡️ Listeden Takım Seç (Tek Kulüp Kadrosu)</div>
+        <div style="display:flex; gap:8px;">
+          <select id="modal-club-select" class="club-select" style="flex:1;"></select>
+          <button class="btn-dark" style="border-color:#d4a038;" onclick="startSelectedTeamFromModal()">Başlat</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn-dark" style="font-size:0.76rem;" onclick="closeNewGameModal()">Vazgeç</button>
+  </div>
+</div>
+
 <!-- KÜTÜPHANE MODUNA GEÇİŞ ONAY MODALI -->
 <div id="library-confirm-modal" class="modal-backdrop" onclick="closeLibraryConfirmModal()">
   <div class="confirm-dialog-box" onclick="event.stopPropagation()">
@@ -951,12 +974,13 @@
   </div>
 
   <div class="controls">
-    <select id="club-selector" class="club-select" onchange="changeClub(this.value)" title="Kulüp seçin">
+    <select id="club-selector" class="club-select" onchange="handleClubSelectorChange(this.value)" title="Oyun modu veya kulüp seçin">
+      <option value="__all__">Tüm Takımlar (Karma)</option>
       <option value="arsenal">Arsenal (Yükleniyor...)</option>
     </select>
     <span id="remaining-cards" class="remaining-badge">Kalan: 0</span>
     <button class="btn-dark" onclick="openFullLibraryModal()">Kütüphane (Tüm Kadro)</button>
-    <button class="btn-dark" onclick="resetGame()">Yeni Oyun</button>
+    <button class="btn-gold" onclick="openNewGameModal()">Yeni Oyun</button>
   </div>
 </header>
 
@@ -1015,7 +1039,16 @@
         <img id="board-crest-img" style="width:24px; height:24px; object-fit:contain;" src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="Arma">
         <h2 id="board-club-title">ARSENAL — 4-3-3 SAHA DİZİLİŞİ &amp; MEVKİ TAHMİNİ</h2>
       </div>
-      <span style="font-size:0.74rem; color:#6b5842; font-weight:600;">Kariyer yolundan oyuncuyu tanıyın ve sahadaki doğru mevkiine tıklayın</span>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <select id="pitch-formation-select" class="club-select" style="padding:4px 8px; font-size:0.72rem;" onchange="changePitchFormation(this.value)" title="Saha dizilişini değiştir">
+          <option value="4-3-3">Diziliş: 4-3-3</option>
+          <option value="4-2-3-1">Diziliş: 4-2-3-1</option>
+          <option value="5-3-2">Diziliş: 5-3-2</option>
+          <option value="3-4-2-1">Diziliş: 3-4-2-1</option>
+          <option value="3-5-2">Diziliş: 3-5-2</option>
+        </select>
+        <span style="font-size:0.72rem; color:#6b5842; font-weight:600;">Oyuncuyu tanıyın ve sahadaki doğru mevkiine tıklayın</span>
+      </div>
     </div>
 
     <div class="pitch-container" id="pitch-container">
@@ -1134,18 +1167,29 @@ function getActivePitchSlots() {
 
 const photoCache = {};
 
+const PL_MIX_CLUB = {
+  id: '__all__',
+  name: 'Premier Lig (Tüm Takımlar)',
+  officialName: 'Premier League Karma Kadro',
+  shortCode: 'PL',
+  formation: '4-3-3',
+  primaryColor: '#37003C',
+  sleeveColor: '#00FF85',
+  numberColor: '#FFFFFF',
+  trimColor: '#37003C',
+  secondaryColor: '#37003C',
+  crest: 'https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg',
+  clubBaseUrl: 'https://www.premierleague.com/players',
+  file: null,
+  active: true
+};
+
 let state = {
+  gameMode: 'all', // 'all' | 'single'
   clubs: [],
-  currentClub: {
-    id: 'arsenal',
-    name: 'Arsenal',
-    primaryColor: '#EF0107',
-    secondaryColor: '#063672',
-    crest: 'https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg',
-    clubBaseUrl: 'https://www.arsenal.com/men/players',
-    file: 'data/arsenal.json'
-  },
-  teamName: 'Arsenal',
+  clubMap: {},
+  currentClub: PL_MIX_CLUB,
+  teamName: 'Premier Lig (Tüm Takımlar)',
   formation: '4-3-3',
   season: '2026-27',
   players: [],
@@ -1245,7 +1289,8 @@ function inferLevel(squadRole) {
   return 'kolay';
 }
 
-function normalizePlayerRecord(raw, teamLabel) {
+function normalizePlayerRecord(raw, teamLabel, clubObj = null) {
+  const resolvedClub = clubObj || state.clubMap[raw.teamId] || state.currentClub;
   const posCode = raw.positionCode || inferPositionCode(raw.position);
   const careerList = raw.careerPath || raw.career || [];
   const factsList = raw.funFacts || raw.trivia || [];
@@ -1256,7 +1301,9 @@ function normalizePlayerRecord(raw, teamLabel) {
 
   return {
     ...raw,
-    team: raw.team || teamLabel || state.currentClub.name || 'Arsenal',
+    teamId: raw.teamId || resolvedClub.id || 'arsenal',
+    team: raw.team || teamLabel || resolvedClub.name || 'Arsenal',
+    clubRef: resolvedClub,
     positionCode: posCode,
     level: levelVal,
     careerPath: careerList,
@@ -1265,7 +1312,7 @@ function normalizePlayerRecord(raw, teamLabel) {
     hint: hintText,
     statsSummary: raw.statsSummary || honorsList[0] || raw.tenure || '',
     wikipedia: raw.wikipedia || raw.wikipediaUrl || (raw.wikiSlug ? `https://en.wikipedia.org/wiki/${raw.wikiSlug}` : ''),
-    clubUrl: raw.clubUrl || raw.clubProfileUrl || state.currentClub.clubBaseUrl || ''
+    clubUrl: raw.clubUrl || raw.clubProfileUrl || resolvedClub.clubBaseUrl || ''
   };
 }
 
@@ -1413,9 +1460,10 @@ function buildCardHtml(player, options = {}) {
   const honorsHtml = (player.honors || []).map(h => `<li><strong>Başarı:</strong> ${h}</li>`).join('');
   const factsHtml = (player.funFacts || []).map(f => `<li>${f}</li>`).join('');
   const initials = getInitials(player.name);
-  const crestUrl = state.currentClub.crest || '';
+  const pClub = player.clubRef || state.clubMap[player.teamId] || state.currentClub;
+  const crestUrl = pClub.crest || '';
   const crestImg = crestUrl ? `<img class="card-club-crest" src="${crestUrl}" alt="${player.team}">` : '<div></div>';
-  const jerseySvg = buildHeaderJerseySvg(player.number, state.currentClub, player.team);
+  const jerseySvg = buildHeaderJerseySvg(player.number, pClub, player.team);
   const ribbonFontSize = getRibbonNameFontSize(player.name);
   const flagSvg = getNationalityFlagSvg(player.nationality);
   const cleanTeam = (player.team || 'Arsenal').replace(/\s*F\.?C\.?/i, '');
@@ -1566,7 +1614,12 @@ function drawPlayerCard() {
     return;
   }
 
-  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  // Tüm aktif takımlardan rastgele karıştırılmış havuzdan seçim
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const chosen = pool[0];
   const rule = LEVEL_RULES[chosen.level] || LEVEL_RULES.kolay;
 
   state.usedIds.push(chosen.id);
@@ -1812,9 +1865,10 @@ function openPlayerZoom(player, showFull, mode = null) {
       .join('');
     jumpSel.value = String(state.libraryIndex);
 
-    wikiBtn.href = player.wikipedia || player.wikipediaUrl || (player.wikiSlug ? `https://en.wikipedia.org/wiki/${player.wikiSlug}` : 'https://tr.wikipedia.org/wiki/Arsenal_FC');
-    clubBtn.href = player.clubUrl || player.clubProfileUrl || state.currentClub.clubBaseUrl || 'https://www.arsenal.com/men/players';
-    clubBtn.textContent = `${state.currentClub.name} Resmi Profil`;
+    const pClub = player.clubRef || state.clubMap[player.teamId] || state.currentClub;
+    wikiBtn.href = player.wikipedia || player.wikipediaUrl || (player.wikiSlug ? `https://en.wikipedia.org/wiki/${player.wikiSlug}` : 'https://tr.wikipedia.org/wiki/Premier_League');
+    clubBtn.href = player.clubUrl || player.clubProfileUrl || pClub.clubBaseUrl || 'https://www.premierleague.com/players';
+    clubBtn.textContent = `${player.team || pClub.name} Resmi Profil`;
   }
 
   document.getElementById('zoom-modal').classList.add('open');
@@ -1902,9 +1956,11 @@ function updateUI() {
 
 function applyClubBranding(club) {
   state.currentClub = club;
-  document.documentElement.style.setProperty('--club-primary', club.primaryColor || '#EF0107');
+  document.documentElement.style.setProperty('--club-primary', club.primaryColor || '#37003C');
   document.documentElement.style.setProperty('--club-secondary', club.secondaryColor || '#063672');
   const fmt = state.formation || club.formation || '4-3-3';
+  const fmtSel = document.getElementById('pitch-formation-select');
+  if (fmtSel && FORMATIONS[fmt]) fmtSel.value = fmt;
   document.getElementById('board-club-title').textContent = `${club.name.toUpperCase()} — ${fmt} SAHA DİZİLİŞİ & MEVKİ TAHMİNİ`;
 
   const crestSrc = club.crest || '';
@@ -1917,9 +1973,67 @@ function applyClubBranding(club) {
   });
 }
 
+function changePitchFormation(fmt) {
+  if (!FORMATIONS[fmt]) return;
+  state.formation = fmt;
+  const titleBase = (state.teamName || state.currentClub.name || 'Premier Lig').toUpperCase();
+  document.getElementById('board-club-title').textContent = `${titleBase} — ${fmt} SAHA DİZİLİŞİ & MEVKİ TAHMİNİ`;
+  renderPitchNodes();
+}
+
+async function loadAllClubsData() {
+  state.gameMode = 'all';
+  state.teamName = PL_MIX_CLUB.name;
+  state.formation = '4-3-3';
+  applyClubBranding(PL_MIX_CLUB);
+
+  const sel = document.getElementById('club-selector');
+  if (sel) sel.value = '__all__';
+
+  const activeClubs = state.clubs.filter(c => c.active);
+  const combinedPlayers = [];
+
+  for (const club of activeClubs) {
+    try {
+      const res = await fetch(`${club.file}?v=${Date.now()}`);
+      if (res.ok) {
+        const payload = await res.json();
+        const rawList = Array.isArray(payload) ? payload : (payload.players || []);
+        const teamLabel = payload.teamName || club.name;
+        if (payload.season) state.season = payload.season;
+        rawList.forEach(item => {
+          combinedPlayers.push(normalizePlayerRecord(item, teamLabel, club));
+        });
+      }
+    } catch (e) {}
+  }
+
+  // Tüm takımlardan gelen oyuncuları başlangıçta da rastgele karıştır
+  for (let i = combinedPlayers.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [combinedPlayers[i], combinedPlayers[j]] = [combinedPlayers[j], combinedPlayers[i]];
+  }
+
+  state.players = combinedPlayers;
+  const jumpSel = document.getElementById('library-jump-select');
+  jumpSel.innerHTML = state.players.map((p, i) => `<option value="${i}">[${p.team}] #${p.number} ${p.name} (${p.position})</option>`).join('');
+
+  resetGame();
+  document.getElementById('game-hint').innerHTML =
+    `<b>Tüm Takımlar (Karma)</b> aktif: ${activeClubs.length} kulüpten toplam <b>${state.players.length} oyuncu</b> rastgele havuza alındı!`;
+}
+
 async function loadClubData(clubId) {
+  if (clubId === '__all__') {
+    await loadAllClubsData();
+    return;
+  }
+  state.gameMode = 'single';
   const club = state.clubs.find(c => c.id === clubId) || state.currentClub;
   applyClubBranding(club);
+
+  const sel = document.getElementById('club-selector');
+  if (sel) sel.value = club.id;
 
   try {
     const res = await fetch(`${club.file}?v=${Date.now()}`);
@@ -1930,8 +2044,10 @@ async function loadClubData(clubId) {
       state.teamName = teamLabel;
       state.formation = payload.formation || club.formation || '4-3-3';
       state.season = payload.season || '2026-27';
+      const fmtSel = document.getElementById('pitch-formation-select');
+      if (fmtSel && FORMATIONS[state.formation]) fmtSel.value = state.formation;
       document.getElementById('board-club-title').textContent = `${teamLabel.toUpperCase()} — ${state.formation} SAHA DİZİLİŞİ & MEVKİ TAHMİNİ`;
-      state.players = rawList.map(item => normalizePlayerRecord(item, teamLabel));
+      state.players = rawList.map(item => normalizePlayerRecord(item, teamLabel, club));
 
       const jumpSel = document.getElementById('library-jump-select');
       jumpSel.innerHTML = state.players.map((p, i) => `<option value="${i}">#${p.number} ${p.name} (${p.position})</option>`).join('');
@@ -1964,6 +2080,26 @@ function normalizeClubRecord(raw) {
   };
 }
 
+function populateClubSelectors() {
+  const headerSel = document.getElementById('club-selector');
+  const modalSel = document.getElementById('modal-club-select');
+
+  const teamOptionsHtml = state.clubs.map(c => `
+    <option value="${c.id}" ${c.active ? '' : 'disabled'}>
+      ${c.name} ${c.active ? '' : '(Yakında)'}
+    </option>
+  `).join('');
+
+  if (headerSel) {
+    headerSel.innerHTML = `<option value="__all__">Tüm Takımlar (Karma)</option>` + teamOptionsHtml;
+  }
+  if (modalSel) {
+    modalSel.innerHTML = teamOptionsHtml;
+    const firstActive = state.clubs.find(c => c.active);
+    if (firstActive) modalSel.value = firstActive.id;
+  }
+}
+
 async function initApp() {
   renderPitchNodes();
   try {
@@ -1973,20 +2109,46 @@ async function initApp() {
       const rawTeams = Array.isArray(payload) ? payload : (payload.teams || []);
       if (payload.season) state.season = payload.season;
       state.clubs = rawTeams.map(normalizeClubRecord);
-      const sel = document.getElementById('club-selector');
-      sel.innerHTML = state.clubs.map(c => `
-        <option value="${c.id}" ${c.active ? '' : 'disabled'}>
-          ${c.name} ${c.active ? '' : '(Yakında)'}
-        </option>
-      `).join('');
+      state.clubMap = {};
+      state.clubs.forEach(c => { state.clubMap[c.id] = c; });
+      populateClubSelectors();
     }
   } catch (e) {}
-  const firstActive = state.clubs.find(c => c.active);
-  await loadClubData(firstActive ? firstActive.id : 'arsenal');
+
+  // Varsayılan olarak tüm aktif takımları kapsayan karma modda başlat
+  await loadAllClubsData();
 }
 
-function changeClub(clubId) {
-  loadClubData(clubId);
+function handleClubSelectorChange(val) {
+  loadClubData(val);
+}
+
+function openNewGameModal() {
+  populateClubSelectors();
+  const modalSel = document.getElementById('modal-club-select');
+  if (modalSel && state.gameMode === 'single' && state.currentClub) {
+    modalSel.value = state.currentClub.id;
+  }
+  document.getElementById('new-game-modal').classList.add('open');
+}
+
+function closeNewGameModal() {
+  document.getElementById('new-game-modal').classList.remove('open');
+}
+
+async function startAllTeamsGame() {
+  closeNewGameModal();
+  await loadAllClubsData();
+  showToast('<b>Tüm Takımlar (Karma)</b> yeni oyun başlatıldı!');
+}
+
+async function startSelectedTeamFromModal() {
+  const modalSel = document.getElementById('modal-club-select');
+  const chosenId = modalSel ? modalSel.value : 'arsenal';
+  closeNewGameModal();
+  await loadClubData(chosenId);
+  const club = state.clubMap[chosenId];
+  showToast(`<b>${club ? club.name : 'Seçili Takım'}</b> kadrosu ile yeni oyun başlatıldı!`);
 }
 
 function resetGame() {
