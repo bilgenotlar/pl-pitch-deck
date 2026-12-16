@@ -841,6 +841,41 @@
     font-size: 0.76rem;
   }
 
+  .confirm-dialog-box {
+    background: linear-gradient(180deg, #2d1f16 0%, #1d130d 100%);
+    border: 2.5px solid var(--gold-ribbon);
+    border-radius: 14px;
+    padding: 20px 24px;
+    max-width: 430px;
+    width: 100%;
+    text-align: center;
+    color: var(--parchment);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.82);
+  }
+  .confirm-dialog-box h3 {
+    font-family: Georgia, serif;
+    color: #f3d085;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+  }
+  .confirm-dialog-box p {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #eadcc7;
+    margin-bottom: 18px;
+  }
+  .confirm-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+  .confirm-actions button {
+    min-width: 120px;
+    padding: 8px 16px;
+    font-size: 0.82rem;
+  }
+
   .event-toast {
     position: fixed; top: 76px; left: 50%;
     transform: translateX(-50%) translateY(-20px);
@@ -856,6 +891,21 @@
 </style>
 </head>
 <body>
+
+<!-- KÜTÜPHANE MODUNA GEÇİŞ ONAY MODALI -->
+<div id="library-confirm-modal" class="modal-backdrop" onclick="closeLibraryConfirmModal()">
+  <div class="confirm-dialog-box" onclick="event.stopPropagation()">
+    <h3>İnceleme Formatına Geçilsin mi?</h3>
+    <p>
+      <b>Kütüphane (Tüm Kadro)</b> açıldığında mevcut oyun oturumundan çıkılarak inceleme moduna geçilecek ve <b>şu ana kadarki tüm puanlamalar ile saha dizilişi sıfırlanacaktır</b>.<br><br>
+      Devam etmek istiyor musunuz?
+    </p>
+    <div class="confirm-actions">
+      <button class="btn-gold" onclick="confirmEnterFullLibrary()">Evet, Geç</button>
+      <button class="btn-dark" onclick="closeLibraryConfirmModal()">Hayır, Oyunda Kal</button>
+    </div>
+  </div>
+</div>
 
 <div id="event-toast" class="event-toast"></div>
 
@@ -1720,10 +1770,33 @@ function jumpLibraryTo(idxStr) {
 
 function openFullLibraryModal() {
   if (state.players.length === 0) return;
-  if (state.awaitingGuess) {
-    showToast('Aktif oyuncu tahminini tamamladıktan sonra tam kadro kütüphanesini açabilirsiniz.');
+  const hasActiveProgress =
+    state.awaitingGuess ||
+    state.usedIds.length > 0 ||
+    state.openedPlayers.length > 0 ||
+    state.scores.blue > 0 ||
+    state.scores.red > 0;
+
+  if (hasActiveProgress) {
+    document.getElementById('library-confirm-modal').classList.add('open');
     return;
   }
+
+  enterFullLibraryMode();
+}
+
+function closeLibraryConfirmModal() {
+  document.getElementById('library-confirm-modal').classList.remove('open');
+}
+
+function confirmEnterFullLibrary() {
+  closeLibraryConfirmModal();
+  resetGame();
+  showToast('Oyun sıfırlandı ve <b>İnceleme Formatına</b> geçildi.');
+  enterFullLibraryMode();
+}
+
+function enterFullLibraryMode() {
   state.libraryMode = 'full';
   state.libraryList = state.players.slice();
   state.libraryIndex = 0;
