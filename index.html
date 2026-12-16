@@ -14,6 +14,9 @@
     --blue-player: #1d63b8;
     --red-player: #c2362b;
     --gold: #d4a038;
+    --pl-purple: #37003c;
+    --pl-navy: #14192d;
+    --pl-cyan: #00ff85;
     --club-primary: #ef0107;
     --club-secondary: #063672;
   }
@@ -155,7 +158,6 @@
 
   .btn-gold { background: linear-gradient(180deg, #e5b34b, #c58f24); color: #1f160a; }
   .btn-dark { background: #3b291e; color: #f3e6d3; border: 1px solid #634635; }
-  .btn-green { background: #2d8a56; color: #fff; }
   .btn-pass { background: #7a3e26; color: #ffe6db; border: 1px solid #b56545; }
 
   /* FİZİKİ OYUN MASASI */
@@ -167,7 +169,7 @@
     border: 10px solid #4a3222;
     box-shadow: inset 0 0 60px rgba(0,0,0,0.65), 0 12px 30px rgba(0,0,0,0.7);
     display: grid;
-    grid-template-columns: 400px 1fr;
+    grid-template-columns: 405px 1fr;
     gap: 14px;
     padding: 14px;
     position: relative;
@@ -235,8 +237,8 @@
   }
 
   .active-question-slot {
-    width: 294px;
-    height: 435px;
+    width: 300px;
+    height: 440px;
     border-radius: 15px;
     border: 3px dashed rgba(255,255,255,0.25);
     background: rgba(0,0,0,0.2);
@@ -244,21 +246,21 @@
     position: relative;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
-  .active-question-slot.lvl-kolay { border: 3px solid #38b068; box-shadow: 0 0 18px rgba(56, 176, 104, 0.4); }
-  .active-question-slot.lvl-orta  { border: 3px solid #e69526; box-shadow: 0 0 18px rgba(230, 149, 38, 0.45); }
-  .active-question-slot.lvl-zor   { border: 3px solid #d93829; box-shadow: 0 0 20px rgba(217, 56, 41, 0.5); }
+  .active-question-slot.lvl-kolay { border: 3px solid #00ff85; box-shadow: 0 0 18px rgba(0, 255, 133, 0.32); }
+  .active-question-slot.lvl-orta  { border: 3px solid #e69526; box-shadow: 0 0 18px rgba(230, 149, 38, 0.42); }
+  .active-question-slot.lvl-zor   { border: 3px solid #ff2882; box-shadow: 0 0 20px rgba(255, 40, 130, 0.45); }
 
   .difficulty-ribbon {
     position: absolute;
     top: -11px; left: 50%; transform: translateX(-50%);
     z-index: 8; padding: 3px 12px; border-radius: 12px;
-    font-size: 0.68rem; font-weight: 900; letter-spacing: 0.5px;
+    font-size: 0.67rem; font-weight: 900; letter-spacing: 0.5px;
     color: #fff; white-space: nowrap;
     box-shadow: 0 3px 8px rgba(0,0,0,0.5); border: 1.5px solid #fff;
   }
-  .ribbon-kolay { background: #268c4f; }
+  .ribbon-kolay { background: #1e824c; }
   .ribbon-orta  { background: #cf7b15; }
-  .ribbon-zor   { background: #b8281c; }
+  .ribbon-zor   { background: #c2185b; }
 
   .card-3d-wrapper {
     width: 100%; height: 100%;
@@ -273,127 +275,103 @@
   }
   .card-3d-inner.flipped { transform: rotateY(180deg); }
 
-  /* TEMEL KART YÜZEYİ (PARŞÖMEN ALTERNATİFİ) */
-  .parchment-card {
+  /* STANDART PREMIER LİG KOLEKSİYON KARTI TASARIMI */
+  .pl-card {
     position: absolute; inset: 0;
     backface-visibility: hidden;
     border-radius: 13px;
     background:
-      radial-gradient(circle at top left, rgba(164, 189, 168, 0.25), transparent 45%),
-      radial-gradient(circle at bottom right, rgba(164, 189, 168, 0.25), transparent 45%),
-      linear-gradient(180deg, #faf4e6 0%, #efe4cc 100%);
-    color: var(--ink);
+      radial-gradient(circle at 85% 12%, rgba(0, 255, 133, 0.22), transparent 45%),
+      radial-gradient(circle at 12% 90%, rgba(255, 40, 130, 0.2), transparent 45%),
+      linear-gradient(160deg, #37003c 0%, #230633 48%, #12172b 100%);
+    color: #ffffff;
     padding: 10px;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.55);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.65);
     overflow: hidden;
   }
-  .parchment-card.back { transform: rotateY(180deg); }
+  .pl-card.back { transform: rotateY(180deg); }
+
+  /* PARŞÖMEN ALTERNATİF TEMASI */
+  body.theme-parchment .pl-card {
+    background:
+      radial-gradient(circle at top left, rgba(164, 189, 168, 0.25), transparent 45%),
+      linear-gradient(180deg, #faf4e6 0%, #efe4cc 100%);
+    color: var(--ink);
+  }
 
   .ornate-border {
     flex: 1;
-    border: 2px solid #59695b;
+    border: 2px solid #00ff85;
     border-radius: 9px;
     padding: 8px;
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 5px;
+    gap: 6px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.1);
+  }
+  body.theme-parchment .ornate-border {
+    border-color: #59695b;
     box-shadow: inset 0 0 0 2px #faf4e6, inset 0 0 0 3px #8ea08f;
   }
 
   .ornate-header {
-    background: #fcf8ee;
-    border: 1.5px solid #69786b;
+    background: rgba(12, 15, 29, 0.78);
+    border: 1.5px solid rgba(0, 255, 133, 0.65);
     border-radius: 7px;
     padding: 5px 8px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
   }
-  .ornate-header-text {
-    flex: 1;
-    text-align: center;
+  body.theme-parchment .ornate-header {
+    background: #fcf8ee;
+    border-color: #69786b;
   }
+  .ornate-header-text { flex: 1; text-align: center; }
   .ornate-header h3 {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     letter-spacing: 0.4px;
-    color: #2b2116;
+    color: #ffffff;
     text-transform: uppercase;
   }
+  body.theme-parchment .ornate-header h3 { color: #2b2116; font-family: Georgia, serif; }
   .ornate-sub {
     font-size: 0.65rem;
     font-weight: 700;
-    color: #5c4b38;
+    color: #00ff85;
     margin-top: 1px;
   }
+  body.theme-parchment .ornate-sub { color: #5c4b38; }
+
   .card-club-crest {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     object-fit: contain;
     flex-shrink: 0;
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.35));
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.45));
   }
 
-  /* VARSAYILAN TEMA: MODERN KULÜP SPOR KARTI */
-  body.theme-club .parchment-card {
-    background:
-      radial-gradient(circle at top right, rgba(255,255,255,0.24), transparent 52%),
-      linear-gradient(155deg, var(--club-primary) 0%, #5a060b 58%, var(--club-secondary) 100%);
-    color: #fff;
-  }
-  body.theme-club .ornate-border {
-    border: 2px solid #f3d085;
-    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.14);
-  }
-  body.theme-club .ornate-header {
-    background: rgba(12, 16, 28, 0.74);
-    border-color: #f3d085;
-  }
-  body.theme-club .ornate-header h3 {
-    font-family: 'Segoe UI', sans-serif;
-    color: #fff;
-  }
-  body.theme-club .ornate-sub { color: #f3d085; }
-  body.theme-club .career-box {
-    background: rgba(12, 16, 28, 0.7);
-    border-color: rgba(243, 208, 133, 0.55);
-    color: #f3e6d3;
-  }
-  body.theme-club .career-box strong { color: #f3d085; }
-  body.theme-club .career-flow { color: #fff; }
-  body.theme-club .scroll-ribbon {
-    background: rgba(255,255,255,0.13);
-    border-color: rgba(243, 208, 133, 0.65);
-    color: #fff;
-  }
-  body.theme-club .back-facts-list li {
-    background: rgba(12, 16, 28, 0.74);
-    border-left-color: #f3d085;
-    color: #f7f0df;
-  }
-
-  /* Orta Satır: Portre + Sağ Bilgi Rozetleri */
+  /* ORTA BÖLÜM: PORTRE + FORMA GÖRSELİ (ÖN/ARKA NUMARA) */
   .mid-showcase {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
+    justify-content: space-around;
+    gap: 8px;
     margin: 2px 0;
   }
 
   .portrait-frame {
-    width: 104px;
-    height: 104px;
+    width: 106px;
+    height: 106px;
     border-radius: 50%;
-    border: 3px solid #69786b;
-    box-shadow: 0 0 0 2px #f6eedb, 0 4px 10px rgba(0,0,0,0.22);
-    background: radial-gradient(circle, #e8dec8 0%, #cfc1a5 100%);
+    border: 3px solid #00ff85;
+    box-shadow: 0 0 15px rgba(0, 255, 133, 0.35);
+    background: radial-gradient(circle, #2a183b 0%, #141829 100%);
     overflow: hidden;
     position: relative;
     display: flex;
@@ -401,10 +379,10 @@
     justify-content: center;
     flex-shrink: 0;
   }
-  body.theme-club .portrait-frame {
-    border-color: #f3d085;
-    box-shadow: 0 0 14px rgba(243, 208, 133, 0.45);
-    background: radial-gradient(circle, #2b324a 0%, #141826 100%);
+  body.theme-parchment .portrait-frame {
+    border-color: #69786b;
+    box-shadow: 0 0 0 2px #f6eedb;
+    background: radial-gradient(circle, #e8dec8 0%, #cfc1a5 100%);
   }
 
   .portrait-frame img {
@@ -412,18 +390,17 @@
     transition: filter 0.4s ease, opacity 0.4s ease;
   }
   .portrait-frame.hidden-photo img {
-    filter: brightness(0) invert(0.28) sepia(0.3) blur(1px);
-    opacity: 0.32;
+    filter: brightness(0) invert(0.32) blur(1px);
+    opacity: 0.3;
   }
 
   .initials-avatar {
-    font-family: Georgia, serif;
-    font-size: 1.5rem;
+    font-size: 1.55rem;
     font-weight: 900;
-    color: #59695b;
+    color: #00ff85;
     letter-spacing: 1px;
   }
-  body.theme-club .initials-avatar { color: #f3d085; }
+  body.theme-parchment .initials-avatar { color: #59695b; }
 
   .mystery-badge {
     position: absolute;
@@ -434,87 +411,129 @@
     justify-content: center;
     text-align: center;
     padding: 6px;
-    background: rgba(20, 16, 12, 0.58);
-    color: #fff8e7;
+    background: rgba(18, 12, 28, 0.65);
+    color: #fff;
     font-weight: 800;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     line-height: 1.25;
   }
 
-  .meta-pills-col {
+  /* VEKTÖREL FORMA VİTRİNİ (ÖN & ARKA FORMA NUMARALI) */
+  .kit-showcase {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    flex: 1;
+    align-items: center;
+    background: rgba(12, 15, 29, 0.72);
+    border: 1px solid rgba(0, 255, 133, 0.45);
+    border-radius: 9px;
+    padding: 5px 8px;
+    min-width: 118px;
   }
-  .info-chip {
-    background: rgba(255,255,255,0.68);
-    border: 1px solid #b5a489;
-    border-radius: 6px;
-    padding: 4px 7px;
-    font-size: 0.66rem;
-    font-weight: 700;
-    color: #2c2218;
+  body.theme-parchment .kit-showcase {
+    background: rgba(255,255,255,0.72);
+    border-color: #b5a489;
   }
-  body.theme-club .info-chip {
-    background: rgba(12, 16, 28, 0.74);
-    border-color: rgba(243, 208, 133, 0.5);
-    color: #fff;
+  .kit-pair-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
   }
-  .info-chip span {
-    display: block;
+  .kit-caption {
     font-size: 0.58rem;
     text-transform: uppercase;
-    opacity: 0.75;
+    letter-spacing: 0.5px;
+    font-weight: 800;
+    color: #00ff85;
+    margin-top: 2px;
   }
+  body.theme-parchment .kit-caption { color: #5c4b38; }
 
   /* Kariyer Yolu Şeridi */
   .career-box {
-    background: rgba(255, 255, 255, 0.68);
-    border: 1px solid #b5a489;
+    background: rgba(12, 15, 29, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 7px;
-    padding: 5px 7px;
-    font-size: 0.67rem;
-    line-height: 1.35;
+    padding: 6px 8px;
+    font-size: 0.68rem;
+    line-height: 1.38;
+  }
+  body.theme-parchment .career-box {
+    background: rgba(255,255,255,0.72);
+    border-color: #b5a489;
   }
   .career-box strong {
     display: block;
-    font-size: 0.6rem;
+    font-size: 0.59rem;
     text-transform: uppercase;
-    color: #6b5842;
+    color: #00ff85;
     margin-bottom: 2px;
+    letter-spacing: 0.4px;
   }
-  .career-flow { color: #241b12; font-weight: 700; }
+  body.theme-parchment .career-box strong { color: #6b5842; }
+  .career-flow { color: #ffffff; font-weight: 700; }
+  body.theme-parchment .career-flow { color: #241b12; }
 
   .scroll-ribbon {
-    background: linear-gradient(180deg, #f3e6cb 0%, #e1cfb0 100%);
-    border: 1.5px solid #8a7353;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(0, 255, 133, 0.45);
     border-radius: 7px;
-    padding: 5px 8px;
+    padding: 6px 8px;
     text-align: center;
     font-size: 0.68rem;
-    line-height: 1.3;
-    color: #2c2218;
+    line-height: 1.32;
+    color: #f3f6ff;
     font-weight: 600;
   }
+  body.theme-parchment .scroll-ribbon {
+    background: linear-gradient(180deg, #f3e6cb 0%, #e1cfb0 100%);
+    border-color: #8a7353;
+    color: #2c2218;
+  }
 
-  /* Arka Yüz Bilgi Listesi */
+  /* ARKA YÜZ MEVKİ & STATÜ ROZETLERİ + BİLGİ LİSTESİ */
+  .back-role-badges {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .role-badge {
+    background: rgba(0, 255, 133, 0.18);
+    border: 1px solid #00ff85;
+    color: #00ff85;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.63rem;
+    font-weight: 800;
+  }
+  .role-badge.secondary {
+    background: rgba(255, 40, 130, 0.22);
+    border-color: #ff6ba9;
+    color: #ffc2dc;
+  }
+
   .back-facts-list {
     list-style: none;
     display: flex;
     flex-direction: column;
     gap: 5px;
-    font-size: 0.68rem;
+    font-size: 0.67rem;
     line-height: 1.34;
-    color: #241b12;
     overflow-y: auto;
     padding: 2px;
   }
   .back-facts-list li {
-    background: rgba(255,255,255,0.65);
-    border-left: 3px solid #59695b;
+    background: rgba(12, 15, 29, 0.78);
+    border-left: 3px solid #00ff85;
     padding: 4px 6px;
     border-radius: 4px;
+    color: #eef2ff;
+  }
+  body.theme-parchment .back-facts-list li {
+    background: rgba(255,255,255,0.68);
+    border-left-color: #59695b;
+    color: #241b12;
   }
 
   .hint-text {
@@ -554,20 +573,20 @@
     display: flex; gap: 8px; overflow-x: auto; padding: 3px 2px 6px;
   }
   .opened-mini-card {
-    flex: 0 0 80px;
-    background: #1b2236;
-    color: #f7f0df;
+    flex: 0 0 82px;
+    background: #220933;
+    color: #fff;
     border-radius: 8px;
-    border: 2px solid #d4a038;
+    border: 2px solid #00ff85;
     padding: 5px;
     text-align: center;
     cursor: pointer;
     transition: transform 0.15s ease;
   }
-  .opened-mini-card:hover { transform: translateY(-2px); border-color: #fff; }
-  .opened-mini-card.correct { border-color: #46b572; }
-  .opened-mini-card.wrong { border-color: #d95b4e; }
-  .opened-mini-num { font-size: 0.68rem; font-weight: 900; color: #f3d085; }
+  .opened-mini-card:hover { transform: translateY(-2px); border-color: #f3d085; }
+  .opened-mini-card.correct { border-color: #00ff85; }
+  .opened-mini-card.wrong { border-color: #ff4d6d; }
+  .opened-mini-num { font-size: 0.68rem; font-weight: 900; color: #00ff85; }
   .opened-mini-name {
     font-size: 0.64rem; font-weight: 700;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -591,9 +610,7 @@
   .board-header {
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
   }
-  .board-header-title {
-    display: flex; align-items: center; gap: 8px;
-  }
+  .board-header-title { display: flex; align-items: center; gap: 8px; }
   .board-header h2 { font-size: 0.9rem; color: #3d2e1e; }
 
   .pitch-container {
@@ -616,7 +633,6 @@
     overflow: hidden;
   }
 
-  /* Saha Orta Yuvarlağında Kulüp Arması Filigranı */
   .pitch-center-watermark {
     position: absolute;
     left: 50%;
@@ -674,14 +690,14 @@
   .modal-backdrop.open { display: flex; }
 
   .zoom-container {
-    display: flex; flex-direction: column; gap: 12px; align-items: center; max-width: 720px; width: 100%;
+    display: flex; flex-direction: column; gap: 12px; align-items: center; max-width: 760px; width: 100%;
   }
   .zoom-cards-row {
     display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; align-items: center;
   }
   .zoom-card-slot {
-    width: 305px;
-    height: 455px;
+    width: 310px;
+    height: 460px;
     position: relative;
   }
   .zoom-nav-bar {
@@ -696,10 +712,20 @@
     color: #241911;
     border: 1.5px solid #8a6d45;
     text-decoration: none;
-    padding: 7px 14px;
+    padding: 7px 12px;
     border-radius: 8px;
     font-weight: 800;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
+  }
+  .btn-club-link {
+    background: linear-gradient(180deg, #00ff85, #00c868);
+    color: #14192d;
+    border: 1.5px solid #009e52;
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.76rem;
   }
 
   .event-toast {
@@ -716,7 +742,7 @@
   .event-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
-<body class="theme-club">
+<body>
 
 <div id="event-toast" class="event-toast"></div>
 
@@ -765,7 +791,7 @@
     <select id="club-selector" class="club-select" onchange="changeClub(this.value)" title="Kulüp seçin">
       <option value="arsenal">Arsenal (Yükleniyor...)</option>
     </select>
-    <button id="btn-theme" class="btn-dark" onclick="toggleCardTheme()">Kart: Kulüp Kartı</button>
+    <button id="btn-theme" class="btn-dark" onclick="toggleCardTheme()">Kart: Premier Lig</button>
     <span id="remaining-cards" class="remaining-badge">Kalan: 0</span>
     <button class="btn-dark" onclick="openFullLibraryModal()">Kütüphane (Tüm Kadro)</button>
     <button class="btn-dark" onclick="resetGame()">Yeni Oyun</button>
@@ -857,7 +883,8 @@
       <button class="btn-dark" onclick="stepLibrary(-1)">◀ Önceki</button>
       <select id="library-jump-select" class="club-select" onchange="jumpLibraryTo(this.value)"></select>
       <button class="btn-dark" onclick="stepLibrary(1)">Sonraki ▶</button>
-      <a id="zoom-wiki-link" class="btn-wiki" href="#" target="_blank" rel="noopener noreferrer">Kaynak / Wikipedia</a>
+      <a id="zoom-wiki-link" class="btn-wiki" href="#" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+      <a id="zoom-club-link" class="btn-club-link" href="#" target="_blank" rel="noopener noreferrer">Kulüp Profili</a>
       <button class="btn-gold" onclick="closeZoomModal()">Kapat</button>
     </div>
   </div>
@@ -894,6 +921,7 @@ let state = {
     primaryColor: '#EF0107',
     secondaryColor: '#063672',
     crest: 'https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg',
+    clubBaseUrl: 'https://www.arsenal.com/men/players',
     file: 'data/arsenal.json'
   },
   players: [],
@@ -922,8 +950,8 @@ function showToast(msg) {
 }
 
 function toggleCardTheme() {
-  const isClub = document.body.classList.toggle('theme-club');
-  document.getElementById('btn-theme').textContent = isClub ? 'Kart: Kulüp Kartı' : 'Kart: Parşömen';
+  const isParchment = document.body.classList.toggle('theme-parchment');
+  document.getElementById('btn-theme').textContent = isParchment ? 'Kart: Parşömen' : 'Kart: Premier Lig';
 }
 
 function getScoutRank(score) {
@@ -935,6 +963,43 @@ function getScoutRank(score) {
 
 function getInitials(name) {
   return (name || '?').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+}
+
+/* ÖN VE ARKA FORMA SVG GÖRSELİ (NUMARALI) */
+function buildKitPairSvg(number, primaryColor, secondaryColor) {
+  const primary = primaryColor || '#EF0107';
+  const sleeve = '#FFFFFF';
+  const trim = secondaryColor || '#063672';
+
+  // Ön Yüz (Göğüs Şeritli) + Arka Yüz (Sırt Numaralı)
+  return `
+    <div class="kit-pair-row" title="Forma Ön & Arka Görünümü (#${number})">
+      <!-- ÖN FORMA -->
+      <svg width="48" height="54" viewBox="0 0 64 72">
+        <path d="M18,8 L25,4 L39,4 L46,8 L60,18 L53,28 L46,23 L46,66 L18,66 L18,23 L11,28 L4,18 Z"
+              fill="${primary}" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M18,8 L11,28 L4,18 Z" fill="${sleeve}" opacity="0.92"/>
+        <path d="M46,8 L53,28 L60,18 Z" fill="${sleeve}" opacity="0.92"/>
+        <path d="M25,4 Q32,12 39,4" fill="none" stroke="${trim}" stroke-width="2.5"/>
+        <circle cx="38" cy="24" r="3.5" fill="#f3d085"/>
+        <rect x="22" y="34" width="20" height="4" rx="2" fill="rgba(255,255,255,0.45)"/>
+      </svg>
+
+      <!-- ARKA FORMA (NUMARALI) -->
+      <svg width="56" height="60" viewBox="0 0 64 72">
+        <path d="M18,8 L25,4 L39,4 L46,8 L60,18 L53,28 L46,23 L46,66 L18,66 L18,23 L11,28 L4,18 Z"
+              fill="${primary}" stroke="#00ff85" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M18,8 L11,28 L4,18 Z" fill="${sleeve}" opacity="0.92"/>
+        <path d="M46,8 L53,28 L60,18 Z" fill="${sleeve}" opacity="0.92"/>
+        <path d="M25,4 Q32,9 39,4" fill="none" stroke="#ffffff" stroke-width="2"/>
+        <text x="32" y="45" text-anchor="middle" fill="#ffffff"
+              font-family="Segoe UI, Arial, sans-serif" font-weight="900"
+              font-size="${String(number).length > 1 ? '21' : '24'}"
+              stroke="#12172b" stroke-width="1" paint-order="stroke">${number}</text>
+      </svg>
+    </div>
+    <div class="kit-caption">Forma No #${number}</div>
+  `;
 }
 
 async function fetchWikiPortrait(player, imgElement, fallbackEl) {
@@ -981,11 +1046,12 @@ function buildCardHtml(player, options = {}) {
   const initials = getInitials(player.name);
   const crestUrl = state.currentClub.crest || '';
   const crestImg = crestUrl ? `<img class="card-club-crest" src="${crestUrl}" alt="${player.team}">` : '';
+  const kitHtml = buildKitPairSvg(player.number, state.currentClub.primaryColor, state.currentClub.secondaryColor);
 
   return `
     <div id="${idPrefix}-card-3d" class="card-3d-inner">
-      <!-- ÖN YÜZ: KİMLİK & KARİYER TAHMİNİ -->
-      <div class="parchment-card front">
+      <!-- ÖN YÜZ: KOPYA VERMEYEN KİMLİK & KARİYER TAHMİNİ -->
+      <div class="pl-card front">
         <div class="ornate-border">
           <div class="ornate-header">
             <div class="ornate-header-text">
@@ -999,13 +1065,11 @@ function buildCardHtml(player, options = {}) {
             <div id="${idPrefix}-portrait" class="portrait-frame ${hidePhoto ? 'hidden-photo' : ''}">
               <img id="${idPrefix}-img" alt="${player.name}" style="display:none;">
               <div id="${idPrefix}-fallback" class="initials-avatar">${initials}</div>
-              ${hidePhoto ? `<div class="mystery-badge">Fotoğraf Gizli<br><span style="font-size:0.6rem; font-weight:600;">Kariyerden Tanı</span></div>` : ''}
+              ${hidePhoto ? `<div class="mystery-badge">Fotoğraf Gizli<br><span style="font-size:0.58rem; font-weight:600;">Kariyerden Tanı</span></div>` : ''}
             </div>
 
-            <div class="meta-pills-col">
-              <div class="info-chip"><span>Forma No</span>#${player.number}</div>
-              <div class="info-chip"><span>Mevki Grubu</span>${player.positionGroup || 'Oyuncu'}</div>
-              <div class="info-chip"><span>Statü</span>${player.squadRole}</div>
+            <div class="kit-showcase">
+              ${kitHtml}
             </div>
           </div>
 
@@ -1020,18 +1084,23 @@ function buildCardHtml(player, options = {}) {
         </div>
       </div>
 
-      <!-- ARKA YÜZ: HAFIZA KÜTÜPHANESİ & İSTATİSTİKLER -->
-      <div class="parchment-card back">
+      <!-- ARKA YÜZ: MEVKİ, STATÜ VE HAFIZA KÜTÜPHANESİ BİLGİLERİ -->
+      <div class="pl-card back">
         <div class="ornate-border">
           <div class="ornate-header">
             <div class="ornate-header-text">
               <h3>${player.name} (#${player.number})</h3>
-              <div class="ornate-sub">${player.position} • ${player.squadRole}</div>
+              <div class="ornate-sub">${player.nationality} • Doğum: ${player.birthYear}</div>
             </div>
             ${crestImg}
           </div>
 
-          <div class="scroll-ribbon" style="font-size:0.65rem;">
+          <div class="back-role-badges">
+            <span class="role-badge">Mevki: ${player.position} (${player.positionCode})</span>
+            <span class="role-badge secondary">${player.squadRole}</span>
+          </div>
+
+          <div class="scroll-ribbon" style="font-size:0.64rem;">
             <strong>Öne Çıkan Veri:</strong> ${player.statsSummary}
           </div>
 
@@ -1039,8 +1108,8 @@ function buildCardHtml(player, options = {}) {
             ${factsHtml}
           </ul>
 
-          <div class="ornate-sub" style="text-align:center; border-top:1px dashed rgba(243,208,133,0.45); padding-top:3px;">
-            ${player.nationality} • Doğum: ${player.birthYear}
+          <div class="ornate-sub" style="text-align:center; border-top:1px dashed rgba(0,255,133,0.35); padding-top:3px;">
+            ${player.team} • 2026–27 Resmi Kadro
           </div>
         </div>
       </div>
@@ -1110,7 +1179,7 @@ function drawPlayerCard() {
 
   const pName = state.currentPlayer === 'blue' ? 'Mavi' : 'Kırmızı';
   document.getElementById('game-hint').innerHTML =
-    `Kariyer yolundan oyuncuyu tanıyın ve sağdaki sahada <b>doğru mevkiine</b> tıklayın (${pName} Oyuncu • <b>${rule.base}p</b>).`;
+    `Forma numarası ve kariyer yolundan oyuncuyu tanıyın; sağdaki sahada <b>doğru mevkiine</b> tıklayın (${pName} • <b>${rule.base}p</b>).`;
 
   updateUI();
 }
@@ -1160,7 +1229,7 @@ function handlePitchSlotClick(slotCode) {
     state.slotAssignments[slotCode] = { owner: state.currentPlayer, playerName: p.name };
     recordOpenedPlayer(p, 'correct');
     document.getElementById('game-hint').innerHTML =
-      `<b style="color:#8ce0a8;">DOĞRU MEVKİ: ${p.name} (${p.position}) • +${state.currentPoints} Puan!</b><br>Arka yüzdeki bilgileri okuyabilir veya kartı büyütebilirsiniz.`;
+      `<b style="color:#00ff85;">DOĞRU MEVKİ: ${p.name} (${p.position}) • +${state.currentPoints} Puan!</b><br>Kart üzerine tıklayarak tam boy inceleyebilir ve resmi profillere ulaşabilirsiniz.`;
   } else {
     state.scores[state.currentPlayer] = Math.max(0, state.scores[state.currentPlayer] - 40);
     recordOpenedPlayer(p, 'wrong');
@@ -1287,7 +1356,12 @@ function openPlayerZoom(player, showFull) {
   if (jumpSel && jumpSel.options.length > 0) jumpSel.value = String(state.libraryIndex);
 
   const wikiBtn = document.getElementById('zoom-wiki-link');
-  wikiBtn.href = player.wikipedia || `https://en.wikipedia.org/wiki/${player.wikiSlug}`;
+  wikiBtn.href = player.wikipedia || (player.wikiSlug ? `https://en.wikipedia.org/wiki/${player.wikiSlug}` : 'https://en.wikipedia.org/wiki/Arsenal_F.C.');
+
+  const clubBtn = document.getElementById('zoom-club-link');
+  clubBtn.href = player.clubUrl || state.currentClub.clubBaseUrl || 'https://www.arsenal.com/men/players';
+  clubBtn.textContent = `${state.currentClub.name} Resmi Profil`;
+
   document.getElementById('zoom-modal').classList.add('open');
 }
 
