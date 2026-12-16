@@ -1,21 +1,132 @@
-{
-  "season": "2026-27",
-  "theme": "klasik_cikartma_karti",
-  "teams": [
-    {
-      "id": "arsenal",
-      "name": "Arsenal",
-      "officialName": "Arsenal F.C.",
-      "shortCode": "ARS",
-      "logoUrl": "https://resources.premierleague.com/premierleague/badges/t3.svg",
-      "dataFile": "data/arsenal.json",
-      "kitColors": {
-        "primary": "#EF0107",
-        "sleeves": "#FFFFFF",
-        "numberColor": "#FFFFFF",
-        "trim": "#8B2626"
-      },
-      "formation": "4-3-3"
-    }
-  ]
-}
+[
+  {
+    "id": "arsenal",
+    "name": "Arsenal",
+    "shortName": "ARS",
+    "stadium": "Emirates Stadyumu",
+    "city": "Londra",
+    "primaryColor": "#EF0107",
+    "secondaryColor": "#063672",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg",
+    "clubBaseUrl": "https://www.arsenal.com/men/players",
+    "file": "data/arsenal.json",
+    "active": true
+  },
+  {
+    "id": "liverpool",
+    "name": "Liverpool",
+    "shortName": "LIV",
+    "stadium": "Anfield",
+    "city": "Liverpool",
+    "primaryColor": "#C8102E",
+    "secondaryColor": "#00B2A9",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg",
+    "clubBaseUrl": "https://www.liverpoolfc.com/team/mens",
+    "file": "data/liverpool.json",
+    "active": false
+  },
+  {
+    "id": "mancity",
+    "name": "Manchester City",
+    "shortName": "MCI",
+    "stadium": "Etihad Stadyumu",
+    "city": "Manchester",
+    "primaryColor": "#6CABDD",
+    "secondaryColor": "#1C2C5B",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
+    "clubBaseUrl": "https://www.mancity.com/players/mens",
+    "file": "data/mancity.json",
+    "active": true
+  },
+  {
+    "id": "astonvilla",
+    "name": "Aston Villa",
+    "shortName": "AVL",
+    "stadium": "Villa Park",
+    "city": "Birmingham",
+    "primaryColor": "#670E36",
+    "secondaryColor": "#95BFE5",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/9/9a/Aston_Villa_FC_new_crest.svg",
+    "clubBaseUrl": "https://www.avfc.co.uk/teams/mens-first-team",
+    "file": "data/astonvilla.json",
+    "active": false
+  },
+  {
+    "id": "chelsea",
+    "name": "Chelsea",
+    "shortName": "CHE",
+    "stadium": "Stamford Bridge",
+    "city": "Londra",
+    "primaryColor": "#034694",
+    "secondaryColor": "#DBA111",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg",
+    "clubBaseUrl": "https://www.chelseafc.com/en/teams/men",
+    "file": "data/chelsea.json",
+    "active": false
+  },
+  {
+    "id": "tottenham",
+    "name": "Tottenham Hotspur",
+    "shortName": "TOT",
+    "stadium": "Tottenham Hotspur Stadyumu",
+    "city": "Londra",
+    "primaryColor": "#132257",
+    "secondaryColor": "#FFFFFF",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg",
+    "clubBaseUrl": "https://www.tottenhamhotspur.com/teams/men/players/",
+    "file": "data/tottenham.json",
+    "active": false
+  },
+  {
+    "id": "newcastle",
+    "name": "Newcastle United",
+    "shortName": "NEW",
+    "stadium": "St James' Park",
+    "city": "Newcastle",
+    "primaryColor": "#241F20",
+    "secondaryColor": "#41B6E6",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/5/56/Newcastle_United_Logo.svg",
+    "clubBaseUrl": "https://www.newcastleunited.com/en/teams/mens-team",
+    "file": "data/newcastle.json",
+    "active": false
+  },
+  {
+    "id": "manutd",
+    "name": "Manchester United",
+    "shortName": "MUN",
+    "stadium": "Old Trafford",
+    "city": "Manchester",
+    "primaryColor": "#DA291C",
+    "secondaryColor": "#FBE122",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg",
+    "clubBaseUrl": "https://www.manutd.com/en/players-and-staff/first-team",
+    "file": "data/manutd.json",
+    "active": false
+  },
+  {
+    "id": "brighton",
+    "name": "Brighton & Hove Albion",
+    "shortName": "BHA",
+    "stadium": "Amex Stadyumu",
+    "city": "Brighton",
+    "primaryColor": "#0057B8",
+    "secondaryColor": "#FFCD00",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/f/fd/Brighton_%26_Hove_Albion_logo.svg",
+    "clubBaseUrl": "https://www.brightonandhovealbion.com/teams/mens-team",
+    "file": "data/brighton.json",
+    "active": true
+  },
+  {
+    "id": "westham",
+    "name": "West Ham United",
+    "shortName": "WHU",
+    "stadium": "Londra Stadyumu",
+    "city": "Londra",
+    "primaryColor": "#7A263A",
+    "secondaryColor": "#1BB1E7",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/c/c2/West_Ham_United_FC_logo.svg",
+    "clubBaseUrl": "https://www.whufc.com/teams/first-team/squad",
+    "file": "data/westham.json",
+    "active": false
+  }
+]
