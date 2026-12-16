@@ -1,841 +1,555 @@
-[
-  {
-    "id": "ars_raya",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "David Raya",
-    "number": 1,
-    "nationality": "İspanya",
-    "birthYear": 1995,
-    "position": "Kaleci",
-    "positionCode": "GK",
-    "positionGroup": "Kaleci",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Blackburn Rovers",
-      "Southport (Kiralık)",
-      "Brentford",
-      "Arsenal"
-    ],
-    "statsSummary": "EURO 2024 Şampiyonu; Premier Lig Altın Eldiven sahibi",
-    "hint": "16 yaşında İngiltere'ye geldi; alt liglerde kiralık oynadıktan sonra Arsenal'in 1 numaralı formasını devraldı.",
-    "funFacts": [
-      "Arsenal'deki ilk tam sezonunda kalesini 16 maçta gole kapatarak Premier Lig Altın Eldiven ödülünü kazandı.",
-      "Kariyerinin başında İngiltere 5. Ligi ekiplerinden Southport'ta kiralık olarak forma giydi.",
-      "Uzun pas isabeti ve oyun kurucu kaleci özellikleriyle Mikel Arteta sisteminin temel taşlarından biridir."
-    ],
-    "wikiSlug": "David_Raya",
-    "wikipedia": "https://en.wikipedia.org/wiki/David_Raya",
-    "clubUrl": "https://www.arsenal.com/men/players/david-raya",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_kepa",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Kepa Arrizabalaga",
-    "number": 13,
-    "nationality": "İspanya",
-    "birthYear": 1994,
-    "position": "Kaleci",
-    "positionCode": "GK",
-    "positionGroup": "Kaleci",
-    "squadRole": "Rotasyon",
-    "level": "orta",
-    "careerPath": [
-      "Athletic Bilbao",
-      "Ponferradina (Kiralık)",
-      "Real Valladolid (Kiralık)",
-      "Chelsea",
-      "Real Madrid (Kiralık)",
-      "Bournemouth (Kiralık)",
-      "Arsenal"
-    ],
-    "statsSummary": "UEFA Şampiyonlar Ligi ve UEFA Avrupa Ligi şampiyonu; 2023 UEFA Uluslar Ligi galibi",
-    "hint": "Futbol tarihinin en yüksek bonservis bedeli ödenen kalecisi unvanıyla Chelsea'ye imza atmış, Real Madrid ve Bournemouth kiralık dönemlerinin ardından Arsenal'e katılmıştır.",
-    "funFacts": [
-      "2018 yılında Athletic Bilbao'dan Chelsea'ye 80 milyon Euro karşılığında transfer olarak kaleci bonservis rekorunu kırdı.",
-      "Real Madrid'de kiralık oynadığı 2023-24 sezonunda La Liga ve UEFA Şampiyonlar Ligi şampiyonlukları yaşadı.",
-      "Penaltı atışlarındaki kurtarış yüzdesiyle Avrupa'nın önde gelen kalecileri arasında yer alır."
-    ],
-    "wikiSlug": "Kepa_Arrizabalaga",
-    "wikipedia": "https://en.wikipedia.org/wiki/Kepa_Arrizabalaga",
-    "clubUrl": "https://www.arsenal.com/men/players/kepa-arrizabalaga",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_meslier",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Illan Meslier",
-    "number": 30,
-    "nationality": "Fransa",
-    "birthYear": 2000,
-    "position": "Kaleci",
-    "positionCode": "GK",
-    "positionGroup": "Kaleci",
-    "squadRole": "Rotasyon",
-    "level": "orta",
-    "careerPath": [
-      "Lorient",
-      "Leeds United",
-      "Arsenal"
-    ],
-    "statsSummary": "Premier Lig'de 21 yaşına basmadan en fazla gol yemeden maç tamamlayan kaleci rekoru",
-    "hint": "Marcelo Bielsa yönetimindeki Leeds United'da parlayan 1.97 boyundaki Fransız file bekçisi.",
-    "funFacts": [
-      "21 yaşından önce Premier Lig'de 11 maçta kalesini gole kapatarak lig tarihinin en genç kaleci rekorlarından birini kırdı.",
-      "1.97 metrelik boyuyla hava toplarında ceza sahası hakimiyetiyle tanınır.",
-      "Fransa'nın Lorient altyapısından yetişip genç yaşta İngiltere futboluna adım attı."
-    ],
-    "wikiSlug": "Illan_Meslier",
-    "wikipedia": "https://en.wikipedia.org/wiki/Illan_Meslier",
-    "clubUrl": "https://www.arsenal.com/men/players",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_saliba",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "William Saliba",
-    "number": 2,
-    "nationality": "Fransa",
-    "birthYear": 2001,
-    "position": "Sağ Stoper",
-    "positionCode": "RCB",
-    "positionGroup": "Defans",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Saint-Étienne",
-      "Arsenal",
-      "Nice (Kiralık)",
-      "Marsilya (Kiralık)",
-      "Arsenal"
-    ],
-    "statsSummary": "PFA Yılın Takımı üyesi; Fransa Milli Takımı savunma lideri",
-    "hint": "Fransa'da üç kiralık dönemin ardından Arsenal savunmasının değişilmez sağ stoperi haline geldi.",
-    "funFacts": [
-      "Çocukluğunda üzerinde Thierry Henry baskılı eski bir Arsenal formasıyla çekilmiş fotoğrafı taraftarların favorisidir.",
-      "Fransa'nın Bondy banliyösünde büyüdü ve çocukluk döneminde Kylian Mbappé'nin babası Wilfried Mbappé'den antrenörlük eğitimi aldı.",
-      "Marsilya'da kiralık oynarken Ligue 1 Yılın Genç Oyuncusu seçildi."
-    ],
-    "wikiSlug": "William_Saliba",
-    "wikipedia": "https://en.wikipedia.org/wiki/William_Saliba",
-    "clubUrl": "https://www.arsenal.com/men/players/william-saliba",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_gabriel",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Gabriel Magalhães",
-    "number": 6,
-    "nationality": "Brezilya",
-    "birthYear": 1997,
-    "position": "Sol Stoper",
-    "positionCode": "LCB",
-    "positionGroup": "Defans",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Avaí",
-      "Lille",
-      "Troyes (Kiralık)",
-      "Dinamo Zagreb (Kiralık)",
-      "Arsenal"
-    ],
-    "statsSummary": "2020'den bu yana Premier Lig'in en çok gol atan savunma oyuncusu",
-    "hint": "Duran toplardaki kafa vuruşlarıyla forvetleri aratmayan Brezilyalı sol stoper.",
-    "funFacts": [
-      "Avrupa'ya ilk geldiğinde Fransa ve Hırvatistan'da kiralık dönemler geçirip Lille'de büyük çıkış yaptı.",
-      "Arsenal'in korner organizasyonlarında arka direğe yaptığı koşularla rakiplerin en çok çekindiği isimdir.",
-      "2020 yılında Arsenal formasıyla çıktığı ilk Premier Lig maçında Fulham'a kafa golü attı."
-    ],
-    "wikiSlug": "Gabriel_Magalhães",
-    "wikipedia": "https://en.wikipedia.org/wiki/Gabriel_Magalhães",
-    "clubUrl": "https://www.arsenal.com/men/players/gabriel",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_mosquera",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Cristhian Mosquera",
-    "number": 3,
-    "nationality": "İspanya",
-    "birthYear": 2004,
-    "position": "Stoper / Sağ Bek",
-    "positionCode": "RCB",
-    "positionGroup": "Defans",
-    "squadRole": "Rotasyon",
-    "level": "orta",
-    "careerPath": [
-      "Valencia Mestalla",
-      "Valencia",
-      "Arsenal"
-    ],
-    "statsSummary": "2024 Paris Olimpiyatları Altın Madalya sahibi (İspanya)",
-    "hint": "17 yaşında Valencia A takımında ilk maçına çıkıp 2024 Paris Olimpiyatları'nda altın madalya kazanan Kolombiya kökenli İspanyol stoper.",
-    "funFacts": [
-      "Çocukluğunda basketbol ve futsal oynadıktan sonra Valencia altyapısına seçildi.",
-      "17 yıl 6 ay 23 günlükken Valencia formasıyla La Liga'da ilk 11 başlayarak kulüp tarihinin en genç savunmacılarından biri oldu.",
-      "Hem sağ stoper hem de sağ bek pozisyonlarında atletizmi ve bire bir savunma hızıyla öne çıkar."
-    ],
-    "wikiSlug": "Cristhian_Mosquera",
-    "wikipedia": "https://en.wikipedia.org/wiki/Cristhian_Mosquera",
-    "clubUrl": "https://www.arsenal.com/men/players/cristhian-mosquera",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_white",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Ben White",
-    "number": 4,
-    "nationality": "İngiltere",
-    "birthYear": 1997,
-    "position": "Sağ Bek",
-    "positionCode": "RB",
-    "positionGroup": "Defans",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Brighton",
-      "Newport County (Kiralık)",
-      "Peterborough (Kiralık)",
-      "Leeds United (Kiralık)",
-      "Arsenal"
-    ],
-    "statsSummary": "Arsenal tarihinin Premier Lig'deki 10.000. golünü atan oyuncu",
-    "hint": "Boş zamanlarında futbol maçı izlemediğini açıkça söyleyen, stoperden sağ beke evrilen İngiliz savunmacı.",
-    "funFacts": [
-      "Marcelo Bielsa yönetimindeki Leeds United'da Championship şampiyonluğu yaşayarak büyük çıkış yakaladı.",
-      "Verdiği röportajlarda antrenman ve maç dışında televizyonda futbol izlemediğini belirtmiştir.",
-      "4 Mart 2024'te Sheffield United'a attığı gol, Arsenal kulüp tarihinin 10.000. resmi golü olarak kayıtlara geçti."
-    ],
-    "wikiSlug": "Ben_White",
-    "wikipedia": "https://en.wikipedia.org/wiki/Ben_White",
-    "clubUrl": "https://www.arsenal.com/men/players/ben-white",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_hincapie",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Piero Hincapié",
-    "number": 5,
-    "nationality": "Ekvador",
-    "birthYear": 2002,
-    "position": "Sol Stoper / Sol Bek",
-    "positionCode": "LCB",
-    "positionGroup": "Defans",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Independiente del Valle",
-      "Talleres",
-      "Bayer Leverkusen",
-      "Arsenal"
-    ],
-    "statsSummary": "Bayer Leverkusen ile 2023-24 namağlup Bundesliga ve Almanya Kupası şampiyonu",
-    "hint": "Xabi Alonso yönetimindeki namağlup Bayer Leverkusen savunmasının kilit sol ayaklı ismi olarak parladı.",
-    "funFacts": [
-      "Bayer Leverkusen tarihinin ilk Bundesliga şampiyonluğunu namağlup tamamladığı sezonda savunmanın vazgeçilmezlerinden biriydi.",
-      "2022 Dünya Kupası ve 2024 Copa América'da Ekvador Milli Takımı'nın tüm maçlarında ilk 11 oynadı.",
-      "Hem sol stoper hem de sol bek pozisyonlarında yüksek hız ve agresif pres gücü sunar."
-    ],
-    "wikiSlug": "Piero_Hincapié",
-    "wikipedia": "https://en.wikipedia.org/wiki/Piero_Hincapié",
-    "clubUrl": "https://www.arsenal.com/men/players/piero-hincapie",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_timber",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Jurriën Timber",
-    "number": 12,
-    "nationality": "Hollanda",
-    "birthYear": 2001,
-    "position": "Sağ Bek / Sol Bek",
-    "positionCode": "RB",
-    "positionGroup": "Defans",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Feyenoord Altyapı",
-      "Ajax",
-      "Arsenal"
-    ],
-    "statsSummary": "2 Eredivisie şampiyonluğu; Hollanda Milli Takımı çok yönlü savunmacısı",
-    "hint": "İkiz kardeşi Quinten ile birlikte Hollanda Milli Takımı'nda forma giyen çok yönlü savunmacı.",
-    "funFacts": [
-      "İkiz kardeşi Quinten Timber da üst düzey profesyonel futbolcudur ve Hollanda Milli Takımı'nda birlikte forma giymişlerdir.",
-      "İlk Arsenal maçında yaşadığı ağır diz sakatlığının ardından sahalara çok güçlü dönerek savunmanın jokeri oldu.",
-      "Sağ bek, sol bek ve stoper mevkilerinin tamamında aynı rahatlıkla oynayabilir."
-    ],
-    "wikiSlug": "Jurriën_Timber",
-    "wikipedia": "https://en.wikipedia.org/wiki/Jurriën_Timber",
-    "clubUrl": "https://www.arsenal.com/men/players/jurrien-timber",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_konsa",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Ezri Konsa",
-    "number": 15,
-    "nationality": "İngiltere",
-    "birthYear": 1997,
-    "position": "Stoper / Sağ Bek",
-    "positionCode": "RCB",
-    "positionGroup": "Defans",
-    "squadRole": "Rotasyon",
-    "level": "orta",
-    "careerPath": [
-      "Charlton Athletic",
-      "Brentford",
-      "Aston Villa",
-      "Arsenal"
-    ],
-    "statsSummary": "İngiltere U20 Dünya Kupası şampiyonu; EURO 2024 finalisti",
-    "hint": "Charlton Athletic altyapısından yetişip Aston Villa'yı Şampiyonlar Ligi'ne taşıyan kadroda parladıktan sonra Kuzey Londra'ya döndü.",
-    "funFacts": [
-      "2017 yılında İngiltere U20 Milli Takımı ile FIFA U20 Dünya Kupası şampiyonluğu yaşadı.",
-      "Londra'nın Newham bölgesinde büyüdü ve çok düşük kart görme istatistiğiyle temiz müdahaleleriyle tanınır.",
-      "Stoperin yanı sıra sağ bek pozisyonunda da güvenilir bir savunma duvarı oluşturur."
-    ],
-    "wikiSlug": "Ezri_Konsa",
-    "wikipedia": "https://en.wikipedia.org/wiki/Ezri_Konsa",
-    "clubUrl": "https://www.arsenal.com/men/players",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_calafiori",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Riccardo Calafiori",
-    "number": 33,
-    "nationality": "İtalya",
-    "birthYear": 2002,
-    "position": "Sol Bek / Stoper",
-    "positionCode": "LB",
-    "positionGroup": "Defans",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Roma",
-      "Genoa (Kiralık)",
-      "Basel",
-      "Bologna",
-      "Arsenal"
-    ],
-    "statsSummary": "Bologna'yı 60 yıl sonra Şampiyonlar Ligi'ne taşıyan kadronun kilit ismi",
-    "hint": "16 yaşında ağır diz sakatlığını atlatıp Bologna ve İtalya Milli Takımı'ndaki oyunuyla Londra'ya transfer oldu.",
-    "funFacts": [
-      "2018'de Roma genç takımındayken geçirdiği ağır diz sakatlığı sonrası Edin Džeko attığı golü ona adamıştı.",
-      "Bologna'da sol bekten stopere evrilerek Serie A'da sezonun takımına seçildi.",
-      "EURO 2024'te Hırvatistan'a karşı son dakikada yaptığı sürpriz dripling ve asistle İtalya'yı gruptan çıkardı."
-    ],
-    "wikiSlug": "Riccardo_Calafiori",
-    "wikipedia": "https://en.wikipedia.org/wiki/Riccardo_Calafiori",
-    "clubUrl": "https://www.arsenal.com/men/players/riccardo-calafiori",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_lewisskelly",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Myles Lewis-Skelly",
-    "number": 49,
-    "nationality": "İngiltere",
-    "birthYear": 2006,
-    "position": "Sol Bek / Merkez Orta Saha",
-    "positionCode": "LB",
-    "positionGroup": "Defans",
-    "squadRole": "As Kadro",
-    "level": "orta",
-    "careerPath": [
-      "Hale End Akademi",
-      "Arsenal"
-    ],
-    "statsSummary": "Hale End akademisinden İngiltere A Milli Takımı ve Arsenal sol bekine yükseliş",
-    "hint": "8 yaşında girdiği Hale End akademisinden yetişip orta sahadan sol beke evrilen genç yıldız.",
-    "funFacts": [
-      "2024'te Manchester City deplasmanında henüz oyuna girmeden yedek kulübesinde sarı kart görmesiyle manşetlere çıkmıştı.",
-      "Akademide 6 ve 8 numara olarak yetişmesine rağmen Mikel Arteta onu A takımda ters kanat/iç orta saha rolündeki sol bek olarak parlattı.",
-      "İngiltere A Milli Takımı'ndaki ilk maçında gol atarak ülke tarihinin en genç isimleri arasına girdi."
-    ],
-    "wikiSlug": "Myles_Lewis-Skelly",
-    "wikipedia": "https://en.wikipedia.org/wiki/Myles_Lewis-Skelly",
-    "clubUrl": "https://www.arsenal.com/men/players/myles-lewis-skelly",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_salmon",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Marli Salmon",
-    "number": 89,
-    "nationality": "İngiltere",
-    "birthYear": 2009,
-    "position": "Stoper / Sağ Bek",
-    "positionCode": "RCB",
-    "positionGroup": "Defans",
-    "squadRole": "Geniş Kadro / Akademi",
-    "level": "zor",
-    "careerPath": [
-      "Hale End Akademi",
-      "Arsenal"
-    ],
-    "statsSummary": "Arsenal A Takım kadro listesinde yer alan 2009 doğumlu savunma yeteneği",
-    "hint": "89 numaralı formasıyla A takım antrenman ve maç kadrosunda yer alan Hale End'in en genç savunmacılarından biri.",
-    "funFacts": [
-      "Henüz 16-17 yaşlarındayken A takım savunma rotasyonuna dahil edilerek büyük bir potansiyel olarak gösterildi.",
-      "Soğukkanlı pas oyunu ve fiziğiyle William Saliba'nın oyun stiline benzetilmektedir.",
-      "Arsenal akademisinin U18 ve U21 takımlarında kaptanlık sorumluluğu üstlenmiştir."
-    ],
-    "wikiSlug": "",
-    "wikipedia": "https://www.arsenal.com/men/players",
-    "clubUrl": "https://www.arsenal.com/men/players/marli-salmon",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_odegaard",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Martin Ødegaard",
-    "number": 8,
-    "nationality": "Norveç",
-    "birthYear": 1998,
-    "position": "Ofansif Orta Saha (Kaptan)",
-    "positionCode": "RCM",
-    "positionGroup": "Orta Saha",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Strømsgodset",
-      "Real Madrid",
-      "Heerenveen (Kiralık)",
-      "Vitesse (Kiralık)",
-      "Real Sociedad (Kiralık)",
-      "Arsenal"
-    ],
-    "statsSummary": "Arsenal ve Norveç Milli Takımı kaptanı; 2 kez Arsenal Sezonun Oyuncusu",
-    "hint": "15 yaşında Norveç A Milli Takımı'nda oynayıp 16 yaşında Real Madrid'e imza atan takım kaptanı.",
-    "funFacts": [
-      "15 yıl 253 günlükken Norveç A Milli Takımı formasını giyerek ülke tarihinin en genç milli futbolcusu oldu.",
-      "Real Madrid'de 16 yaşında Cristiano Ronaldo'nun yerine oyuna girerek kulüp tarihinin La Liga'daki en genç oyuncusu oldu.",
-      "Arsenal'de ön alan presini tek bir el işaretiyle başlatan saha içi orkestra şefidir."
-    ],
-    "wikiSlug": "Martin_Ødegaard",
-    "wikipedia": "https://en.wikipedia.org/wiki/Martin_Ødegaard",
-    "clubUrl": "https://www.arsenal.com/men/players/martin-odegaard",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_rice",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Declan Rice",
-    "number": 41,
-    "nationality": "İngiltere",
-    "birthYear": 1999,
-    "position": "Merkez Orta Saha / Ön Libero",
-    "positionCode": "CDM",
-    "positionGroup": "Orta Saha",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Chelsea Altyapı",
-      "West Ham United",
-      "Arsenal"
-    ],
-    "statsSummary": "UEFA Konferans Ligi şampiyonu kaptan; İngiltere Milli Takımı vazgeçilmezi",
-    "hint": "14 yaşında Chelsea akademisinden serbest bırakıldıktan sonra West Ham kaptanlığına ve 41 numaralı Arsenal efsanesine dönüştü.",
-    "funFacts": [
-      "West Ham altyapısında aldığı ilk forma numarası olan 41'i kariyeri boyunca hiç değiştirmemiştir.",
-      "West Ham United tarihinde Bobby Moore ve Billy Bonds'un ardından kulübe Avrupa kupası kazandıran üçüncü kaptan oldu.",
-      "Duran toplardaki isabetli ortaları ve frikik golleriyle hücum gücünü de üst seviyeye taşıdı."
-    ],
-    "wikiSlug": "Declan_Rice",
-    "wikipedia": "https://en.wikipedia.org/wiki/Declan_Rice",
-    "clubUrl": "https://www.arsenal.com/men/players/declan-rice",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_zubimendi",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Martín Zubimendi",
-    "number": 36,
-    "nationality": "İspanya",
-    "birthYear": 1999,
-    "position": "Ön Libero (6 Numara)",
-    "positionCode": "CDM",
-    "positionGroup": "Orta Saha",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Real Sociedad B",
-      "Real Sociedad",
-      "Arsenal"
-    ],
-    "statsSummary": "EURO 2024 Şampiyonu; Real Sociedad ile İspanya Kral Kupası galibi",
-    "hint": "EURO 2024 finalinin devre arasında Rodri'nin sakatlanmasıyla oyuna girip İspanya'nın kupayı kazanmasında başrol oynadı.",
-    "funFacts": [
-      "Çocukluğunda memleketi San Sebastián'da satranç turnuvalarına katılmış ve bölge şampiyonluğu kazanmıştır.",
-      "Real Sociedad'da Mikel Merino ve Martin Ødegaard ile birlikte oynadıktan sonra Arsenal'de de aynı isimlerle buluştu.",
-      "Baskı altında tek pasla oyunu açma becerisi nedeniyle Xabi Alonso'nun varisi olarak gösterilir."
-    ],
-    "wikiSlug": "Martín_Zubimendi",
-    "wikipedia": "https://en.wikipedia.org/wiki/Martín_Zubimendi",
-    "clubUrl": "https://www.arsenal.com/men/players/martin-zubimendi",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_merino",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Mikel Merino",
-    "number": 23,
-    "nationality": "İspanya",
-    "birthYear": 1996,
-    "position": "Sol İç Orta Saha",
-    "positionCode": "LCM",
-    "positionGroup": "Orta Saha",
-    "squadRole": "Rotasyon",
-    "level": "kolay",
-    "careerPath": [
-      "Osasuna",
-      "Borussia Dortmund",
-      "Newcastle United",
-      "Real Sociedad",
-      "Arsenal"
-    ],
-    "statsSummary": "EURO 2024 Şampiyonu; hava topları ve ikili mücadele uzmanı",
-    "hint": "EURO 2024 çeyrek finalinde Almanya'ya 119. dakikada attığı kafa golünün ardından babasının 1991'deki gol sevincini tekrarladı.",
-    "funFacts": [
-      "Babası Ángel Merino da eski bir La Liga futbolcusudur ve 1991'de Stuttgart'ta gol attığı stadyumda 33 yıl sonra oğlu da EURO 2024 golü atmıştır.",
-      "Sakatlık krizlerinde acil santrfor olarak görev yapıp kritik kafa golleri atarak çok yönlülüğünü kanıtladı.",
-      "La Liga'da 2023-24 sezonunda 326 ikili mücadele kazanarak Avrupa'nın 5 büyük liginde zirveye çıktı."
-    ],
-    "wikiSlug": "Mikel_Merino",
-    "wikipedia": "https://en.wikipedia.org/wiki/Mikel_Merino",
-    "clubUrl": "https://www.arsenal.com/men/players/mikel-merino",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_bruno",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Bruno Guimarães",
-    "number": 39,
-    "nationality": "Brezilya",
-    "birthYear": 1997,
-    "position": "Merkez Orta Saha",
-    "positionCode": "LCM",
-    "positionGroup": "Orta Saha",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Audax",
-      "Athletico Paranaense",
-      "Lyon",
-      "Newcastle United",
-      "Arsenal"
-    ],
-    "statsSummary": "2020 Tokyo Olimpiyatları Altın Madalya; Brezilya Milli Takımı orta saha lideri",
-    "hint": "Babasının Rio de Janeiro'daki taksi plaka numarası olan 39'u kariyeri boyunca sırtında taşıyan Brezilyalı maestro.",
-    "funFacts": [
-      "Babasının ailesini geçindirmek için kullandığı taksinin plaka numarası 39 olduğu için her kulüpte 39 numarayı tercih eder.",
-      "Newcastle United'da taraftarların sevgilisi olduktan sonra orta sahaya dinamizm katmak için Arsenal'e transfer oldu.",
-      "2020 Tokyo Olimpiyatları'nda Brezilya Milli Takımı ile altın madalya kazandı."
-    ],
-    "wikiSlug": "Bruno_Guimarães",
-    "wikipedia": "https://en.wikipedia.org/wiki/Bruno_Guimarães",
-    "clubUrl": "https://www.arsenal.com/men/players",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_eze",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Eberechi Eze",
-    "number": 10,
-    "nationality": "İngiltere",
-    "birthYear": 1998,
-    "position": "Ofansif Orta Saha / Sol İç",
-    "positionCode": "LCM",
-    "positionGroup": "Orta Saha",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Arsenal Akademi",
-      "Queens Park Rangers",
-      "Wycombe (Kiralık)",
-      "Crystal Palace",
-      "Arsenal"
-    ],
-    "statsSummary": "EURO 2024 finalisti; 13 yaşında ayrıldığı Arsenal akademisine 10 numara olarak dönüş",
-    "hint": "13 yaşında Arsenal altyapısından serbest bırakılıp gözyaşları içinde ayrıldı; yıllar sonra kulübün 10 numarası olarak geri döndü.",
-    "funFacts": [
-      "2011 yılında Arsenal akademisinden serbest bırakıldığında yaşadığı üzüntüyü 'Bir hafta boyunca odamda ağladım' sözleriyle anlatmıştı.",
-      "Crystal Palace'ta sergilediği zarif çalımlar ve frikik golleriyle İngiltere Milli Takımı'na seçildi.",
-      "Boş zamanlarında profesyonel düzeyde satranç oynamayı sever ve turnuvalara katılır."
-    ],
-    "wikiSlug": "Eberechi_Eze",
-    "wikipedia": "https://en.wikipedia.org/wiki/Eberechi_Eze",
-    "clubUrl": "https://www.arsenal.com/men/players/eberechi-eze",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_dowman",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Max Dowman",
-    "number": 56,
-    "nationality": "İngiltere",
-    "birthYear": 2009,
-    "position": "Ofansif Orta Saha",
-    "positionCode": "RCM",
-    "positionGroup": "Orta Saha",
-    "squadRole": "Geniş Kadro / Akademi",
-    "level": "zor",
-    "careerPath": [
-      "Hale End Akademi",
-      "Arsenal"
-    ],
-    "statsSummary": "UEFA Gençlik Ligi tarihinin en genç golcüsü; A takım antrenman kadrosu",
-    "hint": "Henüz 14 yaşındayken A takımla antrenmanlara çıkıp UEFA Gençlik Ligi'nin en genç golcüsü olan sol ayaklı oyun kurucu.",
-    "funFacts": [
-      "14 yaş 8 ay 19 günlükken Atalanta'ya gol atarak UEFA Gençlik Ligi tarihinin en genç golcüsü rekorunu kırdı.",
-      "13 yaşındayken Arsenal U18 takımında forma giymeye başlayarak akademi tarihine geçti.",
-      "Sol ayağı ve dar alandaki dönüşleriyle şimdiden Martin Ødegaard'ın veliahtı olarak görülüyor."
-    ],
-    "wikiSlug": "Max_Dowman",
-    "wikipedia": "https://en.wikipedia.org/wiki/Max_Dowman",
-    "clubUrl": "https://www.arsenal.com/men/players/max-dowman",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_saka",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Bukayo Saka",
-    "number": 7,
-    "nationality": "İngiltere",
-    "birthYear": 2001,
-    "position": "Sağ Kanat",
-    "positionCode": "RW",
-    "positionGroup": "Forvet",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Hale End Akademi",
-      "Arsenal"
-    ],
-    "statsSummary": "2 kez İngiltere Yılın Erkek Futbolcusu; Hale End'in 'Starboy'u",
-    "hint": "7 yaşında girdiği kulüpte sol bekte başladığı kariyerini dünyanın en elit sağ kanatlarından birine dönüştürdü.",
-    "funFacts": [
-      "Lise bitirme sınavlarında (GCSE) 4 adet A* ve 3 adet A notu alarak hem akademik hem sportif başarısıyla örnek gösterildi.",
-      "İlk adı 'Bukayo', Nijerya'daki Yoruba dilinde 'mutluluğa katkı sağlayan' anlamına gelir.",
-      "A takım kariyerine sol bek olarak başladıktan sonra 7 numaralı sağ kanat olarak kulübün sembolü oldu."
-    ],
-    "wikiSlug": "Bukayo_Saka",
-    "wikipedia": "https://en.wikipedia.org/wiki/Bukayo_Saka",
-    "clubUrl": "https://www.arsenal.com/men/players/bukayo-saka",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_gyokeres",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Viktor Gyökeres",
-    "number": 14,
-    "nationality": "İsveç",
-    "birthYear": 1998,
-    "position": "Santrfor",
-    "positionCode": "ST",
-    "positionGroup": "Forvet",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Brommapojkarna",
-      "Brighton",
-      "St. Pauli (Kiralık)",
-      "Swansea (Kiralık)",
-      "Coventry City",
-      "Sporting CP",
-      "Arsenal"
-    ],
-    "statsSummary": "Sporting CP ile Portekiz Ligi şampiyonu ve gol kralı; ikonik 14 numara",
-    "hint": "Ellerini yüzünde birleştirdiği 'maske' gol sevinciyle tanınan, Sporting CP'de kırdığı gol rekorlarının ardından Thierry Henry'nin 14 numarasını alan İsveçli golcü.",
-    "funFacts": [
-      "İkonik gol sevinci, çizgi roman karakteri Bane'in 'Maskeyi takana kadar kimse kim olduğumu umursamıyordu' repliğinden esinlenmiştir.",
-      "Brighton döneminde Premier League'de hiç süre alamadan Championship ekibi Coventry City'ye gitmiş, ardından Avrupa'nın en çok aranan 9 numarası olmuştur.",
-      "Arsenal'de kulüp efsanesi Thierry Henry ile özdeşleşen 14 numaralı formayı giymektedir."
-    ],
-    "wikiSlug": "Viktor_Gyökeres",
-    "wikipedia": "https://en.wikipedia.org/wiki/Viktor_Gyökeres",
-    "clubUrl": "https://www.arsenal.com/men/players/viktor-gyokeres",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_havertz",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Kai Havertz",
-    "number": 29,
-    "nationality": "Almanya",
-    "birthYear": 1999,
-    "position": "Santrfor / Ofansif Orta Saha",
-    "positionCode": "ST",
-    "positionGroup": "Forvet",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Bayer Leverkusen",
-      "Chelsea",
-      "Arsenal"
-    ],
-    "statsSummary": "2021 Şampiyonlar Ligi Finali galibiyet golü; Emirates'te üst üste 7 maç gol serisi",
-    "hint": "Bayer Leverkusen'de 17 yaşında parlayan, eşeklere olan sevgisi ve piyano tutkusuyla tanınan Alman hücumcu.",
-    "funFacts": [
-      "Hayvanlara ve özellikle eşeklere olan büyük sevgisiyle tanınır; kendi eşek barınağını desteklemek için vakıf kurmuştur.",
-      "Emirates Stadyumu'nda üst üste 7 iç saha maçında gol atarak Robin van Persie'nin kulüp rekorunu egale etmiştir.",
-      "Piyano çalmayı çok sever ve stres atmak için evde klasik parçalar çalar."
-    ],
-    "wikiSlug": "Kai_Havertz",
-    "wikipedia": "https://en.wikipedia.org/wiki/Kai_Havertz",
-    "clubUrl": "https://www.arsenal.com/men/players/kai-havertz",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_martinelli",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Gabriel Martinelli",
-    "number": 11,
-    "nationality": "Brezilya",
-    "birthYear": 2001,
-    "position": "Sol Kanat",
-    "positionCode": "LW",
-    "positionGroup": "Forvet",
-    "squadRole": "As Kadro",
-    "level": "kolay",
-    "careerPath": [
-      "Corinthians Futsal",
-      "Ituano",
-      "Arsenal"
-    ],
-    "statsSummary": "2020 Tokyo Olimpiyatları Altın Madalya; Liverpool'a karşı 5 resmi gol",
-    "hint": "Brezilya'nın 4. lig takımı Ituano'dan doğrudan Arsenal'e transfer edilip Jürgen Klopp'un 'yüzyılın yeteneği' dediği isim.",
-    "funFacts": [
-      "Manchester United ve Barcelona altyapılarında deneme antrenmanlarına çıktıktan sonra 2019'da Arsenal tarafından keşfedildi.",
-      "Chelsea deplasmanında N'Golo Kanté'nin kaymasının ardından kendi yarı sahasından topu sürüp attığı gol Sezonun Golü seçildi.",
-      "Futbola Corinthians salon futbolu (futsal) takımında başladı."
-    ],
-    "wikiSlug": "Gabriel_Martinelli",
-    "wikipedia": "https://en.wikipedia.org/wiki/Gabriel_Martinelli",
-    "clubUrl": "https://www.arsenal.com/men/players/gabriel-martinelli",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_madueke",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Noni Madueke",
-    "number": 20,
-    "nationality": "İngiltere",
-    "birthYear": 2002,
-    "position": "Sağ Kanat / Sol Kanat",
-    "positionCode": "RW",
-    "positionGroup": "Forvet",
-    "squadRole": "Rotasyon",
-    "level": "orta",
-    "careerPath": [
-      "Crystal Palace Altyapı",
-      "Tottenham Altyapı",
-      "PSV Eindhoven",
-      "Chelsea",
-      "Arsenal"
-    ],
-    "statsSummary": "İngiltere U21 Avrupa Şampiyonu; patlayıcı sol ayaklı kanat forvet",
-    "hint": "Genç yaşta İngiltere'den ayrılıp PSV Eindhoven'da parladıktan sonra Chelsea ve Arsenal formaları giyen Kuzey Londra doğumlu kanat oyuncusu.",
-    "funFacts": [
-      "16 yaşında Manchester United'ın teklifini geri çevirip daha hızlı A takım şansı bulmak için Hollanda ekibi PSV Eindhoven'a transfer oldu.",
-      "2023 UEFA Avrupa U21 Şampiyonası'nı kazanan İngiltere kadrosunun kilit hücum oyuncularından biriydi.",
-      "Sağ kanattan sol ayağıyla içeri kat ettiği bire bir driplingleriyle tanınır."
-    ],
-    "wikiSlug": "Noni_Madueke",
-    "wikipedia": "https://en.wikipedia.org/wiki/Noni_Madueke",
-    "clubUrl": "https://www.arsenal.com/men/players/noni-madueke",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_tzolis",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Christos Tzolis",
-    "number": 19,
-    "nationality": "Yunanistan",
-    "birthYear": 2002,
-    "position": "Sol Kanat / Sağ Kanat",
-    "positionCode": "LW",
-    "positionGroup": "Forvet",
-    "squadRole": "Rotasyon",
-    "level": "orta",
-    "careerPath": [
-      "PAOK",
-      "Norwich City",
-      "Twente (Kiralık)",
-      "Fortuna Düsseldorf",
-      "Club Brugge",
-      "Arsenal"
-    ],
-    "statsSummary": "2. Bundesliga Gol Kralı; Belçika Pro League ve Şampiyonlar Ligi yıldızı",
-    "hint": "PAOK'ta parlayıp Almanya 2. Ligi'nde gol kralı olduktan ve Club Brugge'de yıldızlaştıktan sonra Premier Lig'e dönen Yunan kanat oyuncusu.",
-    "funFacts": [
-      "2023-24 sezonunda Fortuna Düsseldorf formasıyla 22 gol atarak 2. Bundesliga gol kralı oldu.",
-      "Club Brugge formasıyla Şampiyonlar Ligi'nde sergilediği skor katkısı sonrası Arsenal kanat rotasyonuna katıldı.",
-      "Her iki kanatta da içe kat ederek attığı sert şutlarla tanınır."
-    ],
-    "wikiSlug": "Christos_Tzolis",
-    "wikipedia": "https://en.wikipedia.org/wiki/Christos_Tzolis",
-    "clubUrl": "https://www.arsenal.com/men/players",
-    "photoUrl": ""
-  },
-  {
-    "id": "ars_harrimanannous",
-    "teamId": "arsenal",
-    "team": "Arsenal",
-    "name": "Andre Harriman-Annous",
-    "number": 71,
-    "nationality": "İngiltere",
-    "birthYear": 2007,
-    "position": "Santrfor / Sağ Kanat",
-    "positionCode": "ST",
-    "positionGroup": "Forvet",
-    "squadRole": "Geniş Kadro / Akademi",
-    "level": "zor",
-    "careerPath": [
-      "Tottenham Altyapı",
-      "Arsenal Akademi",
-      "Arsenal"
-    ],
-    "statsSummary": "Arsenal U18 ve U21 golcüsü; A takım kadro listesinde yer alan genç forvet",
-    "hint": "Kuzey Londra'nın diğer yakasından Arsenal akademisine katılıp U18/U21 takımlarındaki golleriyle A takım kadrosuna yükselen forvet.",
-    "funFacts": [
-      "Çok yönlü hücum yapısıyla hem santrfor hem de her iki kanatta görev alabilmektedir.",
-      "Arsenal akademisinde bir sezonda 15'in üzerinde gol katkısı vererek Mikel Arteta'nın A takım antrenman davetini kazandı.",
-      "71 numaralı formasıyla A takım geniş kadro listesinde yer almaktadır."
-    ],
-    "wikiSlug": "",
-    "wikipedia": "https://www.arsenal.com/men/players",
-    "clubUrl": "https://www.arsenal.com/men/players/andre-harriman-annous",
-    "photoUrl": ""
-  }
-]
+{
+  "teamId": "arsenal",
+  "teamName": "Arsenal F.C.",
+  "season": "2026-27",
+  "players": [
+    {
+      "id": "ars-1",
+      "number": 1,
+      "name": "David Raya",
+      "position": "Kaleci",
+      "squadRole": "As Kaleci",
+      "nationality": "İspanya",
+      "flag": "🇪🇸",
+      "birthYear": 1995,
+      "tenure": "4. Sezonunda (2023'ten beri Arsenal'de)",
+      "frontHonorClue": "Premier Lig Altın Eldiven Sahibi",
+      "frontExtraClue": "EURO 2024 Şampiyonu İspanya Kadrosunda Yer Aldı",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p154561.png",
+      "career": [
+        "2012–2019: Blackburn Rovers (108 Maç)",
+        "2014–2015: Southport (Kiralık)",
+        "2019–2024: Brentford (161 Maç)",
+        "2023–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "Premier Lig Altın Eldiven (2023/24 & 2024/25)",
+        "UEFA EURO 2024 Şampiyonu (İspanya)",
+        "UEFA Uluslar Ligi Şampiyonu (2023)"
+      ],
+      "trivia": [
+        "16 yaşında İngiltere'ye gelip 5. ligdeki Southport'tan Premier Lig zirvesine tırmandı.",
+        "Yakın arkadaşı Gabriel Magalhães ile yaptığı meşhur 'Alo, orada mısın?' gol sevinciyle ikonikleşti.",
+        "Geriden oyun kurma becerisi ve uzun pas isabetiyle modern libero kaleci rolünün öncülerindendir."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/David_Raya",
+      "clubProfileUrl": "https://www.arsenal.com/men/players/david-raya"
+    },
+    {
+      "id": "ars-2",
+      "number": 2,
+      "name": "William Saliba",
+      "position": "Defans (Stoper)",
+      "squadRole": "As Oyuncu",
+      "nationality": "Fransa",
+      "flag": "🇫🇷",
+      "birthYear": 2001,
+      "tenure": "5. Aktif Sezonunda (2019'da transfer oldu)",
+      "frontHonorClue": "PFA Yılın Takımı Üyesi",
+      "frontExtraClue": "2022 Dünya Kupası Finalisti Fransa Kadrosunda Yer Aldı",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p462424.png",
+      "career": [
+        "2018–2019: Saint-Étienne",
+        "2019–Günümüz: Arsenal FC",
+        "2021–2022: Nice & Marsilya (Kiralık)"
+      ],
+      "honors": [
+        "Ligue 1 Yılın Genç Oyuncusu (2021/22)",
+        "PFA Premier Lig Yılın Takımı",
+        "FA Community Shield (2020, 2023)"
+      ],
+      "trivia": [
+        "Çocukluk yıllarında Kylian Mbappé ile aynı mahalle kulübü AS Bondy'de forma giydi.",
+        "Sakinliği ve bire bir savunma başarısı nedeniyle taraftarlarca 'Rolls-Royce' lakabıyla anılır.",
+        "Fransa'da üç farklı kiralık döneminin ardından Arsenal savunmasının vazgeçilmezi oldu."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/William_Saliba",
+      "clubProfileUrl": "https://www.arsenal.com/men/players/william-saliba"
+    },
+    {
+      "id": "ars-4",
+      "number": 4,
+      "name": "Ben White",
+      "position": "Defans (Sağ Bek / Stoper)",
+      "squadRole": "As Oyuncu",
+      "nationality": "İngiltere",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "birthYear": 1997,
+      "tenure": "6. Sezonunda (2021'den beri Arsenal'de)",
+      "frontHonorClue": "Championship Şampiyonu (Leeds United)",
+      "frontExtraClue": "Stoperlikten Premier Lig'in En İstikrarlı Sağ Beklerinden Birine Dönüştü",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p198869.png",
+      "career": [
+        "2016–2021: Brighton & Hove Albion",
+        "2019–2020: Leeds United (Kiralık)",
+        "2021–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "EFL Championship Şampiyonu (2019/20)",
+        "FA Community Shield (2023)"
+      ],
+      "trivia": [
+        "Futbol dışındaki boş zamanlarında maç izlemek yerine bahçe işleri ve belgesellerle ilgilenmesiyle tanınır.",
+        "Arsenal tarihinde kulübün 10.000. resmi golünü atarak kulüp tarihine geçti.",
+        "Bielsa yönetimindeki Leeds United'da sezonun tüm lig maçlarında 90 dakika sahada kaldı."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Ben_White",
+      "clubProfileUrl": "https://www.arsenal.com/men/players/ben-white"
+    },
+    {
+      "id": "ars-6",
+      "number": 6,
+      "name": "Gabriel Magalhães",
+      "position": "Defans (Stoper)",
+      "squadRole": "As Oyuncu",
+      "nationality": "Brezilya",
+      "flag": "🇧🇷",
+      "birthYear": 1997,
+      "tenure": "7. Sezonunda (2020'den beri Arsenal'de)",
+      "frontHonorClue": "Premier Lig'in En Golcü Savunmacılarından Biri",
+      "frontExtraClue": "Duran Toplardaki Hava Hakimiyetiyle Tanınır",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p226597.png",
+      "career": [
+        "2016–2017: Avaí FC",
+        "2017–2020: Lille OSC",
+        "2020–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "PFA Premier Lig Yılın Takımı",
+        "FA Community Shield (2023)"
+      ],
+      "trivia": [
+        "Arsenal'e katıldığı günden bu yana Premier Lig'de en fazla kafa golü atan savunma oyuncusudur.",
+        "Maç içi tutkusu ve liderliğiyle savunma hattının duygusal motoru olarak görülür.",
+        "Lille döneminde Victor Osimhen ve Nicolas Pépé ile aynı kadroda parladı."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Gabriel_Magalh%C3%A3es",
+      "clubProfileUrl": "https://www.arsenal.com/men/players/gabriel"
+    },
+    {
+      "id": "ars-7",
+      "number": 7,
+      "name": "Bukayo Saka",
+      "position": "Forvet (Sağ Kanat)",
+      "squadRole": "Yıldız / İkinci Kaptan",
+      "nationality": "İngiltere",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "birthYear": 2001,
+      "tenure": "Altyapıdan Yetişti (2018'den beri A Takımda)",
+      "frontHonorClue": "2 Kez İngiltere Yılın Futbolcusu",
+      "frontExtraClue": "Hale End Akademisinin En Değerli Yıldızı",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p223340.png",
+      "career": [
+        "2008–2018: Arsenal Akademi (Hale End)",
+        "2018–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "FA Cup Şampiyonu (2019/20)",
+        "2x İngiltere Yılın Erkek Futbolcusu",
+        "PFA Yılın Genç Oyuncusu (2022/23)"
+      ],
+      "trivia": [
+        "Okul yıllarında tüm derslerinden en yüksek notları alarak akademik başarısıyla da öne çıktı.",
+        "A takımdaki ilk yıllarında sol bek ve kanat bek olarak oynayıp sağ kanatta dünya yıldızına dönüştü.",
+        "İsmi Nijerya'nın Yoruba dilinde 'mutluluk katan' anlamına gelir."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Bukayo_Saka",
+      "clubProfileUrl": "https://www.arsenal.com/men/players/bukayo-saka"
+    },
+    {
+      "id": "ars-8",
+      "number": 8,
+      "name": "Martin Ødegaard",
+      "position": "Orta Saha (Ofansif)",
+      "squadRole": "Takım Kaptanı",
+      "nationality": "Norveç",
+      "flag": "🇳🇴",
+      "birthYear": 1998,
+      "tenure": "6. Sezonunda (2021'den beri Arsenal'de)",
+      "frontHonorClue": "2 Kez Arsenal Sezonun Oyuncusu",
+      "frontExtraClue": "15 Yaşında A Milli Formayı Giyerek Tarihe Geçti",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p184029.png",
+      "career": [
+        "2014–2015: Strømsgodset",
+        "2015–2021: Real Madrid",
+        "2019–2020: Real Sociedad (Kiralık)",
+        "2021–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "İspanya Kral Kupası (Real Sociedad)",
+        "FA Community Shield (2023)",
+        "PFA Premier Lig Yılın Takımı"
+      ],
+      "trivia": [
+        "15 yaş ve 253 günlükken Norveç A Milli Takımı'nda oynayan en genç futbolcu oldu.",
+        "Sahadaki pres organizasyonunu ve hücum temposunu yöneten baş mimardır.",
+        "Real Madrid'e 16 yaşında transfer olduktan sonra Hollanda ve İspanya'da kiralık deneyim kazandı."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Martin_%C3%98degaard",
+      "clubProfileUrl": "https://www.arsenal.com/men/players/martin-odegaard"
+    },
+    {
+      "id": "ars-11",
+      "number": 11,
+      "name": "Gabriel Martinelli",
+      "position": "Forvet (Sol Kanat)",
+      "squadRole": "As Oyuncu",
+      "nationality": "Brezilya",
+      "flag": "🇧🇷",
+      "birthYear": 2001,
+      "tenure": "8. Sezonunda (2019'dan beri Arsenal'de)",
+      "frontHonorClue": "2020 Tokyo Olimpiyat Altın Madalya Sahibi",
+      "frontExtraClue": "Brezilya 4. Liginden Direkt Arsenal'e Transfer Oldu",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p444145.png",
+      "career": [
+        "2018–2019: Ituano FC",
+        "2019–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "Olimpiyat Altın Madalyası (Brezilya, 2020)",
+        "FA Cup Şampiyonu (2019/20)",
+        "FA Community Shield (2023)"
+      ],
+      "trivia": [
+        "Jürgen Klopp tarafından genç yaşta 'yüzyılın yeteneği' sözleriyle övülmüştü.",
+        "Futbol kariyerine Corinthians salon futbolu (futsal) takımında başladı.",
+        "Bitmek bilmeyen enerjisi ve savunma arkası koşularıyla tanınır."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Gabriel_Martinelli",
+      "clubProfileUrl": "https://www.arsenal.com/men/players/gabriel-martinelli"
+    },
+    {
+      "id": "ars-12",
+      "number": 12,
+      "name": "Jurriën Timber",
+      "position": "Defans (Sağ / Sol Bek)",
+      "squadRole": "As Oyuncu",
+      "nationality": "Hollanda",
+      "flag": "🇳🇱",
+      "birthYear": 2001,
+      "tenure": "4. Sezonunda (2023'ten beri Arsenal'de)",
+      "frontHonorClue": "2 Kez Eredivisie Şampiyonu (Ajax)",
+      "frontExtraClue": "İkiz Kardeşi Quinten Timber da Hollanda Milli Takımı Oyuncusudur",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p445122.png",
+      "career": [
+        "2020–2023: AFC Ajax",
+        "2023–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "2x Eredivisie Şampiyonu (Ajax)",
+        "Eredivisie Yılın Futbolcusu (2021/22)",
+        "FA Community Shield (2023)"
+      ],
+      "trivia": [
+        "Savunmanın hem sağında hem solunda hem de merkezinde aynı yüksek kalitede oynayabilir.",
+        "İlk resmi maçında yaşadığı ağır sakatlığı atlatıp güçlü bir geri dönüş yaptı.",
+        "Ajax akademisinde stoper olarak yetişip modern iç bek rolüne evrildi."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Jurri%C3%ABn_Timber",
+      "clubProfileUrl": "https://www.arsenal.com/men/players/jurrien-timber"
+    },
+    {
+      "id": "ars-13",
+      "number": 13,
+      "name": "Kepa Arrizabalaga",
+      "position": "Kaleci",
+      "squadRole": "Rotasyon Kalecisi",
+      "nationality": "İspanya",
+      "flag": "🇪🇸",
+      "birthYear": 1994,
+      "tenure": "2. Sezonunda (2025'te kadroya katıldı)",
+      "frontHonorClue": "UEFA Şampiyonlar Ligi ve Avrupa Ligi Şampiyonu",
+      "frontExtraClue": "Futbol Tarihinin En Pahalı Kaleci Transferi Rekorunu Kırmıştı",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p109745.png",
+      "career": [
+        "2014–2018: Athletic Bilbao",
+        "2018–2025: Chelsea FC",
+        "2023–2024: Real Madrid (Kiralık)",
+        "2024–2025: Bournemouth (Kiralık)",
+        "2025–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "2x UEFA Şampiyonlar Ligi Şampiyonu (Chelsea, Real Madrid)",
+        "UEFA Avrupa Ligi & Süper Kupa Şampiyonu",
+        "UEFA Uluslar Ligi Şampiyonu (2023)"
+      ],
+      "trivia": [
+        "Genç yaşta geleneksel Bask kuşu yakalama yarışmalarında birincilikleri bulunuyordu.",
+        "Real Madrid ve Chelsea formalarıyla Avrupa'nın en büyük kupalarını kazandı.",
+        "David Raya ile İspanya Milli Takımı'ndan yakın arkadaştır."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Kepa_Arrizabalaga",
+      "clubProfileUrl": "https://www.arsenal.com/men/players"
+    },
+    {
+      "id": "ars-19",
+      "number": 19,
+      "name": "Leandro Trossard",
+      "position": "Forvet (Sol Kanat / Sahte 9)",
+      "squadRole": "Kilit Rotasyon",
+      "nationality": "Belçika",
+      "flag": "🇧🇪",
+      "birthYear": 1994,
+      "tenure": "4. Sezonunda (Ocak 2023'ten beri Arsenal'de)",
+      "frontHonorClue": "Belçika Pro League Şampiyonu (Genk)",
+      "frontExtraClue": "Kritik Maçlarda Attığı Goller ve İki Ayağını Kullanmasıyla Tanınır",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p116216.png",
+      "career": [
+        "2012–2019: KRC Genk",
+        "2019–2023: Brighton & Hove Albion",
+        "2023–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "Belçika Pro League Şampiyonu (2018/19)",
+        "FA Community Shield (2023)"
+      ],
+      "trivia": [
+        "Anfield'da Liverpool'a karşı hat-trick yaparak Premier Lig tarihine geçti.",
+        "Gol sevinci olarak elleriyle yaptığı meşhur 'dürbün' hareketini oğluna ithaf eder.",
+        "Hem sağ hem sol ayağıyla aynı bitiricilik yüzdesine sahiptir."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Leandro_Trossard",
+      "clubProfileUrl": "https://www.arsenal.com/men/players/leandro-trossard"
+    },
+    {
+      "id": "ars-20",
+      "number": 20,
+      "name": "Noni Madueke",
+      "position": "Forvet (Sağ / Sol Kanat)",
+      "squadRole": "Hücum Rotasyonu",
+      "nationality": "İngiltere",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "birthYear": 2002,
+      "tenure": "2. Sezonunda (2025'te Arsenal'e katıldı)",
+      "frontHonorClue": "UEFA Avrupa U21 Şampiyonu (İngiltere)",
+      "frontExtraClue": "Genç Yaşta PSV Eindhoven'da Parlayıp Premier Lig'e Döndü",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p248857.png",
+      "career": [
+        "2018–2023: PSV Eindhoven",
+        "2023–2025: Chelsea FC",
+        "2025–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "KNVB Kupası Şampiyonu (PSV, 2021/22)",
+        "UEFA Avrupa U21 Şampiyonu (2023)"
+      ],
+      "trivia": [
+        "16 yaşında İngiltere'den ayrılıp Hollanda'nın PSV Eindhoven akademisine giderek cesur bir kariyer adımı attı.",
+        "Patlayıcı dripling hızı ve içe kat eden sol ayak şutlarıyla rakip bekler için sürekli tehdit oluşturur.",
+        "Bukayo Saka ile birlikte İngiltere Milli Takımı ve Arsenal kanat rotasyonunda buluştu."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Noni_Madueke",
+      "clubProfileUrl": "https://www.arsenal.com/men/players"
+    },
+    {
+      "id": "ars-22",
+      "number": 22,
+      "name": "Ethan Nwaneri",
+      "position": "Orta Saha / Kanat",
+      "squadRole": "Genç Yıldız",
+      "nationality": "İngiltere",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "birthYear": 2007,
+      "tenure": "Altyapıdan Yetişti (2022'de İlk Maçına Çıktı)",
+      "frontHonorClue": "Premier Lig Tarihinin En Genç Oyuncusu Rekorunun Sahibi",
+      "frontExtraClue": "15 Yaş ve 181 Günlükken Resmi Maça Çıktı",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p499169.png",
+      "career": [
+        "2015–2022: Arsenal Akademi (Hale End)",
+        "2022–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "Premier Lig En Genç Oyuncu Rekoru (15 yaş 181 gün)"
+      ],
+      "trivia": [
+        "Eylül 2022'de Brentford karşısında oyuna girerek Premier Lig tarihinde forma giyen en genç futbolcu oldu.",
+        "Hale End akademisinin en teknik sol ayaklı yeteneklerinden biri olarak gösterilir.",
+        "Hem 10 numara pozisyonunda hem de sağ kanatta yüksek gol tehdidi yaratır."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Ethan_Nwaneri",
+      "clubProfileUrl": "https://www.arsenal.com/men/players/ethan-nwaneri"
+    },
+    {
+      "id": "ars-23",
+      "number": 23,
+      "name": "Mikel Merino",
+      "position": "Orta Saha (Merkez)",
+      "squadRole": "As Oyuncu",
+      "nationality": "İspanya",
+      "flag": "🇪🇸",
+      "birthYear": 1996,
+      "tenure": "3. Sezonunda (2024'ten beri Arsenal'de)",
+      "frontHonorClue": "UEFA EURO 2024 Şampiyonu (Çeyrek Final Galibiyet Golü)",
+      "frontExtraClue": "La Liga'da İkili Mücadele Kazanma Rekorları Kırdı",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p195384.png",
+      "career": [
+        "2014–2016: Osasuna",
+        "2016–2017: Borussia Dortmund",
+        "2017–2018: Newcastle United",
+        "2018–2024: Real Sociedad",
+        "2024–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "UEFA EURO 2024 Şampiyonu (İspanya)",
+        "DFB-Pokal Şampiyonu (Borussia Dortmund)",
+        "İspanya Kral Kupası (Real Sociedad)"
+      ],
+      "trivia": [
+        "EURO 2024 çeyrek finalinde Almanya'ya 119. dakikada attığı kafa golüyle babasının 1991'deki gol sevincini tekrarladı.",
+        "Babası Ángel Merino da Osasuna'da efsaneleşmiş eski bir profesyonel futbolcudur.",
+        "Avrupa'nın beş büyük liginde hava topu ve ikili mücadele istatistiklerinde zirvede yer alır."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Mikel_Merino",
+      "clubProfileUrl": "https://www.arsenal.com/men/players/mikel-merino"
+    },
+    {
+      "id": "ars-29",
+      "number": 29,
+      "name": "Kai Havertz",
+      "position": "Forvet / Ofansif Orta Saha",
+      "squadRole": "As Oyuncu",
+      "nationality": "Almanya",
+      "flag": "🇩🇪",
+      "birthYear": 1999,
+      "tenure": "4. Sezonunda (2023'ten beri Arsenal'de)",
+      "frontHonorClue": "2021 UEFA Şampiyonlar Ligi Finali Galibiyet Golünün Sahibi",
+      "frontExtraClue": "Bundesliga Tarihinde 100 Maça Ulaşan En Genç Oyuncu Olmuştu",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p219847.png",
+      "career": [
+        "2016–2020: Bayer Leverkusen",
+        "2020–2023: Chelsea FC",
+        "2023–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "UEFA Şampiyonlar Ligi Şampiyonu (2020/21)",
+        "FIFA Kulüpler Dünya Kupası Şampiyonu (2021)",
+        "FA Community Shield (2023)"
+      ],
+      "trivia": [
+        "Çocukluk yıllarından beri piyano çalmaktadır ve hayvanlara olan sevgisiyle tanınır.",
+        "17 yaşında Şampiyonlar Ligi maçı yerine okul sınavına girmesiyle gündem olmuştu.",
+        "Mikel Arteta yönetiminde hem 8 numara hem de santrfor rolünde yüksek skor katkısı sağladı."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Kai_Havertz",
+      "clubProfileUrl": "https://www.arsenal.com/men/players/kai-havertz"
+    },
+    {
+      "id": "ars-33",
+      "number": 33,
+      "name": "Riccardo Calafiori",
+      "position": "Defans (Sol Bek / Stoper)",
+      "squadRole": "As Oyuncu",
+      "nationality": "İtalya",
+      "flag": "🇮🇹",
+      "birthYear": 2002,
+      "tenure": "3. Sezonunda (2024'ten beri Arsenal'de)",
+      "frontHonorClue": "Bologna'yı 60 Yıl Sonra Şampiyonlar Ligi'ne Taşıyan Kadronun Yıldızı",
+      "frontExtraClue": "EURO 2024'te İtalya'nın En Çok Öne Çıkan Savunmacısı Oldu",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p466075.png",
+      "career": [
+        "2020–2022: AS Roma",
+        "2022–2023: FC Basel",
+        "2023–2024: Bologna FC",
+        "2024–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "Serie A Ayın Oyuncusu (Mayıs 2024)"
+      ],
+      "trivia": [
+        "16 yaşındayken geçirdiği ağır diz sakatlığı sonrası kariyeri bitme noktasına gelmiş ancak mucizevi bir dönüş yapmıştır.",
+        "Topla dikine çıkışları ve sürpriz uzaktan şutlarıyla klasik sol bek kalıplarının dışına çıkar.",
+        "İtalyan futbolunda Paolo Maldini ve Alessandro Nesta tarzı zarif savunmacı geleneğinin temsilcisi görülür."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Riccardo_Calafiori",
+      "clubProfileUrl": "https://www.arsenal.com/men/players/riccardo-calafiori"
+    },
+    {
+      "id": "ars-36",
+      "number": 36,
+      "name": "Martín Zubimendi",
+      "position": "Orta Saha (Ön Libero)",
+      "squadRole": "As Oyuncu",
+      "nationality": "İspanya",
+      "flag": "🇪🇸",
+      "birthYear": 1999,
+      "tenure": "2. Sezonunda (2025'te Arsenal'e katıldı)",
+      "frontHonorClue": "UEFA EURO 2024 Şampiyonu (Finalde Rodri'nin Yerine Oyuna Girdi)",
+      "frontExtraClue": "Real Sociedad Akademisinin En Değerli Oyun Kurucusu",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p481655.png",
+      "career": [
+        "2019–2025: Real Sociedad",
+        "2025–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "UEFA EURO 2024 Şampiyonu (İspanya)",
+        "İspanya Kral Kupası (2019/20)",
+        "UEFA Uluslar Ligi Şampiyonu (2023)"
+      ],
+      "trivia": [
+        "EURO 2024 finalinin ikinci yarısında sakatlanan Rodri'nin yerine girerek kusursuz bir performans sergiledi.",
+        "Gençliğinde satranç turnuvalarında dereceler kazanmış olması saha görüşüne yansır.",
+        "San Sebastián doğumlu oyuncu, çocukluk idolü Xabi Alonso'nun izinden gitmektedir."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Mart%C3%ADn_Zubimendi",
+      "clubProfileUrl": "https://www.arsenal.com/men/players"
+    },
+    {
+      "id": "ars-41",
+      "number": 41,
+      "name": "Declan Rice",
+      "position": "Orta Saha (Merkez / Ön Libero)",
+      "squadRole": "As Oyuncu",
+      "nationality": "İngiltere",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "birthYear": 1999,
+      "tenure": "4. Sezonunda (2023'ten beri Arsenal'de)",
+      "frontHonorClue": "UEFA Avrupa Konferans Ligi Şampiyonu Kaptan",
+      "frontExtraClue": "Arsenal Tarihinin Rekor Transfer Ücretiyle Kadroya Katıldı",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p204480.png",
+      "career": [
+        "2017–2023: West Ham United",
+        "2023–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "UEFA Avrupa Konferans Ligi Şampiyonu (2022/23)",
+        "PFA Premier Lig Yılın Takımı",
+        "FA Community Shield (2023)"
+      ],
+      "trivia": [
+        "14 yaşında Chelsea akademisinden serbest bırakıldıktan sonra West Ham'da kaptanlığa kadar yükseldi.",
+        "Kariyerinin başında İrlanda Cumhuriyeti için 3 hazırlık maçına çıktıktan sonra İngiltere Milli Takımı'nı seçti.",
+        "Hem savunma önü kesiciliği hem de ceza sahasına yaptığı geç koşularla tam bir box-to-box liderdir."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Declan_Rice",
+      "clubProfileUrl": "https://www.arsenal.com/men/players/declan-rice"
+    },
+    {
+      "id": "ars-49",
+      "number": 49,
+      "name": "Myles Lewis-Skelly",
+      "position": "Defans / Orta Saha (Sol Bek)",
+      "squadRole": "Genç Yıldız",
+      "nationality": "İngiltere",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "birthYear": 2006,
+      "tenure": "Altyapıdan Yetişti (2024'ten beri A Takımda)",
+      "frontHonorClue": "İngiltere A Milli Takımı İlk Maçında Gol Atan En Genç Oyuncu",
+      "frontExtraClue": "Orta Sahadan Sol Beke Evrilerek Kısa Sürede İlk 11'e Yerleşti",
+      "photoUrl": "https://resources.premierleague.com/premierleague/photos/players/250x250/p499175.png",
+      "career": [
+        "2015–2024: Arsenal Akademi (Hale End)",
+        "2024–Günümüz: Arsenal FC"
+      ],
+      "honors": [
+        "İngiltere Milli Takımı İlk Maç Gol Rekoru (18 yaş 176 gün)"
+      ],
+      "trivia": [
+        "Mart 2025'te Arnavutluk karşısında İngiltere formasıyla çıktığı ilk maçta gol atarak Marcus Rashford'ın rekorunu kırdı.",
+        "Annesi Marcia Lewis, genç futbolcuların velilerine rehberlik eden bir platform kurmuştur.",
+        "Baskı altında top saklama ve fiziksel dayanıklılığıyla yaşının çok ötesinde bir olgunluk gösterir."
+      ],
+      "wikipediaUrl": "https://tr.wikipedia.org/wiki/Myles_Lewis-Skelly",
+      "clubProfileUrl": "https://www.arsenal.com/men/players/myles-lewis-skelly"
+    }
+  ]
+}
