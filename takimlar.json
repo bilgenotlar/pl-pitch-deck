@@ -6,7 +6,8 @@
     "stadium": "Emirates Stadyumu",
     "city": "Londra",
     "primaryColor": "#EF0107",
-    "secondaryColor": "#FFFFFF",
+    "secondaryColor": "#063672",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg",
     "file": "data/arsenal.json",
     "active": true
   },
@@ -17,7 +18,8 @@
     "stadium": "Anfield",
     "city": "Liverpool",
     "primaryColor": "#C8102E",
-    "secondaryColor": "#F6EB61",
+    "secondaryColor": "#00B2A9",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg",
     "file": "data/liverpool.json",
     "active": false
   },
@@ -29,6 +31,7 @@
     "city": "Manchester",
     "primaryColor": "#6CABDD",
     "secondaryColor": "#1C2C5B",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
     "file": "data/mancity.json",
     "active": false
   },
@@ -40,6 +43,7 @@
     "city": "Birmingham",
     "primaryColor": "#670E36",
     "secondaryColor": "#95BFE5",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/9/9a/Aston_Villa_FC_new_crest.svg",
     "file": "data/astonvilla.json",
     "active": false
   },
@@ -50,7 +54,8 @@
     "stadium": "Stamford Bridge",
     "city": "Londra",
     "primaryColor": "#034694",
-    "secondaryColor": "#FFFFFF",
+    "secondaryColor": "#DBA111",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg",
     "file": "data/chelsea.json",
     "active": false
   },
@@ -62,6 +67,7 @@
     "city": "Londra",
     "primaryColor": "#132257",
     "secondaryColor": "#FFFFFF",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg",
     "file": "data/tottenham.json",
     "active": false
   },
@@ -72,7 +78,8 @@
     "stadium": "St James' Park",
     "city": "Newcastle",
     "primaryColor": "#241F20",
-    "secondaryColor": "#FFFFFF",
+    "secondaryColor": "#41B6E6",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/5/56/Newcastle_United_Logo.svg",
     "file": "data/newcastle.json",
     "active": false
   },
@@ -84,6 +91,7 @@
     "city": "Manchester",
     "primaryColor": "#DA291C",
     "secondaryColor": "#FBE122",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg",
     "file": "data/manutd.json",
     "active": false
   },
@@ -94,7 +102,8 @@
     "stadium": "Amex Stadyumu",
     "city": "Brighton",
     "primaryColor": "#0057B8",
-    "secondaryColor": "#FFFFFF",
+    "secondaryColor": "#FFCD00",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/f/fd/Brighton_%26_Hove_Albion_logo.svg",
     "file": "data/brighton.json",
     "active": false
   },
@@ -106,6 +115,7 @@
     "city": "Londra",
     "primaryColor": "#7A263A",
     "secondaryColor": "#1BB1E7",
+    "crest": "https://upload.wikimedia.org/wikipedia/en/c/c2/West_Ham_United_FC_logo.svg",
     "file": "data/westham.json",
     "active": false
   }
