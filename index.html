@@ -1209,7 +1209,8 @@ let state = {
   libraryMode: 'full', // 'opened' (oyun içi açılanlar) | 'full' (tüm kadro kütüphanesi)
   libraryList: [],
   libraryIndex: 0,
-  autoTimer: null
+  autoTimer: null,
+  turnToken: 0
 };
 
 function showToast(msg) {
@@ -1318,18 +1319,41 @@ function normalizePlayerRecord(raw, teamLabel, clubObj = null) {
 
 /* SAHA SLOTU İLE OYUNCU MEVKİ UYUMUNU KONTROL EDER (LCB/RCB, LCM/RCM, Çok Yönlü Oyuncular) */
 function isPositionMatch(slotCode, player) {
-  if (slotCode === player.positionCode) return true;
-  const pos = (player.position || '').toLowerCase();
+  const slot = (slotCode || '').toUpperCase();
   const code = (player.positionCode || '').toUpperCase();
-  if ((slotCode === 'LCB' || slotCode === 'CB' || slotCode === 'RCB') && (pos.includes('stoper') || ['LCB','CB','RCB'].includes(code))) return true;
-  if ((slotCode === 'LCM' || slotCode === 'RCM') && (pos.includes('orta saha') || pos.includes('ofansif') || ['LCM','RCM','CAM'].includes(code))) return true;
-  if ((slotCode === 'CDM' || slotCode === 'LDM' || slotCode === 'RDM') && (pos.includes('ön libero') || pos.includes('merkez') || ['CDM','LDM','RDM'].includes(code))) return true;
-  if ((slotCode === 'CAM' || slotCode === 'LAM' || slotCode === 'RAM') && (pos.includes('ofansif') || pos.includes('orta saha') || ['CAM','LAM','RAM','RCM','LCM'].includes(code))) return true;
-  if ((slotCode === 'RB' || slotCode === 'RWB') && (pos.includes('sağ bek') || pos.includes('sağ kanat bek') || ['RB','RWB'].includes(code))) return true;
-  if ((slotCode === 'LB' || slotCode === 'LWB') && (pos.includes('sol bek') || pos.includes('sol kanat bek') || ['LB','LWB'].includes(code))) return true;
-  if ((slotCode === 'RW' || slotCode === 'RWB') && (pos.includes('sağ kanat') || code === 'RW')) return true;
-  if ((slotCode === 'LW' || slotCode === 'LWB') && (pos.includes('sol kanat') || code === 'LW')) return true;
-  if ((slotCode === 'ST' || slotCode === 'LS' || slotCode === 'RS') && (pos.includes('forvet') || pos.includes('santrfor') || ['ST','LS','RS'].includes(code))) return true;
+  const pos = (player.position || '').toLowerCase();
+  if (slot && code && slot === code) return true;
+
+  if (slot === 'GK') {
+    return code === 'GK' || pos.includes('kaleci');
+  }
+  if (['LCB', 'CB', 'RCB'].includes(slot)) {
+    return ['LCB', 'CB', 'RCB'].includes(code) || pos.includes('stoper');
+  }
+  if (['LB', 'LWB'].includes(slot)) {
+    return ['LB', 'LWB'].includes(code) || pos.includes('sol bek') || pos.includes('sol kanat bek');
+  }
+  if (['RB', 'RWB'].includes(slot)) {
+    return ['RB', 'RWB'].includes(code) || pos.includes('sağ bek') || pos.includes('sağ kanat bek');
+  }
+  if (['CDM', 'LDM', 'RDM'].includes(slot)) {
+    return ['CDM', 'LDM', 'RDM', 'CM'].includes(code) || pos.includes('ön libero') || pos.includes('merkez orta saha') || pos.includes('orta saha');
+  }
+  if (['LCM', 'RCM'].includes(slot)) {
+    return ['LCM', 'RCM', 'CM', 'CDM', 'CAM'].includes(code) || pos.includes('orta saha') || pos.includes('ofansif') || pos.includes('on numara');
+  }
+  if (['CAM', 'LAM', 'RAM'].includes(slot)) {
+    return ['CAM', 'LAM', 'RAM', 'CM', 'CF'].includes(code) || pos.includes('ofansif') || pos.includes('on numara') || pos.includes('orta saha') || pos.includes('forvet');
+  }
+  if (slot === 'LW') {
+    return ['LW', 'LWB', 'LM'].includes(code) || pos.includes('sol kanat');
+  }
+  if (slot === 'RW') {
+    return ['RW', 'RWB', 'RM'].includes(code) || pos.includes('sağ kanat');
+  }
+  if (['ST', 'LS', 'RS'].includes(slot)) {
+    return ['ST', 'LS', 'RS', 'CF'].includes(code) || pos.includes('forvet') || pos.includes('santrfor');
+  }
   return false;
 }
 
@@ -1462,7 +1486,8 @@ function buildCardHtml(player, options = {}) {
   const initials = getInitials(player.name);
   const pClub = player.clubRef || state.clubMap[player.teamId] || state.currentClub;
   const crestUrl = pClub.crest || '';
-  const crestImg = crestUrl ? `<img class="card-club-crest" src="${crestUrl}" alt="${player.team}">` : '<div></div>';
+  const fallbackCrestUri = getCrestFallbackDataUri(pClub);
+  const crestImg = `<img class="card-club-crest" src="${crestUrl || fallbackCrestUri}" data-fallback="${fallbackCrestUri}" onerror="if(this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" alt="${player.team}">`;
   const jerseySvg = buildHeaderJerseySvg(player.number, pClub, player.team);
   const ribbonFontSize = getRibbonNameFontSize(player.name);
   const flagSvg = getNationalityFlagSvg(player.nationality);
@@ -1602,15 +1627,25 @@ function setLevelFilter(lvl, btnEl) {
 
 function drawPlayerCard() {
   if (state.awaitingGuess) return;
+  if (state.autoTimer) {
+    clearTimeout(state.autoTimer);
+    state.autoTimer = null;
+  }
+  state.turnToken += 1;
 
   let pool = state.players.filter(p => !state.usedIds.includes(p.id));
   if (state.levelFilter !== 'all') {
     const filtered = pool.filter(p => p.level === state.levelFilter);
-    if (filtered.length > 0) pool = filtered;
+    if (filtered.length === 0) {
+      showToast('Seçili zorluk seviyesinde oyuncu kalmadı! Farklı seviye seçin veya yeni oyun başlatın.');
+      return;
+    }
+    pool = filtered;
   }
 
   if (pool.length === 0) {
     showToast('Seçili havuzdaki tüm oyuncular tamamlandı!');
+    updateUI();
     return;
   }
 
@@ -1744,12 +1779,16 @@ function toggleCardFlip() {
 }
 
 function scheduleNextTurn() {
-  if (state.autoTimer) clearTimeout(state.autoTimer);
+  if (state.autoTimer) {
+    clearTimeout(state.autoTimer);
+    state.autoTimer = null;
+  }
+  const scheduledToken = state.turnToken;
+  state.currentPlayer = state.currentPlayer === 'blue' ? 'red' : 'blue';
+  updateUI();
+
   state.autoTimer = setTimeout(() => {
-    state.currentPlayer = state.currentPlayer === 'blue' ? 'red' : 'blue';
-    state.activePlayer = null;
-    state.canFlip = false;
-    state.isFlipped = false;
+    if (scheduledToken !== state.turnToken || state.awaitingGuess) return;
     updateUI();
   }, 3400);
 }
@@ -1954,6 +1993,14 @@ function updateUI() {
   document.getElementById('btn-flip').disabled = !state.canFlip;
 }
 
+function getCrestFallbackDataUri(club) {
+  const c = club || state.currentClub || PL_MIX_CLUB;
+  const p = (c.primaryColor || '#37003C').replace('#', '%23');
+  const s = (c.secondaryColor || '#00FF85').replace('#', '%23');
+  const code = encodeURIComponent((c.shortCode || 'PL').slice(0, 3).toUpperCase());
+  return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="${p}" stroke="${s}" stroke-width="3"/><text x="32" y="39" text-anchor="middle" fill="%23FFFFFF" font-family="Arial,sans-serif" font-size="18" font-weight="bold">${code}</text></svg>`;
+}
+
 function applyClubBranding(club) {
   state.currentClub = club;
   document.documentElement.style.setProperty('--club-primary', club.primaryColor || '#37003C');
@@ -1963,12 +2010,17 @@ function applyClubBranding(club) {
   if (fmtSel && FORMATIONS[fmt]) fmtSel.value = fmt;
   document.getElementById('board-club-title').textContent = `${club.name.toUpperCase()} — ${fmt} SAHA DİZİLİŞİ & MEVKİ TAHMİNİ`;
 
-  const crestSrc = club.crest || '';
+  const fallbackUri = getCrestFallbackDataUri(club);
+  const crestSrc = club.crest || fallbackUri;
   ['header-crest-img', 'board-crest-img', 'pitch-watermark-img'].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
+      el.dataset.fallback = fallbackUri;
+      el.onerror = function() {
+        if (this.src !== this.dataset.fallback) this.src = this.dataset.fallback;
+      };
       el.src = crestSrc;
-      el.style.display = crestSrc ? 'block' : 'none';
+      el.style.display = 'block';
     }
   });
 }
@@ -1985,6 +2037,7 @@ async function loadAllClubsData() {
   state.gameMode = 'all';
   state.teamName = PL_MIX_CLUB.name;
   state.formation = '4-3-3';
+  state.players = [];
   applyClubBranding(PL_MIX_CLUB);
 
   const sel = document.getElementById('club-selector');
@@ -1992,23 +2045,24 @@ async function loadAllClubsData() {
 
   const activeClubs = state.clubs.filter(c => c.active);
   const combinedPlayers = [];
+  let loadedClubsCount = 0;
 
   for (const club of activeClubs) {
     try {
       const res = await fetch(`${club.file}?v=${Date.now()}`);
-      if (res.ok) {
-        const payload = await res.json();
-        const rawList = Array.isArray(payload) ? payload : (payload.players || []);
-        const teamLabel = payload.teamName || club.name;
-        if (payload.season) state.season = payload.season;
-        rawList.forEach(item => {
-          combinedPlayers.push(normalizePlayerRecord(item, teamLabel, club));
-        });
+      if (!res.ok) continue;
+      const payload = await res.json();
+      const rawList = Array.isArray(payload) ? payload : (payload.players || []);
+      const teamLabel = payload.teamName || club.name;
+      if (payload.season) state.season = payload.season;
+      const normalized = rawList.map(item => normalizePlayerRecord(item, teamLabel, club));
+      if (normalized.length > 0) {
+        loadedClubsCount += 1;
+        combinedPlayers.push(...normalized);
       }
     } catch (e) {}
   }
 
-  // Tüm takımlardan gelen oyuncuları başlangıçta da rastgele karıştır
   for (let i = combinedPlayers.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [combinedPlayers[i], combinedPlayers[j]] = [combinedPlayers[j], combinedPlayers[i]];
@@ -2016,11 +2070,18 @@ async function loadAllClubsData() {
 
   state.players = combinedPlayers;
   const jumpSel = document.getElementById('library-jump-select');
-  jumpSel.innerHTML = state.players.map((p, i) => `<option value="${i}">[${p.team}] #${p.number} ${p.name} (${p.position})</option>`).join('');
+  if (jumpSel) {
+    jumpSel.innerHTML = state.players.map((p, i) => `<option value="${i}">[${p.team}] #${p.number} ${p.name} (${p.position})</option>`).join('');
+  }
 
   resetGame();
-  document.getElementById('game-hint').innerHTML =
-    `<b>Tüm Takımlar (Karma)</b> aktif: ${activeClubs.length} kulüpten toplam <b>${state.players.length} oyuncu</b> rastgele havuza alındı!`;
+  if (state.players.length > 0) {
+    document.getElementById('game-hint').innerHTML =
+      `<b>Tüm Takımlar (Karma)</b> aktif: ${loadedClubsCount} kulüpten toplam <b>${state.players.length} oyuncu</b> rastgele havuza alındı!`;
+  } else {
+    document.getElementById('game-hint').innerHTML =
+      '<b>Uyarı:</b> Kadro JSON dosyaları yüklenemedi. Yerel sunucu veya GitHub Pages üzerinden <code>data/</code> klasöründeki dosyaları kontrol edin.';
+  }
 }
 
 async function loadClubData(clubId) {
@@ -2030,6 +2091,9 @@ async function loadClubData(clubId) {
   }
   state.gameMode = 'single';
   const club = state.clubs.find(c => c.id === clubId) || state.currentClub;
+  state.players = [];
+  state.teamName = club.name;
+  state.formation = club.formation || '4-3-3';
   applyClubBranding(club);
 
   const sel = document.getElementById('club-selector');
@@ -2037,27 +2101,31 @@ async function loadClubData(clubId) {
 
   try {
     const res = await fetch(`${club.file}?v=${Date.now()}`);
-    if (res.ok) {
-      const payload = await res.json();
-      const rawList = Array.isArray(payload) ? payload : (payload.players || []);
-      const teamLabel = payload.teamName || club.name;
-      state.teamName = teamLabel;
-      state.formation = payload.formation || club.formation || '4-3-3';
-      state.season = payload.season || '2026-27';
-      const fmtSel = document.getElementById('pitch-formation-select');
-      if (fmtSel && FORMATIONS[state.formation]) fmtSel.value = state.formation;
-      document.getElementById('board-club-title').textContent = `${teamLabel.toUpperCase()} — ${state.formation} SAHA DİZİLİŞİ & MEVKİ TAHMİNİ`;
-      state.players = rawList.map(item => normalizePlayerRecord(item, teamLabel, club));
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status} (${club.file})`);
+    }
+    const payload = await res.json();
+    const rawList = Array.isArray(payload) ? payload : (payload.players || []);
+    const teamLabel = payload.teamName || club.name;
+    state.teamName = teamLabel;
+    state.formation = payload.formation || club.formation || '4-3-3';
+    state.season = payload.season || '2026-27';
+    const fmtSel = document.getElementById('pitch-formation-select');
+    if (fmtSel && FORMATIONS[state.formation]) fmtSel.value = state.formation;
+    document.getElementById('board-club-title').textContent = `${teamLabel.toUpperCase()} — ${state.formation} SAHA DİZİLİŞİ & MEVKİ TAHMİNİ`;
+    state.players = rawList.map(item => normalizePlayerRecord(item, teamLabel, club));
 
-      const jumpSel = document.getElementById('library-jump-select');
+    const jumpSel = document.getElementById('library-jump-select');
+    if (jumpSel) {
       jumpSel.innerHTML = state.players.map((p, i) => `<option value="${i}">#${p.number} ${p.name} (${p.position})</option>`).join('');
     }
+    resetGame();
   } catch (e) {
+    state.players = [];
+    resetGame();
     document.getElementById('game-hint').innerHTML =
-      '<b>Uyarı:</b> GitHub Pages veya yerel sunucu üzerinden açtığınızda <code>data/arsenal.json</code> otomatik yüklenir.';
+      `<b>Uyarı:</b> <code>${club.file}</code> yüklenemedi (${e.message}). Dosya adını ve <code>data/</code> klasörünü kontrol edin.`;
   }
-
-  resetGame();
 }
 
 function normalizeClubRecord(raw) {
@@ -2152,7 +2220,11 @@ async function startSelectedTeamFromModal() {
 }
 
 function resetGame() {
-  if (state.autoTimer) clearTimeout(state.autoTimer);
+  if (state.autoTimer) {
+    clearTimeout(state.autoTimer);
+    state.autoTimer = null;
+  }
+  state.turnToken += 1;
   state.usedIds = [];
   state.openedPlayers = [];
   state.scores = { blue: 0, red: 0 };
