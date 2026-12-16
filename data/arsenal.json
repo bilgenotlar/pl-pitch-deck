@@ -2,6 +2,7 @@
   "teamId": "arsenal",
   "teamName": "Arsenal F.C.",
   "season": "2026-27",
+  "formation": "4-3-3",
   "players": [
     {
       "id": "ars-1",
