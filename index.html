@@ -1059,19 +1059,78 @@ const LEVEL_RULES = {
   zor:   { label: 'GENÇ / AKADEMİ', base: 200, ribbonClass: 'ribbon-zor', slotClass: 'lvl-zor' }
 };
 
-const PITCH_SLOTS_433 = [
-  { code: 'GK',  name: 'Kaleci',       x: 50, y: 90 },
-  { code: 'LB',  name: 'Sol Bek',      x: 17, y: 71 },
-  { code: 'LCB', name: 'Sol Stoper',   x: 37, y: 74 },
-  { code: 'RCB', name: 'Sağ Stoper',   x: 63, y: 74 },
-  { code: 'RB',  name: 'Sağ Bek',      x: 83, y: 71 },
-  { code: 'CDM', name: 'Ön Libero',    x: 50, y: 57 },
-  { code: 'LCM', name: 'Sol İç',       x: 34, y: 46 },
-  { code: 'RCM', name: 'Sağ İç',       x: 66, y: 46 },
-  { code: 'LW',  name: 'Sol Kanat',    x: 16, y: 27 },
-  { code: 'ST',  name: 'Santrfor',     x: 50, y: 19 },
-  { code: 'RW',  name: 'Sağ Kanat',    x: 84, y: 27 }
-];
+const FORMATIONS = {
+  '4-3-3': [
+    { code: 'GK',  name: 'Kaleci',       x: 50, y: 90 },
+    { code: 'LB',  name: 'Sol Bek',      x: 17, y: 71 },
+    { code: 'LCB', name: 'Sol Stoper',   x: 37, y: 74 },
+    { code: 'RCB', name: 'Sağ Stoper',   x: 63, y: 74 },
+    { code: 'RB',  name: 'Sağ Bek',      x: 83, y: 71 },
+    { code: 'CDM', name: 'Ön Libero',    x: 50, y: 57 },
+    { code: 'LCM', name: 'Sol İç',       x: 34, y: 46 },
+    { code: 'RCM', name: 'Sağ İç',       x: 66, y: 46 },
+    { code: 'LW',  name: 'Sol Kanat',    x: 16, y: 27 },
+    { code: 'ST',  name: 'Santrfor',     x: 50, y: 19 },
+    { code: 'RW',  name: 'Sağ Kanat',    x: 84, y: 27 }
+  ],
+  '5-3-2': [
+    { code: 'GK',  name: 'Kaleci',          x: 50, y: 90 },
+    { code: 'LWB', name: 'Sol Kanat Bek',   x: 13, y: 65 },
+    { code: 'LCB', name: 'Sol Stoper',      x: 31, y: 75 },
+    { code: 'CB',  name: 'Merkez Stoper',   x: 50, y: 77 },
+    { code: 'RCB', name: 'Sağ Stoper',      x: 69, y: 75 },
+    { code: 'RWB', name: 'Sağ Kanat Bek',   x: 87, y: 65 },
+    { code: 'LCM', name: 'Sol İç',          x: 31, y: 47 },
+    { code: 'CDM', name: 'Ön Libero',       x: 50, y: 54 },
+    { code: 'RCM', name: 'Sağ İç',          x: 69, y: 47 },
+    { code: 'LS',  name: 'Sol Santrfor',    x: 37, y: 21 },
+    { code: 'RS',  name: 'Sağ Santrfor',    x: 63, y: 21 }
+  ],
+  '4-2-3-1': [
+    { code: 'GK',  name: 'Kaleci',             x: 50, y: 90 },
+    { code: 'LB',  name: 'Sol Bek',            x: 17, y: 72 },
+    { code: 'LCB', name: 'Sol Stoper',         x: 37, y: 75 },
+    { code: 'RCB', name: 'Sağ Stoper',         x: 63, y: 75 },
+    { code: 'RB',  name: 'Sağ Bek',            x: 83, y: 72 },
+    { code: 'LDM', name: 'Sol Ön Libero',      x: 37, y: 57 },
+    { code: 'RDM', name: 'Sağ Ön Libero',      x: 63, y: 57 },
+    { code: 'LW',  name: 'Sol Kanat',          x: 17, y: 36 },
+    { code: 'CAM', name: 'Ofansif Orta Saha',  x: 50, y: 38 },
+    { code: 'RW',  name: 'Sağ Kanat',          x: 83, y: 36 },
+    { code: 'ST',  name: 'Santrfor',           x: 50, y: 18 }
+  ],
+  '3-4-2-1': [
+    { code: 'GK',  name: 'Kaleci',             x: 50, y: 90 },
+    { code: 'LCB', name: 'Sol Stoper',         x: 28, y: 75 },
+    { code: 'CB',  name: 'Merkez Stoper',      x: 50, y: 77 },
+    { code: 'RCB', name: 'Sağ Stoper',         x: 72, y: 75 },
+    { code: 'LWB', name: 'Sol Kanat Bek',      x: 14, y: 52 },
+    { code: 'LCM', name: 'Sol Merkez',         x: 38, y: 54 },
+    { code: 'RCM', name: 'Sağ Merkez',         x: 62, y: 54 },
+    { code: 'RWB', name: 'Sağ Kanat Bek',      x: 86, y: 52 },
+    { code: 'LAM', name: 'Sol Ofansif',        x: 33, y: 33 },
+    { code: 'RAM', name: 'Sağ Ofansif',        x: 67, y: 33 },
+    { code: 'ST',  name: 'Santrfor',           x: 50, y: 18 }
+  ],
+  '3-5-2': [
+    { code: 'GK',  name: 'Kaleci',          x: 50, y: 90 },
+    { code: 'LCB', name: 'Sol Stoper',      x: 28, y: 75 },
+    { code: 'CB',  name: 'Merkez Stoper',   x: 50, y: 77 },
+    { code: 'RCB', name: 'Sağ Stoper',      x: 72, y: 75 },
+    { code: 'LWB', name: 'Sol Kanat Bek',   x: 13, y: 50 },
+    { code: 'LCM', name: 'Sol İç',          x: 34, y: 49 },
+    { code: 'CDM', name: 'Ön Libero',       x: 50, y: 56 },
+    { code: 'RCM', name: 'Sağ İç',          x: 66, y: 49 },
+    { code: 'RWB', name: 'Sağ Kanat Bek',   x: 87, y: 50 },
+    { code: 'LS',  name: 'Sol Santrfor',    x: 37, y: 21 },
+    { code: 'RS',  name: 'Sağ Santrfor',    x: 63, y: 21 }
+  ]
+};
+
+function getActivePitchSlots() {
+  const fmt = state.formation || (state.currentClub && state.currentClub.formation) || '4-3-3';
+  return FORMATIONS[fmt] || FORMATIONS['4-3-3'];
+}
 
 const photoCache = {};
 
@@ -1087,6 +1146,7 @@ let state = {
     file: 'data/arsenal.json'
   },
   teamName: 'Arsenal',
+  formation: '4-3-3',
   season: '2026-27',
   players: [],
   usedIds: [],
@@ -1163,11 +1223,14 @@ function getNationalityFlagSvg(nationality) {
 function inferPositionCode(posText) {
   const p = (posText || '').toLowerCase();
   if (p.includes('kaleci')) return 'GK';
+  if (p.includes('sağ kanat bek')) return 'RWB';
+  if (p.includes('sol kanat bek')) return 'LWB';
   if (p.includes('sağ bek')) return 'RB';
   if (p.includes('sol bek')) return 'LB';
+  if (p.includes('merkez stoper')) return 'CB';
   if (p.includes('stoper')) return 'LCB';
   if (p.includes('ön libero')) return 'CDM';
-  if (p.includes('ofansif')) return 'RCM';
+  if (p.includes('ofansif')) return 'CAM';
   if (p.includes('orta saha')) return 'LCM';
   if (p.includes('sağ kanat')) return 'RW';
   if (p.includes('sol kanat')) return 'LW';
@@ -1210,14 +1273,16 @@ function normalizePlayerRecord(raw, teamLabel) {
 function isPositionMatch(slotCode, player) {
   if (slotCode === player.positionCode) return true;
   const pos = (player.position || '').toLowerCase();
-  if ((slotCode === 'LCB' || slotCode === 'RCB') && pos.includes('stoper')) return true;
-  if ((slotCode === 'LCM' || slotCode === 'RCM') && (pos.includes('orta saha') || pos.includes('ofansif'))) return true;
-  if (slotCode === 'CDM' && pos.includes('ön libero')) return true;
-  if (slotCode === 'RB' && pos.includes('sağ bek')) return true;
-  if (slotCode === 'LB' && pos.includes('sol bek')) return true;
-  if (slotCode === 'RW' && pos.includes('sağ kanat')) return true;
-  if (slotCode === 'LW' && pos.includes('sol kanat')) return true;
-  if (slotCode === 'ST' && (pos.includes('forvet') || pos.includes('santrfor'))) return true;
+  const code = (player.positionCode || '').toUpperCase();
+  if ((slotCode === 'LCB' || slotCode === 'CB' || slotCode === 'RCB') && (pos.includes('stoper') || ['LCB','CB','RCB'].includes(code))) return true;
+  if ((slotCode === 'LCM' || slotCode === 'RCM') && (pos.includes('orta saha') || pos.includes('ofansif') || ['LCM','RCM','CAM'].includes(code))) return true;
+  if ((slotCode === 'CDM' || slotCode === 'LDM' || slotCode === 'RDM') && (pos.includes('ön libero') || pos.includes('merkez') || ['CDM','LDM','RDM'].includes(code))) return true;
+  if ((slotCode === 'CAM' || slotCode === 'LAM' || slotCode === 'RAM') && (pos.includes('ofansif') || pos.includes('orta saha') || ['CAM','LAM','RAM','RCM','LCM'].includes(code))) return true;
+  if ((slotCode === 'RB' || slotCode === 'RWB') && (pos.includes('sağ bek') || pos.includes('sağ kanat bek') || ['RB','RWB'].includes(code))) return true;
+  if ((slotCode === 'LB' || slotCode === 'LWB') && (pos.includes('sol bek') || pos.includes('sol kanat bek') || ['LB','LWB'].includes(code))) return true;
+  if ((slotCode === 'RW' || slotCode === 'RWB') && (pos.includes('sağ kanat') || code === 'RW')) return true;
+  if ((slotCode === 'LW' || slotCode === 'LWB') && (pos.includes('sol kanat') || code === 'LW')) return true;
+  if ((slotCode === 'ST' || slotCode === 'LS' || slotCode === 'RS') && (pos.includes('forvet') || pos.includes('santrfor') || ['ST','LS','RS'].includes(code))) return true;
   return false;
 }
 
@@ -1464,7 +1529,8 @@ function buildCardHtml(player, options = {}) {
 
 function renderPitchNodes() {
   const layer = document.getElementById('pitch-nodes-layer');
-  layer.innerHTML = PITCH_SLOTS_433.map(slot => {
+  const slots = getActivePitchSlots();
+  layer.innerHTML = slots.map(slot => {
     const assigned = state.slotAssignments[slot.code];
     const cls = assigned ? `filled-${assigned.owner}` : '';
     const subText = assigned ? assigned.playerName : slot.name;
@@ -1838,7 +1904,8 @@ function applyClubBranding(club) {
   state.currentClub = club;
   document.documentElement.style.setProperty('--club-primary', club.primaryColor || '#EF0107');
   document.documentElement.style.setProperty('--club-secondary', club.secondaryColor || '#063672');
-  document.getElementById('board-club-title').textContent = `${club.name.toUpperCase()} — 4-3-3 SAHA DİZİLİŞİ & MEVKİ TAHMİNİ`;
+  const fmt = state.formation || club.formation || '4-3-3';
+  document.getElementById('board-club-title').textContent = `${club.name.toUpperCase()} — ${fmt} SAHA DİZİLİŞİ & MEVKİ TAHMİNİ`;
 
   const crestSrc = club.crest || '';
   ['header-crest-img', 'board-crest-img', 'pitch-watermark-img'].forEach(id => {
@@ -1861,7 +1928,9 @@ async function loadClubData(clubId) {
       const rawList = Array.isArray(payload) ? payload : (payload.players || []);
       const teamLabel = payload.teamName || club.name;
       state.teamName = teamLabel;
+      state.formation = payload.formation || club.formation || '4-3-3';
       state.season = payload.season || '2026-27';
+      document.getElementById('board-club-title').textContent = `${teamLabel.toUpperCase()} — ${state.formation} SAHA DİZİLİŞİ & MEVKİ TAHMİNİ`;
       state.players = rawList.map(item => normalizePlayerRecord(item, teamLabel));
 
       const jumpSel = document.getElementById('library-jump-select');
@@ -1882,6 +1951,7 @@ function normalizeClubRecord(raw) {
     name: raw.name || 'Arsenal',
     officialName: raw.officialName || raw.name || 'Arsenal F.C.',
     shortCode: raw.shortCode || 'ARS',
+    formation: raw.formation || '4-3-3',
     crest: raw.logoUrl || raw.crest || 'https://resources.premierleague.com/premierleague/badges/t3.svg',
     file: raw.dataFile || raw.file || `data/${raw.id || 'arsenal'}.json`,
     primaryColor: kit.primary || raw.primaryColor || '#EF0107',
@@ -1929,6 +1999,8 @@ function resetGame() {
   state.awaitingGuess = false;
   state.canFlip = false;
   state.slotAssignments = {};
+  const fmt = state.formation || (state.currentClub && state.currentClub.formation) || '4-3-3';
+  document.getElementById('board-club-title').textContent = `${(state.teamName || state.currentClub.name).toUpperCase()} — ${fmt} SAHA DİZİLİŞİ & MEVKİ TAHMİNİ`;
   renderPitchNodes();
   renderOpenedStrip();
   document.getElementById('question-slot').innerHTML =

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premier Lig Keşif — Oyuncu &amp; Takım JSON Editörü</title>
+<style>
+  :root {
+    --bg: #1c130d;
+    --panel: #2b1d14;
+    --card: #f7f1e3;
+    --ink: #2c241b;
+    --gold: #d4a038;
+    --accent: #2d8a56;
+    --danger: #b8372c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top, #362419 0%, var(--bg) 100%);
+    color: #f7f1e3;
+    min-height: 100vh;
+    padding: 16px;
+  }
+  header {
+    max-width: 1360px; margin: 0 auto 16px;
+    background: var(--panel); border: 2px solid #5c402e; border-radius: 14px;
+    padding: 14px 18px; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  header h1 { font-size: 1.12rem; color: #f3d085; }
+  header p { font-size: 0.78rem; color: #d6c5ad; margin-top: 2px; }
+  .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  button, .file-btn {
+    cursor: pointer; border: none; border-radius: 8px;
+    padding: 8px 13px; font-weight: 700; font-size: 0.8rem;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-gold { background: linear-gradient(180deg, #e5b34b, #c58f24); color: #1f160a; }
+  .btn-green { background: var(--accent); color: #fff; }
+  .btn-red { background: var(--danger); color: #fff; padding: 5px 9px; font-size: 0.72rem; }
+  .btn-edit { background: #c98a2e; color: #1d1309; padding: 5px 9px; font-size: 0.72rem; }
+  .btn-dark { background: #3f2b1e; color: #f7f1e3; border: 1px solid #6b4b36; }
+
+  .workspace {
+    max-width: 1360px; margin: 0 auto;
+    display: grid; grid-template-columns: 490px 1fr; gap: 16px; align-items: start;
+  }
+  @media (max-width: 1050px) { .workspace { grid-template-columns: 1fr; } }
+
+  .form-panel {
+    background: var(--panel); border: 2px solid #5c402e; border-radius: 14px;
+    padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .form-panel h2 { font-size: 0.95rem; color: #f3d085; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 6px; }
+  .field-group { display: flex; flex-direction: column; gap: 4px; }
+  .field-group label { font-size: 0.74rem; color: #e2d1b7; font-weight: 600; }
+  input, select, textarea {
+    background: #1b120c; color: #fff; border: 1px solid #6b4b36;
+    border-radius: 7px; padding: 7px 10px; font-size: 0.8rem; width: 100%; font-family: inherit;
+  }
+  textarea { resize: vertical; min-height: 52px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+  .pitch-panel {
+    background: var(--card); color: var(--ink); border-radius: 14px;
+    padding: 14px; border: 4px solid #cbb89d; display: flex; flex-direction: column; gap: 10px;
+  }
+  .pitch-box {
+    position: relative; width: 100%; aspect-ratio: 4 / 3;
+    border-radius: 10px; border: 3px solid #2b4735;
+    background: repeating-linear-gradient(0deg, #2d7a47 0%, #2d7a47 10%, #266b3d 10%, #266b3d 20%);
+    cursor: crosshair; overflow: hidden;
+  }
+  .ghost-slot {
+    position: absolute; transform: translate(-50%, -50%);
+    background: rgba(20, 32, 24, 0.65); color: #f7f1e3;
+    border: 1.5px dashed rgba(255,255,255,0.75);
+    border-radius: 8px; padding: 4px 7px; font-size: 0.68rem; font-weight: 700;
+    cursor: pointer; z-index: 3; text-align: center;
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .ghost-slot:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: #d4a038; color: #1c120c; border-style: solid;
+  }
+  .marker {
+    position: absolute; transform: translate(-50%, -50%);
+    background: #c2362b; color: #fff; border: 2px solid #fff;
+    border-radius: 8px; padding: 4px 9px; font-size: 0.74rem; font-weight: 800;
+    pointer-events: none; box-shadow: 0 4px 10px rgba(0,0,0,0.45); z-index: 5;
+  }
+
+  .list-panel {
+    max-width: 1360px; margin: 16px auto 0;
+    background: var(--panel); border: 2px solid #5c402e; border-radius: 14px; padding: 16px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-top: 10px; }
+  th, td { padding: 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  th { color: #f3d085; background: rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>PREMİER LİG — OYUNCU &amp; TAKIM KARTI YÖNETİCİSİ</h1>
+    <p>Kulüp JSON dosyasını seçin, dizilişi belirleyin, oyuncu ekleyin veya düzenleyip güncel dosyayı indirin.</p>
+  </div>
+  <div class="header-actions">
+    <label class="file-btn btn-dark">
+      Takım JSON Seç (ör: arsenal.json)
+      <input type="file" id="file-input" accept=".json" style="display:none;" onchange="importJson(event)">
+    </label>
+    <button class="btn-dark" onclick="tryFetchDefault()">./data/arsenal.json Oku</button>
+    <button class="btn-green" onclick="downloadJson()">Güncel JSON İndir</button>
+    <span id="status-msg" style="font-size:0.76rem; color:#8ce0a8; font-weight:700;"></span>
+  </div>
+</header>
+
+<main class="workspace">
+  <section class="form-panel">
+    <h2>1. Takım Dizilişi &amp; Oyuncu Bilgileri</h2>
+
+    <div class="grid-3">
+      <div class="field-group">
+        <label>Takım Adı</label>
+        <input type="text" id="p-team" value="Arsenal">
+      </div>
+      <div class="field-group">
+        <label>Takım ID</label>
+        <input type="text" id="p-teamId" value="arsenal">
+      </div>
+      <div class="field-group">
+        <label>Takım Dizilişi</label>
+        <select id="p-formation" onchange="onFormationChange()">
+          <option value="4-3-3" selected>4-3-3 (Klasik)</option>
+          <option value="5-3-2">5-3-2 (Üçlü Stoper &amp; Çift Forvet)</option>
+          <option value="4-2-3-1">4-2-3-1 (Çift Ön Libero)</option>
+          <option value="3-4-2-1">3-4-2-1 (Kanat Bekli)</option>
+          <option value="3-5-2">3-5-2 (Üçlü Savunma)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="field-group">
+        <label>Forma No</label>
+        <input type="number" id="p-number" value="7">
+      </div>
+      <div class="field-group">
+        <label>Oyuncu Adı Soyadı</label>
+        <input type="text" id="p-name" placeholder="ör: Bukayo Saka" oninput="syncMarker()">
+      </div>
+      <div class="field-group">
+        <label>Zorluk / Kadro Statüsü</label>
+        <select id="p-level">
+          <option value="kolay">As Kadro (Kolay - 100p)</option>
+          <option value="orta">Rotasyon (Orta - 150p)</option>
+          <option value="zor">Geniş Kadro / Akademi (Zor - 200p)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="field-group">
+        <label>Uyruk</label>
+        <input type="text" id="p-nat" placeholder="İngiltere">
+      </div>
+      <div class="field-group">
+        <label>Doğum Yılı</label>
+        <input type="number" id="p-birth" value="2001">
+      </div>
+      <div class="field-group">
+        <label>Mevki Kodu</label>
+        <select id="p-posCode" onchange="applyPresetCoords()"></select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field-group">
+        <label>Tam Mevki Açıklaması</label>
+        <input type="text" id="p-position" placeholder="ör: Sağ Kanat / Sağ Kanat Bek">
+      </div>
+      <div class="field-group">
+        <label>Kadro Rolü Etiketi</label>
+        <input type="text" id="p-role" placeholder="ör: As Oyuncu / Genç Yıldız">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field-group">
+        <label>Kadro Kıdemi (tenure)</label>
+        <input type="text" id="p-tenure" placeholder="ör: 4. Sezonunda (2023'ten beri)">
+      </div>
+      <div class="field-group">
+        <label>Ön Yüz Başarı İpucu</label>
+        <input type="text" id="p-frontHonorClue" placeholder="ör: Premier Lig Altın Eldiven Sahibi">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Ön Yüz Ek İpucu (frontExtraClue / hint)</label>
+      <input type="text" id="p-hint" placeholder="Kartın ön yüzünde görünecek ipucu cümlesi...">
+    </div>
+
+    <div class="field-group">
+      <label>Kariyer Yolu (Her satıra 1 kulüp/dönem veya virgülle ayırın)</label>
+      <textarea id="p-career" placeholder="2018–2023: PSV Eindhoven&#10;2023–Günümüz: Arsenal FC"></textarea>
+    </div>
+
+    <div class="field-group">
+      <label>Başarılar &amp; Kupalar (Her satıra 1 madde yazın)</label>
+      <textarea id="p-honors" placeholder="FA Cup Şampiyonu (2019/20)&#10;UEFA EURO 2024 Şampiyonu"></textarea>
+    </div>
+
+    <div class="field-group">
+      <label>Enteresan Bilgiler (Her satıra 1 madde yazın)</label>
+      <textarea id="p-facts" placeholder="1. ilginç bilgi&#10;2. ilginç bilgi&#10;3. ilginç bilgi"></textarea>
+    </div>
+
+    <div class="grid-3">
+      <div class="field-group">
+        <label>Wikipedia URL / Slug</label>
+        <input type="text" id="p-wiki" placeholder="https://tr.wikipedia.org/wiki/...">
+      </div>
+      <div class="field-group">
+        <label>Kulüp Profil Linki</label>
+        <input type="text" id="p-clubUrl" placeholder="https://www.arsenal.com/...">
+      </div>
+      <div class="field-group">
+        <label>Fotoğraf URL</label>
+        <input type="text" id="p-photoUrl" placeholder="https://...">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field-group">
+        <label>Saha X (%)</label>
+        <input type="number" step="0.1" id="p-x" value="84.0" oninput="syncMarker()">
+      </div>
+      <div class="field-group">
+        <label>Saha Y (%)</label>
+        <input type="number" step="0.1" id="p-y" value="27.0" oninput="syncMarker()">
+      </div>
+    </div>
+
+    <div style="display:flex; gap:8px;">
+      <button id="btn-save" class="btn-green" style="flex:1; justify-content:center;" onclick="savePlayer()">+ Oyuncuyu Listeye Ekle</button>
+      <button id="btn-cancel" class="btn-dark" style="display:none;" onclick="cancelEdit()">İptal</button>
+    </div>
+  </section>
+
+  <section class="pitch-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="font-size:0.95rem;">2. Saha Üzerinden Mevki Konumu Seçin (<span id="pitch-fmt-label">4-3-3</span>)</h2>
+      <span id="coord-pill" style="background:#2c1e16; color:#f3d085; padding:4px 10px; border-radius:8px; font-size:0.75rem; font-weight:700;">X: 84.0% • Y: 27.0%</span>
+    </div>
+    <p style="font-size:0.76rem; color:#5a4a38;">Şablon mevki kutularına tıklayarak nokta atışı yerleşebilir veya sahanın herhangi bir yerine tıklayarak özel konum belirleyebilirsiniz.</p>
+
+    <div class="pitch-box" onclick="pickPitchCoord(event)">
+      <svg style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" viewBox="0 0 800 600" preserveAspectRatio="none">
+        <rect x="20" y="15" width="760" height="570" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3"/>
+        <line x1="20" y1="300" x2="780" y2="300" stroke="rgba(255,255,255,0.55)" stroke-width="2.5"/>
+        <circle cx="400" cy="300" r="70" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.5"/>
+        <rect x="220" y="455" width="360" height="130" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+      </svg>
+      <div id="ghost-slots-layer"></div>
+      <div id="pitch-marker" class="marker" style="left:84%; top:27%;">Oyuncu</div>
+    </div>
+  </section>
+</main>
+
+<section class="list-panel">
+  <h2 style="font-size:0.95rem; color:#f3d085;">Kayıtlı Oyuncular (<span id="count-span">0</span>)</h2>
+  <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>No</th>
+          <th>Oyuncu</th>
+          <th>Mevki</th>
+          <th>Statü</th>
+          <th>Kariyer Yolu</th>
+          <th>İşlem</th>
+        </tr>
+      </thead>
+      <tbody id="players-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+const FORMATIONS = {
+  '4-3-3': [
+    { code: 'GK',  name: 'Kaleci',       x: 50, y: 90 },
+    { code: 'LB',  name: 'Sol Bek',      x: 17, y: 71 },
+    { code: 'LCB', name: 'Sol Stoper',   x: 37, y: 74 },
+    { code: 'RCB', name: 'Sağ Stoper',   x: 63, y: 74 },
+    { code: 'RB',  name: 'Sağ Bek',      x: 83, y: 71 },
+    { code: 'CDM', name: 'Ön Libero',    x: 50, y: 57 },
+    { code: 'LCM', name: 'Sol İç',       x: 34, y: 46 },
+    { code: 'RCM', name: 'Sağ İç',       x: 66, y: 46 },
+    { code: 'LW',  name: 'Sol Kanat',    x: 16, y: 27 },
+    { code: 'ST',  name: 'Santrfor',     x: 50, y: 19 },
+    { code: 'RW',  name: 'Sağ Kanat',    x: 84, y: 27 }
+  ],
+  '5-3-2': [
+    { code: 'GK',  name: 'Kaleci',          x: 50, y: 90 },
+    { code: 'LWB', name: 'Sol Kanat Bek',   x: 13, y: 65 },
+    { code: 'LCB', name: 'Sol Stoper',      x: 31, y: 75 },
+    { code: 'CB',  name: 'Merkez Stoper',   x: 50, y: 77 },
+    { code: 'RCB', name: 'Sağ Stoper',      x: 69, y: 75 },
+    { code: 'RWB', name: 'Sağ Kanat Bek',   x: 87, y: 65 },
+    { code: 'LCM', name: 'Sol İç',          x: 31, y: 47 },
+    { code: 'CDM', name: 'Ön Libero',       x: 50, y: 54 },
+    { code: 'RCM', name: 'Sağ İç',          x: 69, y: 47 },
+    { code: 'LS',  name: 'Sol Santrfor',    x: 37, y: 21 },
+    { code: 'RS',  name: 'Sağ Santrfor',    x: 63, y: 21 }
+  ],
+  '4-2-3-1': [
+    { code: 'GK',  name: 'Kaleci',             x: 50, y: 90 },
+    { code: 'LB',  name: 'Sol Bek',            x: 17, y: 72 },
+    { code: 'LCB', name: 'Sol Stoper',         x: 37, y: 75 },
+    { code: 'RCB', name: 'Sağ Stoper',         x: 63, y: 75 },
+    { code: 'RB',  name: 'Sağ Bek',            x: 83, y: 72 },
+    { code: 'LDM', name: 'Sol Ön Libero',      x: 37, y: 57 },
+    { code: 'RDM', name: 'Sağ Ön Libero',      x: 63, y: 57 },
+    { code: 'LW',  name: 'Sol Kanat',          x: 17, y: 36 },
+    { code: 'CAM', name: 'Ofansif Orta Saha',  x: 50, y: 38 },
+    { code: 'RW',  name: 'Sağ Kanat',          x: 83, y: 36 },
+    { code: 'ST',  name: 'Santrfor',           x: 50, y: 18 }
+  ],
+  '3-4-2-1': [
+    { code: 'GK',  name: 'Kaleci',             x: 50, y: 90 },
+    { code: 'LCB', name: 'Sol Stoper',         x: 28, y: 75 },
+    { code: 'CB',  name: 'Merkez Stoper',      x: 50, y: 77 },
+    { code: 'RCB', name: 'Sağ Stoper',         x: 72, y: 75 },
+    { code: 'LWB', name: 'Sol Kanat Bek',      x: 14, y: 52 },
+    { code: 'LCM', name: 'Sol Merkez',         x: 38, y: 54 },
+    { code: 'RCM', name: 'Sağ Merkez',         x: 62, y: 54 },
+    { code: 'RWB', name: 'Sağ Kanat Bek',      x: 86, y: 52 },
+    { code: 'LAM', name: 'Sol Ofansif',        x: 33, y: 33 },
+    { code: 'RAM', name: 'Sağ Ofansif',        x: 67, y: 33 },
+    { code: 'ST',  name: 'Santrfor',           x: 50, y: 18 }
+  ],
+  '3-5-2': [
+    { code: 'GK',  name: 'Kaleci',          x: 50, y: 90 },
+    { code: 'LCB', name: 'Sol Stoper',      x: 28, y: 75 },
+    { code: 'CB',  name: 'Merkez Stoper',   x: 50, y: 77 },
+    { code: 'RCB', name: 'Sağ Stoper',      x: 72, y: 75 },
+    { code: 'LWB', name: 'Sol Kanat Bek',   x: 13, y: 50 },
+    { code: 'LCM', name: 'Sol İç',          x: 34, y: 49 },
+    { code: 'CDM', name: 'Ön Libero',       x: 50, y: 56 },
+    { code: 'RCM', name: 'Sağ İç',          x: 66, y: 49 },
+    { code: 'RWB', name: 'Sağ Kanat Bek',   x: 87, y: 50 },
+    { code: 'LS',  name: 'Sol Santrfor',    x: 37, y: 21 },
+    { code: 'RS',  name: 'Sağ Santrfor',    x: 63, y: 21 }
+  ]
+};
+
+let rootWrapper = null;
+let playersList = [];
+let editIdx = null;
+
+function setStatus(txt, isError = false) {
+  const el = document.getElementById('status-msg');
+  el.style.color = isError ? '#ff8b80' : '#8ce0a8';
+  el.textContent = txt;
+  setTimeout(() => { el.textContent = ''; }, 4500);
+}
+
+function getCurrentFormationSlots() {
+  const fmt = document.getElementById('p-formation').value || '4-3-3';
+  return FORMATIONS[fmt] || FORMATIONS['4-3-3'];
+}
+
+function onFormationChange(keepCurrentPos = false) {
+  const fmt = document.getElementById('p-formation').value || '4-3-3';
+  document.getElementById('pitch-fmt-label').textContent = fmt;
+  const slots = getCurrentFormationSlots();
+  const prevCode = document.getElementById('p-posCode').value;
+
+  const sel = document.getElementById('p-posCode');
+  sel.innerHTML = slots.map(s => `<option value="${s.code}">${s.code} (${s.name})</option>`).join('');
+
+  if (slots.some(s => s.code === prevCode)) {
+    sel.value = prevCode;
+  }
+
+  const ghostLayer = document.getElementById('ghost-slots-layer');
+  ghostLayer.innerHTML = slots.map(s => `
+    <div class="ghost-slot"
+         style="left:${s.x}%; top:${s.y}%;"
+         onclick="selectGhostSlot(event, '${s.code}', ${s.x}, ${s.y}, '${s.name}')"
+         title="${s.name} (${s.code})">
+      ${s.code}
+    </div>
+  `).join('');
+
+  if (!keepCurrentPos) {
+    applyPresetCoords();
+  }
+}
+
+function selectGhostSlot(e, code, x, y, posName) {
+  e.stopPropagation();
+  document.getElementById('p-posCode').value = code;
+  document.getElementById('p-x').value = x;
+  document.getElementById('p-y').value = y;
+  if (!document.getElementById('p-position').value.trim()) {
+    document.getElementById('p-position').value = posName;
+  }
+  syncMarker();
+}
+
+function inferPositionCode(posText) {
+  const p = (posText || '').toLowerCase();
+  if (p.includes('kaleci')) return 'GK';
+  if (p.includes('sağ kanat bek')) return 'RWB';
+  if (p.includes('sol kanat bek')) return 'LWB';
+  if (p.includes('sağ bek')) return 'RB';
+  if (p.includes('sol bek')) return 'LB';
+  if (p.includes('merkez stoper')) return 'CB';
+  if (p.includes('stoper')) return 'LCB';
+  if (p.includes('ön libero')) return 'CDM';
+  if (p.includes('ofansif')) return 'CAM';
+  if (p.includes('orta saha')) return 'LCM';
+  if (p.includes('sağ kanat')) return 'RW';
+  if (p.includes('sol kanat')) return 'LW';
+  if (p.includes('forvet') || p.includes('santrfor')) return 'ST';
+  return 'LCM';
+}
+
+function parseLoadedPayload(data) {
+  if (Array.isArray(data)) {
+    rootWrapper = null;
+    playersList = data;
+  } else if (data && typeof data === 'object' && Array.isArray(data.players)) {
+    rootWrapper = { ...data };
+    playersList = data.players;
+  } else {
+    throw new Error('Geçersiz JSON formatı: "players" dizisi bulunamadı.');
+  }
+
+  if (rootWrapper && rootWrapper.formation && FORMATIONS[rootWrapper.formation]) {
+    document.getElementById('p-formation').value = rootWrapper.formation;
+    onFormationChange(true);
+  }
+
+  if (playersList.length > 0) {
+    const first = playersList[0];
+    if (first.team) document.getElementById('p-team').value = first.team;
+    if (first.teamId) document.getElementById('p-teamId').value = first.teamId;
+  }
+  if (rootWrapper) {
+    if (rootWrapper.teamName) document.getElementById('p-team').value = rootWrapper.teamName;
+    if (rootWrapper.teamId) document.getElementById('p-teamId').value = rootWrapper.teamId;
+  }
+}
+
+function applyPresetCoords() {
+  const code = document.getElementById('p-posCode').value;
+  const slots = getCurrentFormationSlots();
+  const found = slots.find(s => s.code === code);
+  if (found) {
+    document.getElementById('p-x').value = found.x;
+    document.getElementById('p-y').value = found.y;
+    syncMarker();
+  }
+}
+
+function pickPitchCoord(e) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const x = Number((((e.clientX - rect.left) / rect.width) * 100).toFixed(1));
+  const y = Number((((e.clientY - rect.top) / rect.height) * 100).toFixed(1));
+  document.getElementById('p-x').value = x;
+  document.getElementById('p-y').value = y;
+  syncMarker();
+}
+
+function syncMarker() {
+  const x = Number(document.getElementById('p-x').value || 50);
+  const y = Number(document.getElementById('p-y').value || 50);
+  const name = document.getElementById('p-name').value.trim() || 'Oyuncu';
+  const m = document.getElementById('pitch-marker');
+  m.style.left = x + '%';
+  m.style.top = y + '%';
+  m.textContent = name;
+  document.getElementById('coord-pill').textContent = `X: ${x.toFixed(1)}% • Y: ${y.toFixed(1)}%`;
+}
+
+function splitLinesOrCommas(raw) {
+  if (raw.includes('\n')) {
+    return raw.split('\n').map(s => s.trim()).filter(Boolean);
+  }
+  return raw.split(',').map(s => s.trim()).filter(Boolean);
+}
+
+function savePlayer() {
+  const name = document.getElementById('p-name').value.trim();
+  if (!name) { alert('Oyuncu adını giriniz.'); return; }
+
+  const existing = editIdx !== null ? playersList[editIdx] : {};
+  const team = document.getElementById('p-team').value.trim() || 'Arsenal';
+  const teamId = document.getElementById('p-teamId').value.trim() || 'arsenal';
+  const num = Number(document.getElementById('p-number').value || 0);
+  const generatedId = `${teamId}-${num || name.toLowerCase().replace(/[^a-z0-9]+/g, '')}`;
+
+  const careerList = splitLinesOrCommas(document.getElementById('p-career').value);
+  const honorsList = document.getElementById('p-honors').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const triviaList = document.getElementById('p-facts').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const wikiInput = document.getElementById('p-wiki').value.trim();
+  const wikiUrl = wikiInput
+    ? (wikiInput.startsWith('http') ? wikiInput : `https://tr.wikipedia.org/wiki/${wikiInput}`)
+    : (existing.wikipediaUrl || existing.wikipedia || '');
+
+  const tenureVal = document.getElementById('p-tenure').value.trim();
+  const frontHonorVal = document.getElementById('p-frontHonorClue').value.trim();
+  const hintVal = document.getElementById('p-hint').value.trim();
+  const clubUrlVal = document.getElementById('p-clubUrl').value.trim();
+
+  const obj = {
+    ...existing,
+    id: existing.id || generatedId,
+    teamId,
+    team,
+    number: num,
+    name,
+    position: document.getElementById('p-position').value.trim(),
+    positionCode: document.getElementById('p-posCode').value,
+    squadRole: document.getElementById('p-role').value.trim() || 'As Oyuncu',
+    level: document.getElementById('p-level').value,
+    nationality: document.getElementById('p-nat').value.trim(),
+    birthYear: Number(document.getElementById('p-birth').value || 2000),
+    tenure: tenureVal,
+    frontHonorClue: frontHonorVal,
+    frontExtraClue: hintVal,
+    hint: hintVal,
+    x: Number(document.getElementById('p-x').value),
+    y: Number(document.getElementById('p-y').value),
+    photoUrl: document.getElementById('p-photoUrl').value.trim(),
+    career: careerList,
+    careerPath: careerList,
+    honors: honorsList,
+    trivia: triviaList,
+    funFacts: triviaList,
+    wikipediaUrl: wikiUrl,
+    wikipedia: wikiUrl,
+    clubProfileUrl: clubUrlVal,
+    clubUrl: clubUrlVal
+  };
+
+  if (editIdx !== null) {
+    playersList[editIdx] = obj;
+    editIdx = null;
+    document.getElementById('btn-save').textContent = '+ Oyuncuyu Listeye Ekle';
+    document.getElementById('btn-cancel').style.display = 'none';
+    setStatus(`${name} güncellendi.`);
+  } else {
+    playersList.push(obj);
+    setStatus(`${name} listeye eklendi.`);
+  }
+
+  renderTable();
+}
+
+function editRow(idx) {
+  const p = playersList[idx];
+  if (!p) return;
+  editIdx = idx;
+  if (p.team) document.getElementById('p-team').value = p.team;
+  if (p.teamId) document.getElementById('p-teamId').value = p.teamId;
+  document.getElementById('p-number').value = p.number || 0;
+  document.getElementById('p-name').value = p.name || '';
+  document.getElementById('p-level').value = p.level || 'kolay';
+  document.getElementById('p-nat').value = p.nationality || '';
+  document.getElementById('p-birth').value = p.birthYear || 2000;
+
+  const posCode = p.positionCode || inferPositionCode(p.position);
+  const posSel = document.getElementById('p-posCode');
+  if ([...posSel.options].some(o => o.value === posCode)) {
+    posSel.value = posCode;
+  }
+
+  document.getElementById('p-position').value = p.position || '';
+  document.getElementById('p-role').value = p.squadRole || '';
+  document.getElementById('p-tenure').value = p.tenure || p.squadTenure || '';
+  document.getElementById('p-frontHonorClue').value = p.frontHonorClue || '';
+  document.getElementById('p-hint').value = p.frontExtraClue || p.hint || '';
+  document.getElementById('p-career').value = (p.career || p.careerPath || []).join('\n');
+  document.getElementById('p-honors').value = (p.honors || []).join('\n');
+  document.getElementById('p-facts').value = (p.trivia || p.funFacts || []).join('\n');
+  document.getElementById('p-wiki').value = p.wikipediaUrl || p.wikipedia || p.wikiSlug || '';
+  document.getElementById('p-clubUrl').value = p.clubProfileUrl || p.clubUrl || '';
+  document.getElementById('p-photoUrl').value = p.photoUrl || '';
+
+  const slots = getCurrentFormationSlots();
+  const matchedSlot = slots.find(s => s.code === posSel.value);
+  document.getElementById('p-x').value = p.x ?? (matchedSlot ? matchedSlot.x : 50);
+  document.getElementById('p-y').value = p.y ?? (matchedSlot ? matchedSlot.y : 50);
+
+  document.getElementById('btn-save').textContent = 'Değişiklikleri Kaydet';
+  document.getElementById('btn-cancel').style.display = 'inline-flex';
+  syncMarker();
+}
+
+function cancelEdit() {
+  editIdx = null;
+  document.getElementById('btn-save').textContent = '+ Oyuncuyu Listeye Ekle';
+  document.getElementById('btn-cancel').style.display = 'none';
+}
+
+function deleteRow(idx) {
+  if (editIdx === idx) cancelEdit();
+  playersList.splice(idx, 1);
+  renderTable();
+}
+
+function renderTable() {
+  document.getElementById('count-span').textContent = playersList.length;
+  document.getElementById('players-tbody').innerHTML = playersList.map((p, i) => {
+    const posCode = p.positionCode || inferPositionCode(p.position);
+    const careerArr = p.career || p.careerPath || [];
+    return `
+      <tr>
+        <td>${i + 1}</td>
+        <td>#${p.number}</td>
+        <td><strong>${p.name}</strong></td>
+        <td>${p.position} (${posCode})</td>
+        <td>${p.squadRole}</td>
+        <td style="font-size:0.72rem;">${careerArr.join(' ➔ ')}</td>
+        <td>
+          <button class="btn-edit" onclick="editRow(${i})">Düzenle</button>
+          <button class="btn-red" onclick="deleteRow(${i})">Sil</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function importJson(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      parseLoadedPayload(parsed);
+      renderTable();
+      setStatus(`${playersList.length} oyuncu başarıyla yüklendi.`);
+    } catch (err) {
+      setStatus(`JSON okuma hatası: ${err.message}`, true);
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+async function tryFetchDefault() {
+  try {
+    const res = await fetch(`./data/arsenal.json?v=${Date.now()}`);
+    if (res.ok) {
+      const parsed = await res.json();
+      parseLoadedPayload(parsed);
+      renderTable();
+      setStatus(`arsenal.json dosyasından ${playersList.length} oyuncu okundu.`);
+    } else {
+      setStatus('arsenal.json bulunamadı; "Takım JSON Seç" butonunu kullanabilirsiniz.', true);
+    }
+  } catch (e) {
+    setStatus('Yerel güvenlik (file://) nedeniyle otomatik okunamadı; "Takım JSON Seç" butonunu kullanın.');
+  }
+}
+
+function downloadJson() {
+  const teamId = document.getElementById('p-teamId').value.trim() || 'arsenal';
+  const teamName = document.getElementById('p-team').value.trim() || 'Arsenal';
+  const formation = document.getElementById('p-formation').value || '4-3-3';
+  const payload = rootWrapper
+    ? { ...rootWrapper, teamId, teamName: rootWrapper.teamName || teamName, formation, players: playersList }
+    : { teamId, teamName, season: '2026-27', formation, players: playersList };
+
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${teamId}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+onFormationChange(false);
+tryFetchDefault();
+</script>
+</body>
+</html>
